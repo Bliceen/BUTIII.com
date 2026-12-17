@@ -95,7 +95,21 @@
           "label": "Summer grass, winter worm",
           "title": "One life, many names.",
           "body": "Yarsagumba in Nepal, Yartsa Gunbu in Tibetan, 冬虫夏草 in Chinese and Japanese, 동충하초 in Korean. Every name describes the same strange life: a fungus that grows from a caterpillar beneath the alpine turf.",
-          "history": "Recorded in Tibetan texts by the fifteenth century and in Chinese materia medica by the seventeenth."
+          "roll": "Its names",
+          "timeline": {
+            "tibetan": {
+              "when": "15th century",
+              "what": "Tibetan medical texts"
+            },
+            "chinese": {
+              "when": "17th century",
+              "what": "Chinese materia medica"
+            },
+            "today": {
+              "when": "Today",
+              "what": "Collected in Nepal's far west"
+            }
+          }
         },
         "hubs": {
           "nav": "Origin",
@@ -108,13 +122,35 @@
             "bajhang": "Bajhang",
             "darchula": "Darchula"
           },
-          "altitude": "4,000–6,000 m"
+          "altitude": "4,000–6,000 m",
+          "provinces": {
+            "karnali": "Karnali Province",
+            "sudurpashchim": "Sudurpashchim Province"
+          },
+          "kathmandu": "Kathmandu",
+          "map": "Map of Nepal with the four collection hubs highlighted"
+        },
+        "highlands": {
+          "nav": "High pastures",
+          "label": "The high pastures",
+          "title": "Where the snow lets go.",
+          "body": "Ours is collected in alpine meadows between 4,000 and 6,000 metres. When the season opens, collectors from our hub districts move up to high camps and search the turf by hand, piece by piece.",
+          "plates": {
+            "camp": "Stone shelters of a high summer camp",
+            "chorten": "A chorten above the valley villages",
+            "flags": "Prayer flags on a high pass",
+            "mist": "Collectors in the morning mist",
+            "tents": "Tents of the collection season"
+          }
         },
         "season": {
           "nav": "Season",
           "label": "Season",
           "title": "Weeks, not months.",
-          "body": "Most of the harvest happens between May and June, when the snow retreats and the stroma pushes up through the meadow. It cannot be farmed, so supply is set by the mountain, not by demand."
+          "body": "Most of the harvest happens between May and June, when the snow retreats and the stroma pushes up through the meadow. It cannot be farmed, so supply is set by the mountain, not by demand.",
+          "peak": "Peak harvest",
+          "varies": "Timing varies from year to year",
+          "calendar": "Harvest calendar"
         },
         "tradition": {
           "nav": "Tradition",

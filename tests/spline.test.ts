@@ -78,3 +78,34 @@ test("the object never jumps: chained chapters share their boundary key and fram
     }
   }
 });
+
+test("the object vanishes exactly into the map's hub cluster", () => {
+  for (const p of PRODUCTS) {
+    if (p.status !== "live") continue;
+    for (const c of p.chapters) {
+      if (c.scene?.type !== "map" || !c.layer) continue;
+      for (const side of ["desktop", "mobile"] as const) {
+        const keys: readonly StageKey[] = c.layer[side];
+        const lastVisible: StageKey = [...keys].reverse().find((k) => (k.opacity ?? 1) > 0.5)!;
+        const gone: StageKey = keys.find((k) => k.at > lastVisible.at)!;
+        assert.deepEqual([lastVisible.x, lastVisible.y], [...c.scene.anchor[side]], `${c.id} ${side}: lands on the anchor`);
+        assert.deepEqual([gone.x, gone.y], [...c.scene.anchor[side]], `${c.id} ${side}: fades on the anchor`);
+      }
+    }
+  }
+});
+
+test("every scene photo and hub exists", async () => {
+  const { PHOTOS } = await import("../src/content/photos.generated");
+  const { NEPAL_MAP } = await import("../src/content/map.generated");
+  for (const p of PRODUCTS) {
+    if (p.status !== "live") continue;
+    for (const c of p.chapters) {
+      if (c.scene?.type === "flythrough") for (const pl of c.scene.plates) assert.ok(pl.photo in PHOTOS, pl.photo);
+      if (c.scene?.type === "map") {
+        for (const h of c.scene.hubs) assert.ok(h in NEPAL_MAP.hubs, h);
+        if (c.scene.backdrop) assert.ok(c.scene.backdrop in PHOTOS, c.scene.backdrop);
+      }
+    }
+  }
+});

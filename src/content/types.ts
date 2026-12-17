@@ -1,4 +1,6 @@
 import type { SequenceId } from "./sequences.generated";
+import type { PhotoId } from "./photos.generated";
+import type { HubId } from "./map.generated";
 
 /**
  * Product registry schema.
@@ -50,6 +52,36 @@ export type Atmosphere = {
   sound?: number;
 };
 
+/** A viewport point as offsets from centre, in fractions of width / height (like StageKey). */
+export type ViewPoint = readonly [x: number, y: number];
+
+/**
+ * A full-viewport scene drawn between the stage canvas and the copy.
+ * Scrubbed by the chapter's own scroll progress; static (and crawlable) without JS
+ * or with reduced motion.
+ */
+export type Scene =
+  | {
+      type: "map";
+      hubs: readonly HubId[];
+      /** Where the hub cluster sits on screen; the object shrinks into exactly this point. */
+      anchor: { desktop: ViewPoint; mobile: ViewPoint };
+      /** Map width at zoom 1, in viewport widths. */
+      width: { desktop: number; mobile: number };
+      /** Final zoom into the hubs. */
+      zoom: { desktop: number; mobile: number };
+      /** Faint, slow-drifting photo far behind the map. */
+      backdrop?: PhotoId;
+    }
+  | {
+      type: "flythrough";
+      /** Photo plates the camera flies through, nearest first. Caption key: chapters.<id>.plates.<caption>. */
+      plates: readonly { photo: PhotoId; caption: string; desktop: ViewPoint; mobile: ViewPoint }[];
+    };
+
+/** Extra in-copy features for story chapters. */
+export type Feature = "names" | "calendar";
+
 export type ChapterKind =
   | "film" // full-bleed scrubbed film (the find)
   | "hero" // persistent object + headline + CTA
@@ -79,6 +111,8 @@ export type Chapter = {
   /** Hidden from the chapter-dot nav (e.g. the intro film). */
   hideInNav?: boolean;
   atmosphere?: Atmosphere;
+  scene?: Scene;
+  feature?: Feature;
 };
 
 export type Confirmation = "confirmed" | "draft";
@@ -126,6 +160,8 @@ export type LiveProduct = ProductBase & {
   chapters: readonly Chapter[];
   specs: readonly SpecRow[];
   grades: readonly Grade[];
+  /** Main harvest months (1 = January), from the owner. */
+  season: { peak: readonly number[] };
   /** Smallest order, in grams; shown as a paid sample. */
   moqGrams: number;
 };

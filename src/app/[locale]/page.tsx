@@ -30,7 +30,7 @@ export default async function Home() {
         aria-hidden
         fetchPriority="high"
         decoding="async"
-        className="pointer-events-none fixed inset-0 -z-10 h-lvh w-full object-cover"
+        className="lcp-poster pointer-events-none fixed inset-0 -z-10 h-lvh w-full object-cover"
       />
       <Stage chapters={product.chapters} />
       <Atmosphere chapters={product.chapters} />

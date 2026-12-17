@@ -5,11 +5,12 @@
       "products.yarsa.specs",
       "products.yarsa.grades",
       "products.yarsa.chapters.tradition",
-      "products.yarsa.chapters.names.history",
+      "products.yarsa.chapters.names.timeline",
       "products.yarsa.chapters.hero.trust",
       "info.disclaimer",
       "footer.disclaimer",
-      "meta"
+      "meta",
+      "products.yarsa.chapters.highlands.body"
     ],
     "legal": [
       "products.yarsa.chapters.tradition.body",
@@ -17,20 +18,68 @@
       "footer.disclaimer",
       "products.yarsa.chapters.hero.trust.wild"
     ],
-    "normal": ["header", "nav", "locale", "loader", "registry", "products.yarsa.chapters"]
+    "normal": [
+      "header",
+      "nav",
+      "locale",
+      "loader",
+      "registry",
+      "products.yarsa.chapters"
+    ]
   },
   "locales": {
-    "en": { "status": "source", "reviewer": null, "note": "Source copy. Owner approval pending for draft spec values." },
-    "zh-CN": { "status": "ai-draft", "reviewer": null },
-    "zh-HK": { "status": "ai-draft", "reviewer": null, "note": "Hong Kong vocabulary (啡, 電郵, 私隱)." },
-    "zh-TW": { "status": "ai-draft", "reviewer": null, "note": "Derived from zh-HK with Taiwan vocabulary (公尺, 公分, 網路, 隱私權)." },
-    "ja": { "status": "ai-draft", "reviewer": null },
-    "ko": { "status": "ai-draft", "reviewer": null },
-    "th": { "status": "ai-draft", "reviewer": null, "note": "Product name 'ถั่งเช่าทิเบต' chosen to distinguish from cultivated Cordyceps militaris (ถั่งเช่าสีทอง). Confirm with a Thai trade buyer." },
-    "vi": { "status": "ai-draft", "reviewer": null },
-    "ru": { "status": "ai-draft", "reviewer": null },
-    "de": { "status": "ai-draft", "reviewer": null, "note": "German health-claims rules are strict (HCVO): legal check on 'tradition' required." },
-    "fr": { "status": "ai-draft", "reviewer": null },
-    "it": { "status": "ai-draft", "reviewer": null }
+    "en": {
+      "status": "source",
+      "reviewer": null,
+      "note": "Source copy. Owner approval pending for draft spec values."
+    },
+    "zh-CN": {
+      "status": "ai-draft",
+      "reviewer": null
+    },
+    "zh-HK": {
+      "status": "ai-draft",
+      "reviewer": null,
+      "note": "Hong Kong vocabulary (啡, 電郵, 私隱)."
+    },
+    "zh-TW": {
+      "status": "ai-draft",
+      "reviewer": null,
+      "note": "Derived from zh-HK with Taiwan vocabulary (公尺, 公分, 網路, 隱私權)."
+    },
+    "ja": {
+      "status": "ai-draft",
+      "reviewer": null
+    },
+    "ko": {
+      "status": "ai-draft",
+      "reviewer": null
+    },
+    "th": {
+      "status": "ai-draft",
+      "reviewer": null,
+      "note": "Product name 'ถั่งเช่าทิเบต' chosen to distinguish from cultivated Cordyceps militaris (ถั่งเช่าสีทอง). Confirm with a Thai trade buyer."
+    },
+    "vi": {
+      "status": "ai-draft",
+      "reviewer": null
+    },
+    "ru": {
+      "status": "ai-draft",
+      "reviewer": null
+    },
+    "de": {
+      "status": "ai-draft",
+      "reviewer": null,
+      "note": "German health-claims rules are strict (HCVO): legal check on 'tradition' required."
+    },
+    "fr": {
+      "status": "ai-draft",
+      "reviewer": null
+    },
+    "it": {
+      "status": "ai-draft",
+      "reviewer": null
+    }
   }
 }

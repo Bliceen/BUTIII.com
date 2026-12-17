@@ -95,7 +95,21 @@
           "label": "Sommergras, Winterwurm",
           "title": "Ein Leben, viele Namen.",
           "body": "Yarsagumba in Nepal, Yartsa Gunbu auf Tibetisch, 冬虫夏草 auf Chinesisch und Japanisch, 동충하초 auf Koreanisch. Jeder Name beschreibt dasselbe seltsame Leben: einen Pilz, der unter der alpinen Grasnarbe aus einer Raupe wächst.",
-          "history": "In tibetischen Schriften seit dem 15. Jahrhundert belegt, in der chinesischen Materia medica seit dem 17. Jahrhundert."
+          "roll": "Seine Namen",
+          "timeline": {
+            "tibetan": {
+              "when": "15. Jahrhundert",
+              "what": "Tibetische Medizintexte"
+            },
+            "chinese": {
+              "when": "17. Jahrhundert",
+              "what": "Chinesische Arzneibücher"
+            },
+            "today": {
+              "when": "Heute",
+              "what": "Gesammelt im fernen Westen Nepals"
+            }
+          }
         },
         "hubs": {
           "nav": "Herkunft",
@@ -108,13 +122,35 @@
             "bajhang": "Bajhang",
             "darchula": "Darchula"
           },
-          "altitude": "4.000–6.000 m"
+          "altitude": "4.000–6.000 m",
+          "provinces": {
+            "karnali": "Provinz Karnali",
+            "sudurpashchim": "Provinz Sudurpashchim"
+          },
+          "kathmandu": "Kathmandu",
+          "map": "Karte Nepals mit den vier hervorgehobenen Sammelzentren"
+        },
+        "highlands": {
+          "nav": "Hochweiden",
+          "label": "Die Hochweiden",
+          "title": "Wo der Schnee weicht.",
+          "body": "Unser Yarsagumba wird auf Hochalmen zwischen 4.000 und 6.000 m gesammelt. Zu Saisonbeginn ziehen Sammler aus unseren Hub-Distrikten in hoch gelegene Lager und suchen die Grasnarbe von Hand ab, Stück für Stück.",
+          "plates": {
+            "camp": "Steinhütten eines hoch gelegenen Sommerlagers",
+            "chorten": "Ein Chörten über den Taldörfern",
+            "flags": "Gebetsfahnen auf einem hohen Pass",
+            "mist": "Sammler im Morgennebel",
+            "tents": "Zelte der Sammelsaison"
+          }
         },
         "season": {
           "nav": "Saison",
           "label": "Saison",
           "title": "Wochen, nicht Monate.",
-          "body": "Der größte Teil der Ernte fällt in Mai und Juni, wenn der Schnee weicht und das Stroma durch die Wiese stößt. Er lässt sich nicht kultivieren. Die Menge bestimmt der Berg, nicht die Nachfrage."
+          "body": "Der größte Teil der Ernte fällt in Mai und Juni, wenn der Schnee weicht und das Stroma durch die Wiese stößt. Er lässt sich nicht kultivieren. Die Menge bestimmt der Berg, nicht die Nachfrage.",
+          "peak": "Haupterntezeit",
+          "varies": "Der Zeitpunkt variiert von Jahr zu Jahr",
+          "calendar": "Erntekalender"
         },
         "tradition": {
           "nav": "Tradition",

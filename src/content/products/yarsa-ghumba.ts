@@ -15,6 +15,8 @@ export const yarsaGhumba = {
   messages: "products.yarsa",
   accent: { primary: "#B88446", glow: "#E4BD84", deep: "#3E271A" },
   moqGrams: 5,
+  // Owner: "depends, but mostly between May and June".
+  season: { peak: [5, 6] },
   sequences: { intro: "picking", hero: "hero-rotate", anatomy: "hero-anatomy" },
 
   chapters: [
@@ -112,10 +114,12 @@ export const yarsaGhumba = {
       },
     },
     {
-      // 3. Names and history: object right, text left; the multilingual name ribbon.
+      // 3. Names and history: object right, text left; the names roll through their own scripts.
       id: "names",
       kind: "story",
-      length: 1.6,
+      feature: "names",
+      length: 1.8,
+      mobileLength: 2,
       side: "left",
       theme: "dark",
       wipeIn: "none",
@@ -133,47 +137,90 @@ export const yarsaGhumba = {
         ],
         desktop: [
           { at: 0, x: 0.2, y: 0, scale: 0.92, feather: 0.6 },
-          { at: 1, x: 0.24, y: 0.02, scale: 0.82, feather: 0.6 },
+          { at: 1, x: 0.27, y: 0.02, scale: 0.74, feather: 0.6 },
         ],
         mobile: [
           { at: 0, x: 0, y: -0.24, scale: 1.25, feather: 0.5 },
-          { at: 1, x: 0, y: -0.22, scale: 1.2, feather: 0.5 },
+          { at: 1, x: 0, y: -0.3, scale: 1, feather: 0.5 },
         ],
       },
     },
     {
-      // 4. Four hubs: parallax mountains, object retreats to a corner.
+      // 4. Origin: the piece shrinks into the map and becomes the light of the four hubs;
+      // the map draws itself, zooms into the far west and the districts ignite one by one.
       id: "hubs",
       kind: "parallax",
-      length: 1.8,
-      side: "right",
+      length: 2.2,
+      mobileLength: 2,
+      side: "left",
       theme: "dark",
       wipeIn: "gold-bar",
       atmosphere: { dust: 0.3 },
+      scene: {
+        type: "map",
+        hubs: ["dolpa", "jumla", "bajhang", "darchula"],
+        anchor: { desktop: [0.08, -0.06], mobile: [-0.16, -0.3] },
+        width: { desktop: 0.5, mobile: 1 },
+        zoom: { desktop: 2.1, mobile: 1.4 },
+        backdrop: "chorten-valley",
+      },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
         travel: [
           [0, 48],
-          [1, 54],
+          [0.2, 56],
+          [1, 56],
         ],
+        halo: [
+          [0, 0.25],
+          [0.18, 0.6],
+          [0.24, 0],
+        ],
+        // The last visible key sits exactly on the map's hub cluster (scene.anchor).
         desktop: [
-          { at: 0, x: 0.24, y: 0.02, scale: 0.82, feather: 0.6 },
-          { at: 0.3, x: -0.3, y: -0.22, scale: 0.36, feather: 0.75, opacity: 0.75 },
-          { at: 1, x: -0.3, y: -0.22, scale: 0.36, feather: 0.75, opacity: 0.6 },
+          { at: 0, x: 0.27, y: 0.02, scale: 0.74, feather: 0.6 },
+          { at: 0.17, x: 0.08, y: -0.06, scale: 0.14, feather: 0.7, opacity: 0.95 },
+          { at: 0.23, x: 0.08, y: -0.06, scale: 0.05, feather: 0.8, opacity: 0 },
+          { at: 1, x: 0.08, y: -0.06, scale: 0.05, feather: 0.8, opacity: 0 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.22, scale: 1.2, feather: 0.5 },
-          { at: 0.3, x: 0, y: -0.34, scale: 0.55, feather: 0.7, opacity: 0.5 },
-          { at: 1, x: 0, y: -0.34, scale: 0.55, feather: 0.7, opacity: 0.4 },
+          { at: 0, x: 0, y: -0.3, scale: 1, feather: 0.5 },
+          { at: 0.17, x: -0.16, y: -0.3, scale: 0.2, feather: 0.7, opacity: 0.95 },
+          { at: 0.23, x: -0.16, y: -0.3, scale: 0.08, feather: 0.8, opacity: 0 },
+          { at: 1, x: -0.16, y: -0.3, scale: 0.08, feather: 0.8, opacity: 0 },
         ],
       },
     },
     {
-      // 5. Season and rarity: a calm, almost empty stage.
+      // 5. The high pastures: the camera flies up through the owner's photographs
+      // (pass, chorten, camp, mist, tents); the object rests off stage.
+      id: "highlands",
+      kind: "parallax",
+      length: 2.6,
+      mobileLength: 2.2,
+      side: "left",
+      theme: "dark",
+      wipeIn: "none",
+      atmosphere: { dust: 0.25, sound: 1 },
+      scene: {
+        type: "flythrough",
+        plates: [
+          { photo: "prayer-flags-pass", caption: "flags", desktop: [0.16, -0.02], mobile: [0, -0.21] },
+          { photo: "chorten-valley", caption: "chorten", desktop: [0.24, 0.04], mobile: [0.04, -0.21] },
+          { photo: "high-camp", caption: "camp", desktop: [0.12, -0.05], mobile: [-0.03, -0.21] },
+          { photo: "harvesters-mist", caption: "mist", desktop: [0.25, 0.02], mobile: [0.03, -0.21] },
+          { photo: "harvest-camp", caption: "tents", desktop: [0.15, -0.01], mobile: [0, -0.21] },
+        ],
+      },
+    },
+    {
+      // 6. Season and rarity: the piece returns to a calm stage; the harvest calendar sweeps.
       id: "season",
       kind: "story",
-      length: 1.4,
+      feature: "calendar",
+      length: 1.6,
+      mobileLength: 1.8,
       side: "left",
       theme: "dark",
       wipeIn: "none",
@@ -182,23 +229,28 @@ export const yarsaGhumba = {
         sequence: "hero-rotate",
         fit: "contain",
         travel: [
-          [0, 54],
-          [1, 60],
+          [0, 56],
+          [1, 64],
+        ],
+        halo: [
+          [0, 0],
+          [0.3, 0.5],
+          [1, 0.3],
         ],
         desktop: [
-          { at: 0, x: -0.3, y: -0.22, scale: 0.36, feather: 0.75, opacity: 0.6 },
-          { at: 0.5, x: 0.26, y: 0.05, scale: 0.7, feather: 0.65, opacity: 0.9 },
-          { at: 1, x: 0.26, y: 0.05, scale: 0.72, feather: 0.65 },
+          { at: 0, x: 0.24, y: 0.07, scale: 0.44, feather: 0.7, opacity: 0 },
+          { at: 0.3, x: 0.24, y: 0.04, scale: 0.58, feather: 0.65, opacity: 1 },
+          { at: 1, x: 0.24, y: 0.04, scale: 0.62, feather: 0.65 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.34, scale: 0.55, feather: 0.7, opacity: 0.4 },
-          { at: 0.5, x: 0, y: -0.24, scale: 1.1, feather: 0.55, opacity: 0.9 },
-          { at: 1, x: 0, y: -0.24, scale: 1.1, feather: 0.55 },
+          { at: 0, x: 0, y: -0.28, scale: 0.7, feather: 0.6, opacity: 0 },
+          { at: 0.3, x: 0, y: -0.32, scale: 0.85, feather: 0.55, opacity: 1 },
+          { at: 1, x: 0, y: -0.32, scale: 0.88, feather: 0.55 },
         ],
       },
     },
     {
-      // 6. Traditional use: object swaps to the left, text right.
+      // 7. Traditional use: object swaps to the left, text right.
       id: "tradition",
       kind: "story",
       length: 1.6,
@@ -210,22 +262,22 @@ export const yarsaGhumba = {
         sequence: "hero-rotate",
         fit: "contain",
         travel: [
-          [0, 60],
+          [0, 64],
           [1, 72],
         ],
         desktop: [
-          { at: 0, x: 0.26, y: 0.05, scale: 0.72, feather: 0.65 },
+          { at: 0, x: 0.24, y: 0.04, scale: 0.62, feather: 0.65 },
           { at: 0.45, x: -0.25, y: 0, scale: 0.74, feather: 0.6 },
           { at: 1, x: -0.25, y: 0, scale: 0.78, feather: 0.6, opacity: 0 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.24, scale: 1.1, feather: 0.55 },
-          { at: 1, x: 0, y: -0.22, scale: 1.2, feather: 0.55, opacity: 0 },
+          { at: 0, x: 0, y: -0.32, scale: 0.88, feather: 0.55 },
+          { at: 1, x: 0, y: -0.26, scale: 1.1, feather: 0.55, opacity: 0 },
         ],
       },
     },
     {
-      // 7. Anatomy: the white light-box; the piece splits; translated hotspots ride the leader lines.
+      // 8. Anatomy: the white light-box; the piece splits; translated hotspots ride the leader lines.
       id: "anatomy",
       kind: "lightbox",
       length: 3,
@@ -260,7 +312,7 @@ export const yarsaGhumba = {
       },
     },
     {
-      // 8. Grades and specifications: macro push-in behind the spec table.
+      // 9. Grades and specifications: macro push-in behind the spec table.
       id: "grades",
       kind: "specs",
       length: 2,
@@ -288,7 +340,7 @@ export const yarsaGhumba = {
       },
     },
     {
-      // 9. Sourcing and quality: process timeline over parallax (process photos in Phase 5).
+      // 10. Sourcing and quality: process timeline over parallax (process photos in Phase 5).
       id: "sourcing",
       kind: "parallax",
       length: 1.8,
@@ -318,7 +370,7 @@ export const yarsaGhumba = {
     { id: "supply", kind: "panel", length: 1.4, side: "center", theme: "dark", wipeIn: "none", atmosphere: { dust: 0.3, sound: 0.6 } },
     { id: "next", kind: "registry", length: 1.6, side: "center", theme: "dark", wipeIn: "dark", atmosphere: { dust: 0.4 } },
     {
-      // 12. The object returns for the quote; a slow full orbit while the form is filled.
+      // 13. The object returns for the quote; a slow full orbit while the form is filled.
       id: "quote",
       kind: "quote",
       length: 1.8,

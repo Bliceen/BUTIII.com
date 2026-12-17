@@ -95,7 +95,21 @@
           "label": "Mùa hè là cỏ, mùa đông là sâu",
           "title": "Một sự sống, nhiều tên gọi.",
           "body": "Yarsagumba ở Nepal, Yartsa Gunbu trong tiếng Tạng, 冬虫夏草 trong tiếng Trung và tiếng Nhật, 동충하초 trong tiếng Hàn. Mọi tên gọi đều chỉ cùng một sự sống kỳ lạ: loài nấm mọc lên từ ấu trùng bên dưới thảm cỏ núi cao.",
-          "history": "Được ghi chép trong văn bản Tây Tạng từ thế kỷ XV và trong dược thư Trung Hoa từ thế kỷ XVII."
+          "roll": "Những tên gọi",
+          "timeline": {
+            "tibetan": {
+              "when": "Thế kỷ 15",
+              "what": "Y văn Tây Tạng"
+            },
+            "chinese": {
+              "when": "Thế kỷ 17",
+              "what": "Sách bản thảo Trung Hoa"
+            },
+            "today": {
+              "when": "Ngày nay",
+              "what": "Thu hái ở viễn tây Nepal"
+            }
+          }
         },
         "hubs": {
           "nav": "Nguồn gốc",
@@ -108,13 +122,35 @@
             "bajhang": "Bajhang",
             "darchula": "Darchula"
           },
-          "altitude": "4.000–6.000 m"
+          "altitude": "4.000–6.000 m",
+          "provinces": {
+            "karnali": "Tỉnh Karnali",
+            "sudurpashchim": "Tỉnh Sudurpashchim"
+          },
+          "kathmandu": "Kathmandu",
+          "map": "Bản đồ Nepal đánh dấu bốn trung tâm thu mua"
+        },
+        "highlands": {
+          "nav": "Đồng cỏ cao",
+          "label": "Đồng cỏ trên cao",
+          "title": "Nơi tuyết lùi xa.",
+          "body": "Đông trùng hạ thảo của chúng tôi được thu hái trên đồng cỏ núi cao ở độ cao 4.000–6.000 m. Khi mùa thu hái bắt đầu, người hái từ các huyện trung tâm lên các lán trại trên cao và tìm từng cây bằng tay trên thảm cỏ.",
+          "plates": {
+            "camp": "Nhà đá của lán trại mùa hè trên cao",
+            "chorten": "Bảo tháp chorten phía trên các làng thung lũng",
+            "flags": "Cờ cầu nguyện trên đèo cao",
+            "mist": "Người hái trong sương sớm",
+            "tents": "Lều trại mùa thu hái"
+          }
         },
         "season": {
           "nav": "Mùa vụ",
           "label": "Mùa vụ",
           "title": "Tính bằng tuần, không phải tháng.",
-          "body": "Phần lớn vụ thu hái diễn ra từ tháng 5 đến tháng 6, khi tuyết lùi dần và cuống nấm nhô lên khỏi đồng cỏ. Không thể nuôi trồng, nên sản lượng do núi quyết định, không phải nhu cầu."
+          "body": "Phần lớn vụ thu hái diễn ra từ tháng 5 đến tháng 6, khi tuyết lùi dần và cuống nấm nhô lên khỏi đồng cỏ. Không thể nuôi trồng, nên sản lượng do núi quyết định, không phải nhu cầu.",
+          "peak": "Cao điểm thu hái",
+          "varies": "Thời điểm thay đổi theo từng năm",
+          "calendar": "Lịch thu hái"
         },
         "tradition": {
           "nav": "Truyền thống",

@@ -95,7 +95,21 @@
           "label": "Herbe d’été, ver d’hiver",
           "title": "Une vie, plusieurs noms.",
           "body": "Yarsagumba au Népal, Yartsa Gunbu en tibétain, 冬虫夏草 en chinois et en japonais, 동충하초 en coréen. Chaque nom décrit la même vie étrange : un champignon qui pousse à partir d’une chenille sous le gazon alpin.",
-          "history": "Mentionné dans des textes tibétains dès le XVe siècle et dans la matière médicale chinoise dès le XVIIe."
+          "roll": "Ses noms",
+          "timeline": {
+            "tibetan": {
+              "when": "XVe siècle",
+              "what": "Textes médicaux tibétains"
+            },
+            "chinese": {
+              "when": "XVIIe siècle",
+              "what": "Pharmacopées chinoises"
+            },
+            "today": {
+              "when": "Aujourd'hui",
+              "what": "Récolté dans l'extrême ouest du Népal"
+            }
+          }
         },
         "hubs": {
           "nav": "Origine",
@@ -108,13 +122,35 @@
             "bajhang": "Bajhang",
             "darchula": "Darchula"
           },
-          "altitude": "4 000–6 000 m"
+          "altitude": "4 000–6 000 m",
+          "provinces": {
+            "karnali": "Province de Karnali",
+            "sudurpashchim": "Province de Sudurpashchim"
+          },
+          "kathmandu": "Katmandou",
+          "map": "Carte du Népal mettant en évidence les quatre pôles de collecte"
+        },
+        "highlands": {
+          "nav": "Hauts pâturages",
+          "label": "Les hauts pâturages",
+          "title": "Là où la neige se retire.",
+          "body": "Notre yarsagumba est récolté dans les prairies alpines entre 4 000 et 6 000 m. À l'ouverture de la saison, les cueilleurs de nos districts montent vers des camps d'altitude et fouillent le gazon à la main, pièce par pièce.",
+          "plates": {
+            "camp": "Abris de pierre d'un camp d'été en altitude",
+            "chorten": "Un chorten au-dessus des villages de la vallée",
+            "flags": "Drapeaux de prière sur un haut col",
+            "mist": "Cueilleurs dans la brume du matin",
+            "tents": "Tentes de la saison de récolte"
+          }
         },
         "season": {
           "nav": "Saison",
           "label": "Saison",
           "title": "Des semaines, pas des mois.",
-          "body": "L’essentiel de la récolte a lieu en mai et juin, quand la neige recule et que le stroma perce la prairie. Il ne peut pas être cultivé : c’est la montagne qui fixe l’offre, pas la demande."
+          "body": "L’essentiel de la récolte a lieu en mai et juin, quand la neige recule et que le stroma perce la prairie. Il ne peut pas être cultivé : c’est la montagne qui fixe l’offre, pas la demande.",
+          "peak": "Pic de récolte",
+          "varies": "La période varie d'une année à l'autre",
+          "calendar": "Calendrier de récolte"
         },
         "tradition": {
           "nav": "Tradition",

@@ -914,3 +914,611 @@ html[data-theme="light"] .chrome .chrome-btn {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Phase 3: origin scenes (map, high-pasture flight), names roll, timeline,
+   harvest calendar. Static and readable by default; [data-live] = motion on.
+   ========================================================================== */
+@layer components {
+  /* ---- Scene shell --------------------------------------------------------
+     Default (no JS / reduced motion): sticky inside its section, so it pins
+     with the copy. Live: fixed full-viewport layer between stage and copy,
+     faded in and out by its chapter's scroll. */
+  .scene {
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    margin-bottom: -100lvh;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+  .scene[data-live] {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    visibility: hidden;
+    opacity: 0;
+  }
+  /* Legibility: the copy side is shaded, the scene side stays clear. */
+  .scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, rgb(30 33 35 / 0.97), rgb(30 33 35 / 0.88) 44%, transparent 66%);
+  }
+  @media (min-width: 768px) {
+    .chapter[data-side="left"] .scene::after {
+      background: linear-gradient(90deg, rgb(30 33 35 / 0.94), rgb(30 33 35 / 0.72) 30%, transparent 56%);
+    }
+    .chapter[data-side="right"] .scene::after {
+      background: linear-gradient(270deg, rgb(30 33 35 / 0.94), rgb(30 33 35 / 0.72) 30%, transparent 56%);
+    }
+  }
+  .scene-backdrop {
+    position: absolute;
+    inset: -8%;
+    opacity: 0.2;
+    will-change: transform;
+  }
+  .scene-backdrop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.7);
+  }
+  .scene-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(70% 70% at 62% 45%, transparent, var(--color-stage) 92%);
+  }
+
+  /* ---- Origin map ---------------------------------------------------------- */
+  .map-frame {
+    position: absolute;
+    aspect-ratio: 1000 / 579;
+  }
+  .scene:not([data-live]) .map-frame {
+    inset-inline-end: 3vw;
+    top: 50%;
+    width: min(56vw, 980px);
+    translate: 0 -50%;
+  }
+  @media (max-width: 767px) {
+    .scene:not([data-live]) .map-frame {
+      inset-inline-end: 2vw;
+      top: 12svh;
+      width: 96vw;
+      translate: none;
+    }
+  }
+  .scene[data-live] .map-frame {
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  .map-frame svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .map-line {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .map-land {
+    stroke: rgb(237 228 211 / 0.34);
+    stroke-width: 1;
+  }
+  .map-west {
+    stroke: rgb(237 228 211 / 0.16);
+    stroke-width: 0.75;
+  }
+  .map-province {
+    stroke: rgb(228 189 132 / 0.6);
+    stroke-width: 1.25;
+  }
+  .map-hub {
+    --on: 1;
+    fill: url(#hub-fill);
+    fill-opacity: calc(var(--on) * 0.9);
+    stroke: var(--color-gold-soft);
+    stroke-opacity: var(--on);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .map-labels {
+    position: absolute;
+    inset: 0;
+  }
+  .map-labels > span {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    white-space: nowrap;
+    transform: translate(-50%, -50%) scale(calc(1 / var(--z, 1)));
+  }
+  .map-country {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1rem + 1.6vw, 2.6rem);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: rgb(237 228 211 / 0.2);
+  }
+  .map-province-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgb(228 189 132 / 0.6);
+  }
+  .map-city {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    color: rgb(237 228 211 / 0.55);
+  }
+  .map-city i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  /* Pins are zero-size anchors: the dot sits exactly on the district's centre. */
+  .map-labels > .map-pin {
+    --on: 1;
+    width: 0;
+    height: 0;
+    opacity: var(--on);
+    transform: scale(calc(1 / var(--z, 1)));
+  }
+  .map-pin i {
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff4df;
+    box-shadow:
+      0 0 0 3px rgb(184 132 70 / 0.45),
+      0 0 18px 4px rgb(228 189 132 / 0.7);
+  }
+  .map-pin b {
+    position: absolute;
+    font-family: var(--font-display);
+    font-style: var(--display-style);
+    font-weight: 500;
+    font-size: clamp(1rem, 0.85rem + 0.5vw, 1.35rem);
+    color: var(--color-parchment);
+    padding: 0.05rem 0.6rem 0.12rem;
+    border-radius: 999px;
+    background: rgb(18 20 21 / 0.72);
+    box-shadow: 0 0 0 1px rgb(228 189 132 / 0.35);
+    backdrop-filter: blur(6px);
+    translate: 0 calc((1 - var(--on)) * 6px);
+  }
+  .map-pin[data-place="n"] b {
+    bottom: 12px;
+    left: 0;
+    transform: translateX(-50%);
+  }
+  .map-pin[data-place="s"] b {
+    top: 12px;
+    left: 0;
+    transform: translateX(-50%);
+  }
+  .map-pin[data-place="e"] b {
+    left: 14px;
+    top: 0;
+    transform: translateY(-50%);
+  }
+  .map-pin[data-place="w"] b {
+    right: 14px;
+    top: 0;
+    transform: translateY(-50%);
+  }
+  .map-labels > .map-pulse {
+    width: 0;
+    height: 0;
+    opacity: 0;
+    transform: scale(calc(var(--grow, 1) / var(--z, 1)));
+  }
+  .map-pulse::before {
+    content: "";
+    position: absolute;
+    left: -90px;
+    top: -90px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 244 223 / 0.95), rgb(228 189 132 / 0.5) 35%, transparent);
+    mix-blend-mode: screen;
+  }
+  .map-pulse::after {
+    content: "";
+    position: absolute;
+    left: -60px;
+    top: -60px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 1px solid rgb(228 189 132 / 0.8);
+  }
+  .altitude {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .altitude-bar {
+    position: relative;
+    width: 3.5rem;
+    height: 1.1rem;
+  }
+  .altitude-bar i {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--color-gold-soft));
+    clip-path: polygon(0 100%, 30% 45%, 45% 65%, 72% 0, 100% 100%);
+    opacity: 0.7;
+  }
+
+  /* ---- High-pasture flight ------------------------------------------------- */
+  .fly-mist {
+    display: none;
+  }
+  .plate {
+    margin: 0;
+  }
+  .plate picture {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--photo-bg);
+    box-shadow:
+      0 0 0 1px rgb(228 189 132 / 0.14),
+      0 40px 90px -20px rgb(0 0 0 / 0.75);
+  }
+  .plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .plate figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: rgb(237 228 211 / 0.82);
+  }
+  .plate-no {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    color: var(--color-gold-soft);
+  }
+  /* Static gallery (no JS / reduced motion). */
+  .scene-fly:not([data-live]) .fly-space {
+    position: absolute;
+    inset-inline-end: 3vw;
+    top: 50%;
+    translate: 0 -50%;
+    width: min(52vw, 940px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+  .scene-fly:not([data-live]) .plate img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  @media (max-width: 767px) {
+    .scene-fly:not([data-live]) .fly-space {
+      inset-inline: 0;
+      top: 9svh;
+      width: auto;
+      translate: none;
+      display: flex;
+      gap: 0.75rem;
+      padding-inline: 1.25rem;
+      overflow-x: auto;
+      pointer-events: auto;
+      scroll-snap-type: x mandatory;
+    }
+    .scene-fly:not([data-live]) .plate {
+      flex: 0 0 78vw;
+      scroll-snap-align: center;
+    }
+  }
+  /* Live flight: one perspective space, plates placed in depth by script. */
+  .scene-fly[data-live] .fly-space {
+    position: absolute;
+    inset: 0;
+    perspective: 1000px;
+    perspective-origin: 58% 46%;
+    transform-style: preserve-3d;
+  }
+  .scene-fly[data-live] .plate {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(60vw, 118lvh);
+    translate: -50% -50%;
+    visibility: hidden;
+    will-change: transform, opacity;
+  }
+  .scene-fly[data-live] .plate picture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-stage);
+    opacity: calc(0.6 - var(--near, 0) * 0.6);
+  }
+  .scene-fly[data-live] .fly-mist {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 170vw;
+    height: 95lvh;
+    opacity: 0;
+    background: radial-gradient(closest-side, rgb(214 209 198 / 0.3), rgb(214 209 198 / 0.1) 50%, transparent);
+    will-change: transform, opacity;
+  }
+  @media (max-width: 767px) {
+    .scene-fly[data-live] .fly-space {
+      perspective-origin: 50% 29%;
+    }
+    .scene-fly[data-live] .plate {
+      width: 84vw;
+    }
+  }
+
+  /* ---- Names roll ------------------------------------------------------------ */
+  .name-roll-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .name-roll {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .name-roll li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .name-native {
+    font-family: var(--font-display);
+    font-style: normal;
+    font-weight: 500;
+    font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem);
+    line-height: 1.35;
+    color: var(--color-gold-soft);
+  }
+  .name-native[data-script="deva"] {
+    font-family: "BUTIII Names deva", var(--font-display);
+  }
+  .name-native[data-script="tibt"] {
+    font-family: "BUTIII Names tibt", var(--font-display);
+    line-height: 1.6;
+  }
+  .name-native[data-script="sc"] {
+    font-family: "BUTIII Names sc", "Noto Serif SC", serif;
+  }
+  .name-native[data-script="tc"] {
+    font-family: "BUTIII Names tc", "Noto Serif TC", serif;
+  }
+  .name-native[data-script="jp"] {
+    font-family: "BUTIII Names jp", "Noto Serif JP", serif;
+  }
+  .name-native[data-script="kr"] {
+    font-family: "BUTIII Names kr", "Noto Serif KR", serif;
+  }
+  .name-meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(237 228 211 / 0.6);
+  }
+  .name-meta b {
+    font-weight: 500;
+    color: rgb(237 228 211 / 0.85);
+  }
+  .name-roll-bar {
+    display: none;
+  }
+  .name-roll[data-live] {
+    display: grid;
+    perspective: 700px;
+    height: clamp(5.6rem, 4.4rem + 3.4vw, 7.6rem);
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  }
+  .name-roll[data-live] li {
+    grid-area: 1 / 1;
+    align-self: center;
+    transform-origin: 50% 50% -30px;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+  }
+  .name-roll[data-live] .name-native {
+    font-size: clamp(2rem, 1.4rem + 2.3vw, 3.4rem);
+    line-height: 1.25;
+  }
+  .name-roll[data-live] + .name-roll-bar {
+    display: block;
+    position: relative;
+    width: 7rem;
+    height: 1px;
+    background: rgb(237 228 211 / 0.18);
+  }
+  .name-roll-bar i {
+    position: absolute;
+    inset: 0;
+    background: var(--color-gold-soft);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  [dir="rtl"] .name-roll-bar i {
+    transform-origin: 100% 50%;
+  }
+
+  /* ---- Timeline ---------------------------------------------------------------- */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(228 189 132 / 0.28);
+  }
+  .timeline li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: rgb(237 228 211 / 0.78);
+  }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    top: calc(-1rem - 4px);
+    inset-inline-start: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    box-shadow: 0 0 10px rgb(228 189 132 / 0.6);
+  }
+  .timeline .eyebrow {
+    letter-spacing: 0.14em;
+  }
+
+  /* ---- Harvest calendar ----------------------------------------------------- */
+  .cal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin-top: 0.5rem;
+    max-width: 34rem;
+  }
+  .cal-track {
+    position: relative;
+  }
+  .cal-months {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .cal-months li {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 3.2rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid rgb(237 228 211 / 0.2);
+    font-size: 0.66rem;
+    line-height: 1.15;
+    text-align: center;
+    color: rgb(237 228 211 / 0.6);
+    transition:
+      background 0.5s var(--ease-soft),
+      border-color 0.5s var(--ease-soft),
+      color 0.5s var(--ease-soft);
+  }
+  .cal-months li[data-peak] {
+    border-color: var(--color-gold-soft);
+    color: var(--color-parchment);
+    background: linear-gradient(to top, rgb(184 132 70 / 0.55), rgb(184 132 70 / 0.05));
+  }
+  .cal[data-live] .cal-months li:not([data-passed]) {
+    background: none;
+    border-color: rgb(237 228 211 / 0.12);
+    color: rgb(237 228 211 / 0.4);
+  }
+  .cal[data-live] .cal-months li[data-passed]:not([data-peak]) {
+    border-color: rgb(237 228 211 / 0.35);
+  }
+  .cal-sweep {
+    display: none;
+  }
+  .cal[data-live] .cal-sweep {
+    display: block;
+    position: absolute;
+    bottom: -4px;
+    width: 2px;
+    height: calc(100% + 8px);
+    translate: -50% 0;
+    background: linear-gradient(to top, #fff4df, transparent);
+    box-shadow: 0 0 14px 2px rgb(228 189 132 / 0.7);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  [dir="rtl"] .cal-months {
+    direction: ltr;
+  }
+  .cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+  }
+  /* Reduced motion: chapters are content-height, so scenes fill their own section only. */
+  @media (prefers-reduced-motion: reduce) {
+    .chapter:has(> .scene) {
+      min-height: 100lvh;
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      height: auto;
+      margin: 0;
+    }
+  }
+  /* The scroll cue belongs to the opening film, not to the viewport
+     (without JS or with reduced motion nothing would ever hide a fixed cue). */
+  @media (min-width: 768px) {
+    .chapter[data-kind="film"] .chapter-copy {
+      position: static;
+    }
+    .scroll-cue {
+      position: absolute;
+    }
+  }
+  .cal-key {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 2px;
+    background: linear-gradient(to top, var(--color-gold), var(--color-gold-soft));
+  }
+  @media (max-width: 767px) {
+    .cal-months li {
+      height: 2.6rem;
+      font-size: 0.56rem;
+    }
+    .timeline li {
+      font-size: 0.76rem;
+    }
+  }
+}
+
+/* Without JS there is no stage to take over from the poster: let it scroll away
+   with the opening chapter instead of sitting behind every later one. */
+html:not(.js) .lcp-poster {
+  position: absolute;
+}

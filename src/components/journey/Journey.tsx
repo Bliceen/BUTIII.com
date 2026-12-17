@@ -1,10 +1,16 @@
 import type { CSSProperties, ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import type { Chapter, LiveProduct } from "@/content/types";
 import { LOCKED_PRODUCTS } from "@/content/products";
 import { ScrollLink } from "@/components/chrome/ScrollLink";
+import { MapScene } from "@/components/scenes/MapScene";
+import { FlyScene } from "@/components/scenes/FlyScene";
+import { NameRoll, type RollName } from "@/components/scenes/NameRoll";
+import { SeasonCalendar } from "@/components/scenes/SeasonCalendar";
+import NAMES from "@/content/names.json";
 
 type T = Awaited<ReturnType<typeof getTranslations>>;
+type Ctx = { t: T; root: T; product: LiveProduct; locale: string };
 
 const SIDE: Record<Chapter["side"], string> = {
   left: "md:justify-start",
@@ -20,6 +26,8 @@ const SIDE: Record<Chapter["side"], string> = {
 export async function Journey({ product }: { product: LiveProduct }) {
   const t = await getTranslations(product.messages);
   const root = await getTranslations();
+  const locale = await getLocale();
+  const ctx: Ctx = { t, root, product, locale };
 
   return product.chapters.map((c, i) => (
     <section
@@ -29,16 +37,18 @@ export async function Journey({ product }: { product: LiveProduct }) {
       data-kind={c.kind}
       data-theme={c.theme}
       data-wipe={c.wipeIn}
-      data-reveal={(c.layer?.bloom?.[0]?.[1] ?? 0) > 0 ? "late" : undefined}
+      data-side={c.side}
+      data-reveal={(c.layer?.bloom?.[0]?.[1] ?? 0) > 0 ? "late" : c.scene ? "scene" : undefined}
       aria-labelledby={`${c.id}-title`}
       className="chapter relative"
       style={{ "--len": c.length, "--len-m": c.mobileLength ?? +(c.length * 0.75).toFixed(2) } as CSSProperties}
     >
+      {c.scene && <SceneFor chapter={c} ctx={ctx} />}
       <div className="chapter-pin sticky top-0 flex min-h-svh w-full items-end px-[max(1.25rem,4vw)] pb-28 pt-28 md:items-center md:pb-16">
         <div className={`flex w-full ${SIDE[c.side]}`}>
           <div data-copy className={`chapter-copy ${c.side === "center" ? "md:mx-auto md:items-center" : ""}`}>
             <div className="scrim" aria-hidden />
-            <Copy chapter={c} index={i} t={t} root={root} product={product} />
+            <Copy chapter={c} index={i} ctx={ctx} />
           </div>
         </div>
       </div>
@@ -62,7 +72,59 @@ function Body({ children }: { children: ReactNode }) {
   return <p className="measure text-(length:--text-lead) leading-relaxed opacity-85">{children}</p>;
 }
 
-function Copy({ chapter: c, index, t, root, product }: { chapter: Chapter; index: number; t: T; root: T; product: LiveProduct }) {
+/** Full-viewport scene behind a chapter's copy (map, photo flight). */
+function SceneFor({ chapter: c, ctx: { t, locale } }: { chapter: Chapter; ctx: Ctx }) {
+  const k = (key: string) => `chapters.${c.id}.${key}`;
+  const scene = c.scene!;
+  if (scene.type === "map") {
+    const region = new Intl.DisplayNames([locale], { type: "region" });
+    return (
+      <MapScene
+        scene={scene}
+        labels={{
+          map: t(k("map")),
+          country: region.of("NP") ?? "Nepal",
+          kathmandu: t(k("kathmandu")),
+          hubs: Object.fromEntries(scene.hubs.map((h) => [h, t(k(`places.${h}`))])) as Record<(typeof scene.hubs)[number], string>,
+          provinces: { karnali: t(k("provinces.karnali")), sudurpashchim: t(k("provinces.sudurpashchim")) },
+        }}
+      />
+    );
+  }
+  return <FlyScene scene={scene} captions={Object.fromEntries(scene.plates.map((p) => [p.caption, t(k(`plates.${p.caption}`))]))} />;
+}
+
+function Features({ chapter: c, ctx: { t, product, locale } }: { chapter: Chapter; ctx: Ctx }) {
+  const k = (key: string) => `chapters.${c.id}.${key}`;
+  if (c.feature === "names") {
+    const list = (NAMES as Record<string, unknown>)[product.id] as Omit<RollName, "language">[] | undefined;
+    const lang = new Intl.DisplayNames([locale], { type: "language" });
+    return (
+      <>
+        {list && <NameRoll label={t(k("roll"))} names={list.map((n) => ({ ...n, language: lang.of(n.lang) ?? n.lang }))} />}
+        <ol className="timeline max-md:hidden">
+          {(["tibetan", "chinese", "today"] as const).map((e) => (
+            <li key={e}>
+              <span className="eyebrow text-gold-soft">{t(k(`timeline.${e}.when`))}</span>
+              <span>{t(k(`timeline.${e}.what`))}</span>
+            </li>
+          ))}
+        </ol>
+      </>
+    );
+  }
+  if (c.feature === "calendar") {
+    const fmt = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+    const months = Array.from({ length: 12 }, (_, i) => fmt.format(new Date(Date.UTC(2026, i, 15))));
+    return (
+      <SeasonCalendar months={months} peak={product.season.peak} label={t(k("calendar"))} peakLabel={t(k("peak"))} varies={t(k("varies"))} />
+    );
+  }
+  return null;
+}
+
+function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx: Ctx }) {
+  const { t, root, product } = ctx;
   const k = (key: string) => `chapters.${c.id}.${key}`;
   switch (c.kind) {
     case "film":
@@ -139,7 +201,12 @@ function Copy({ chapter: c, index, t, root, product }: { chapter: Chapter; index
                   <li key={p}>{t(k(`places.${p}`))}</li>
                 ))}
               </ul>
-              <p className="eyebrow mt-2 text-gold-soft">{t(k("altitude"))}</p>
+              <p className="altitude mt-2">
+                <span className="altitude-bar" aria-hidden>
+                  <i />
+                </span>
+                <span className="eyebrow text-gold-soft">{t(k("altitude"))}</span>
+              </p>
             </>
           )}
           {c.id === "sourcing" && (
@@ -234,7 +301,7 @@ function Copy({ chapter: c, index, t, root, product }: { chapter: Chapter; index
         <>
           <Head c={c} t={t} />
           <Body>{t(k("body"))}</Body>
-          {t.has(k("history")) && <p className="measure text-sm opacity-70">{t(k("history"))}</p>}
+          <Features chapter={c} ctx={ctx} />
         </>
       );
   }

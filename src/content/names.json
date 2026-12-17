@@ -1,0 +1,11 @@
+{
+  "$comment": "The product's names in their own scripts (not translated: these ARE the names). Language labels come from Intl.DisplayNames in the visitor's language. scripts/build-fonts.mjs subsets a font to exactly these glyphs.",
+  "yarsa-ghumba": [
+    { "lang": "ne", "script": "deva", "name": "यार्सागुम्बा", "roman": "Yarsagumba" },
+    { "lang": "bo", "script": "tibt", "name": "དབྱར་རྩྭ་དགུན་འབུ", "roman": "Yartsa gunbu" },
+    { "lang": "zh-Hans", "script": "sc", "name": "冬虫夏草", "roman": "Dōngchóng xiàcǎo" },
+    { "lang": "zh-Hant", "script": "tc", "name": "冬蟲夏草", "roman": "Dōngchóng xiàcǎo" },
+    { "lang": "ja", "script": "jp", "name": "冬虫夏草", "roman": "Tōchūkasō" },
+    { "lang": "ko", "script": "kr", "name": "동충하초", "roman": "Dongchung-hacho" }
+  ]
+}

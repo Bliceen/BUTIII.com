@@ -95,7 +95,21 @@
           "label": "Erba d’estate, verme d’inverno",
           "title": "Una vita, molti nomi.",
           "body": "Yarsagumba in Nepal, Yartsa Gunbu in tibetano, 冬虫夏草 in cinese e giapponese, 동충하초 in coreano. Ogni nome descrive la stessa strana vita: un fungo che cresce da un bruco sotto il manto erboso alpino.",
-          "history": "Documentato nei testi tibetani dal XV secolo e nella materia medica cinese dal XVII."
+          "roll": "I suoi nomi",
+          "timeline": {
+            "tibetan": {
+              "when": "XV secolo",
+              "what": "Testi medici tibetani"
+            },
+            "chinese": {
+              "when": "XVII secolo",
+              "what": "Farmacopee cinesi"
+            },
+            "today": {
+              "when": "Oggi",
+              "what": "Raccolto nell'estremo ovest del Nepal"
+            }
+          }
         },
         "hubs": {
           "nav": "Origine",
@@ -108,13 +122,35 @@
             "bajhang": "Bajhang",
             "darchula": "Darchula"
           },
-          "altitude": "4.000–6.000 m"
+          "altitude": "4.000–6.000 m",
+          "provinces": {
+            "karnali": "Provincia di Karnali",
+            "sudurpashchim": "Provincia di Sudurpashchim"
+          },
+          "kathmandu": "Kathmandu",
+          "map": "Mappa del Nepal con i quattro centri di raccolta evidenziati"
+        },
+        "highlands": {
+          "nav": "Alti pascoli",
+          "label": "Gli alti pascoli",
+          "title": "Dove la neve si ritira.",
+          "body": "Il nostro yarsagumba viene raccolto nei prati alpini tra 4.000 e 6.000 m. All'apertura della stagione, i raccoglitori dei nostri distretti salgono ai campi d'alta quota e cercano a mano nel cotico erboso, pezzo per pezzo.",
+          "plates": {
+            "camp": "Ripari in pietra di un campo estivo d'alta quota",
+            "chorten": "Un chorten sopra i villaggi della valle",
+            "flags": "Bandiere di preghiera su un alto passo",
+            "mist": "Raccoglitori nella nebbia del mattino",
+            "tents": "Tende della stagione di raccolta"
+          }
         },
         "season": {
           "nav": "Stagione",
           "label": "Stagione",
           "title": "Settimane, non mesi.",
-          "body": "Gran parte della raccolta avviene tra maggio e giugno, quando la neve si ritira e lo stroma spunta dal prato. Non si può coltivare: è la montagna a decidere l’offerta, non la domanda."
+          "body": "Gran parte della raccolta avviene tra maggio e giugno, quando la neve si ritira e lo stroma spunta dal prato. Non si può coltivare: è la montagna a decidere l’offerta, non la domanda.",
+          "peak": "Picco di raccolta",
+          "varies": "Il periodo varia di anno in anno",
+          "calendar": "Calendario di raccolta"
         },
         "tradition": {
           "nav": "Tradizione",

@@ -12,6 +12,7 @@
 import { mkdir, readFile, writeFile, copyFile, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
+import subsetFont from "subset-font";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(ROOT, "public/fonts");
@@ -54,6 +55,57 @@ for (const [script, fams] of Object.entries(SCRIPTS)) {
       css += rewritten + "\n";
     }
   }
+  if (script === "base") css += await namesFaces();
   await writeFile(path.join(OUT, `${script}.css`), css);
+}
+
+/**
+ * The name ribbon shows the product's names in scripts the page's own locale
+ * may not load (Tibetan, Devanagari, CJK on a Latin page). Subset each script's
+ * font to exactly those glyphs (a few KB each) and expose it as
+ * "BUTIII Names <script>". Layout tables are kept, so conjuncts still shape.
+ */
+async function namesFaces() {
+  const FONT = {
+    deva: "noto-serif-devanagari",
+    tibt: "noto-serif-tibetan",
+    sc: "noto-serif-sc",
+    tc: "noto-serif-tc",
+    jp: "noto-serif-jp",
+    kr: "noto-serif-kr",
+  };
+  const data = JSON.parse(await readFile(path.join(ROOT, "src/content/names.json"), "utf8"));
+  const byScript = {};
+  for (const list of Object.values(data)) {
+    if (!Array.isArray(list)) continue;
+    for (const n of list) byScript[n.script] = (byScript[n.script] ?? "") + n.name;
+  }
+  const dir = path.join(OUT, "names");
+  await mkdir(dir, { recursive: true });
+  let css = "";
+  for (const [script, text] of Object.entries(byScript)) {
+    const pkg = FONT[script];
+    if (!pkg) throw new Error(`names: no font for script ${script}`);
+    const sheet = await readFile(path.join(ROOT, "node_modules/@fontsource", pkg, "500.css"), "utf8");
+    const chars = [...new Set([...text].filter((c) => c.trim()))].map((c) => c.codePointAt(0));
+    let part = 0;
+    for (const block of sheet.split("@font-face").slice(1)) {
+      const file = block.match(/url\(\.\/files\/([^)]+\.woff2)\)/)?.[1];
+      const range = block.match(/unicode-range:\s*([^;]+);/)?.[1];
+      if (!file || !range) continue;
+      const spans = range.split(",").map((r) => r.trim().replace(/^U\+/i, "").split("-").map((h) => parseInt(h, 16)));
+      const mine = chars.filter((cp) => spans.some(([a, b = a]) => cp >= a && cp <= b));
+      if (!mine.length) continue;
+      const src = await readFile(path.join(ROOT, "node_modules/@fontsource", pkg, "files", file));
+      const out = await subsetFont(src, String.fromCodePoint(...mine), { targetFormat: "woff2" });
+      const name = `${script}-${part++}.woff2`;
+      await writeFile(path.join(dir, name), out);
+      files++;
+      css +=
+        `@font-face{font-family:"BUTIII Names ${script}";font-style:normal;font-weight:500;font-display:swap;` +
+        `src:url(/fonts/names/${name}) format("woff2");unicode-range:${mine.map((c) => "U+" + c.toString(16)).join(",")}}\n`;
+    }
+  }
+  return css;
 }
 console.log(`fonts: ${files} woff2 slices for ${Object.keys(SCRIPTS).join(", ")}`);
