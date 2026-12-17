@@ -205,12 +205,14 @@ export const yarsaGhumba = {
       atmosphere: { dust: 0.25, sound: 1 },
       scene: {
         type: "flythrough",
+        // Hub per photo is ILLUSTRATIVE for now (owner's direction) [CONFIRM WITH OWNER]: once each
+        // photo's district is confirmed, set it here and the inset map follows.
         plates: [
-          { photo: "prayer-flags-pass", caption: "flags", desktop: [0.16, -0.02], mobile: [0, -0.21] },
-          { photo: "chorten-valley", caption: "chorten", desktop: [0.24, 0.04], mobile: [0.04, -0.21] },
-          { photo: "high-camp", caption: "camp", desktop: [0.12, -0.05], mobile: [-0.03, -0.21] },
-          { photo: "harvesters-mist", caption: "mist", desktop: [0.25, 0.02], mobile: [0.03, -0.21] },
-          { photo: "harvest-camp", caption: "tents", desktop: [0.15, -0.01], mobile: [0, -0.21] },
+          { photo: "prayer-flags-pass", caption: "flags", desktop: [0.16, -0.02], mobile: [0, -0.21], hub: "darchula" },
+          { photo: "chorten-valley", caption: "chorten", desktop: [0.24, 0.04], mobile: [0.04, -0.21], hub: "bajhang" },
+          { photo: "high-camp", caption: "camp", desktop: [0.12, -0.05], mobile: [-0.03, -0.21], hub: "jumla" },
+          { photo: "harvesters-mist", caption: "mist", desktop: [0.25, 0.02], mobile: [0.03, -0.21], hub: "dolpa" },
+          { photo: "harvest-camp", caption: "tents", desktop: [0.15, -0.01], mobile: [0, -0.21], hub: "dolpa" },
         ],
       },
     },

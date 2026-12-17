@@ -91,7 +91,14 @@ function SceneFor({ chapter: c, ctx: { t, locale } }: { chapter: Chapter; ctx: C
       />
     );
   }
-  return <FlyScene scene={scene} captions={Object.fromEntries(scene.plates.map((p) => [p.caption, t(k(`plates.${p.caption}`))]))} />;
+  const hubs = [...new Set(scene.plates.flatMap((p) => (p.hub ? [p.hub] : [])))];
+  return (
+    <FlyScene
+      scene={scene}
+      captions={Object.fromEntries(scene.plates.map((p) => [p.caption, t(k(`plates.${p.caption}`))]))}
+      hubNames={Object.fromEntries(hubs.map((h) => [h, t(`chapters.hubs.places.${h}`)]))}
+    />
+  );
 }
 
 function Features({ chapter: c, ctx: { t, product, locale } }: { chapter: Chapter; ctx: Ctx }) {
@@ -114,8 +121,7 @@ function Features({ chapter: c, ctx: { t, product, locale } }: { chapter: Chapte
     );
   }
   if (c.feature === "calendar") {
-    const fmt = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
-    const months = Array.from({ length: 12 }, (_, i) => fmt.format(new Date(Date.UTC(2026, i, 15))));
+    const months = monthLabels(locale);
     return (
       <SeasonCalendar months={months} peak={product.season.peak} label={t(k("calendar"))} peakLabel={t(k("peak"))} varies={t(k("varies"))} />
     );
@@ -305,4 +311,18 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
         </>
       );
   }
+}
+
+/**
+ * Month names for a twelve-cell strip: a compact label that fits a narrow cell in every
+ * script, and the full name for the legend, tooltips and screen readers. Vietnamese has no
+ * short month form in CLDR ("Tháng 1"), so it uses the "T1" shorthand Vietnamese calendars print.
+ */
+function monthLabels(locale: string) {
+  const short = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+  const long = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
+  return Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(Date.UTC(2026, i, 15));
+    return { short: locale === "vi" ? `T${i + 1}` : short.format(d), long: long.format(d) };
+  });
 }

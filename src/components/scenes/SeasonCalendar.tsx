@@ -15,7 +15,7 @@ export function SeasonCalendar({
   peakLabel,
   varies,
 }: {
-  months: string[];
+  months: { short: string; long: string }[];
   peak: readonly number[];
   label: string;
   peakLabel: string;
@@ -51,8 +51,9 @@ export function SeasonCalendar({
       <div className="cal-track">
         <ol className="cal-months">
           {months.map((m, i) => (
-            <li key={i} data-peak={peak.includes(i + 1) ? "" : undefined}>
-              <span>{m}</span>
+            <li key={i} title={m.long} data-peak={peak.includes(i + 1) ? "" : undefined}>
+              <span aria-hidden>{m.short}</span>
+              <span className="sr-only">{m.long}</span>
             </li>
           ))}
         </ol>
@@ -61,7 +62,7 @@ export function SeasonCalendar({
       <p className="cal-legend">
         <span className="cal-key" aria-hidden />
         <span>
-          {peakLabel}: {months[first - 1]}–{months[last - 1]}
+          {peakLabel}: {months[first - 1].long} – {months[last - 1].long}
         </span>
         <span className="opacity-60">· {varies}</span>
       </p>

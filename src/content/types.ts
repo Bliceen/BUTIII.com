@@ -75,8 +75,11 @@ export type Scene =
     }
   | {
       type: "flythrough";
-      /** Photo plates the camera flies through, nearest first. Caption key: chapters.<id>.plates.<caption>. */
-      plates: readonly { photo: PhotoId; caption: string; desktop: ViewPoint; mobile: ViewPoint }[];
+      /**
+       * Photo plates the camera flies through, nearest first. Caption key: chapters.<id>.plates.<caption>.
+       * `hub` lights that district on the flight's inset map while the plate is in view.
+       */
+      plates: readonly { photo: PhotoId; caption: string; desktop: ViewPoint; mobile: ViewPoint; hub?: HubId }[];
     };
 
 /** Extra in-copy features for story chapters. */

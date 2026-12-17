@@ -207,6 +207,12 @@ html:not([data-theme]) {
 .chapter {
   height: calc(var(--len) * 100lvh);
 }
+/* Nothing in the journey may widen the page: on phones an overflowing child grows the
+   layout viewport and every fixed layer (stage, scenes, header) slides sideways.
+   clip, unlike hidden, makes no scroll container, so sticky pins keep working. */
+#content {
+  overflow-x: clip;
+}
 @media (max-width: 767px) {
   .chapter {
     height: calc(var(--len-m) * 100lvh);
@@ -1280,6 +1286,68 @@ html[data-theme="light"] .chrome .chrome-btn {
     }
     .scene-fly[data-live] .plate {
       width: 84vw;
+    }
+  }
+
+  /* Inset map: the plate in view lights its hub. Live flight only. */
+  .fly-inset {
+    display: none;
+  }
+  .scene-fly[data-live] .fly-inset {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    position: absolute;
+    inset-inline-end: clamp(1.25rem, 3vw, 3rem);
+    bottom: clamp(1.5rem, 6lvh, 4rem);
+    width: clamp(9rem, 13vw, 13rem);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .fly-inset svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .fly-inset-land {
+    fill: rgb(237 228 211 / 0.05);
+    stroke: rgb(228 189 132 / 0.35);
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+  }
+  .fly-inset-lines {
+    fill: none;
+    stroke: rgb(237 228 211 / 0.12);
+    stroke-width: 0.6;
+    vector-effect: non-scaling-stroke;
+  }
+  .fly-inset [data-hub] {
+    fill: rgb(184 132 70 / 0.16);
+    stroke: rgb(228 189 132 / 0.45);
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+    transition:
+      fill 0.6s var(--ease-soft),
+      filter 0.6s var(--ease-soft);
+  }
+  .fly-inset [data-hub][data-on] {
+    fill: var(--color-gold-soft);
+    stroke: #fff4df;
+    filter: drop-shadow(0 0 6px rgb(228 189 132 / 0.85));
+  }
+  .fly-inset-name {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-gold-soft);
+    min-height: 1em;
+  }
+  @media (max-width: 767px) {
+    .scene-fly[data-live] .fly-inset {
+      top: 4.75rem;
+      bottom: auto;
+      width: 6.5rem;
     }
   }
 

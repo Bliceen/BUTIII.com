@@ -5,6 +5,10 @@ import type { Scene } from "@/content/types";
 import { Photo } from "./Photo";
 import { ease, onSectionProgress, reducedMotion } from "@/motion/sectionProgress";
 import { clamp } from "@/motion/spline";
+import { NEPAL_MAP, type HubId } from "@/content/map.generated";
+
+/** The far west (Karnali + Sudurpashchim), cropped from the origin map's viewBox. */
+const INSET_VIEW = "2 2 450 326";
 
 type FlySpec = Extract<Scene, { type: "flythrough" }>;
 
@@ -23,7 +27,15 @@ const FLIGHT = 0.9;
  *
  * Without JS or with reduced motion the plates are a plain captioned gallery.
  */
-export function FlyScene({ scene, captions }: { scene: FlySpec; captions: Record<string, string> }) {
+export function FlyScene({
+  scene,
+  captions,
+  hubNames,
+}: {
+  scene: FlySpec;
+  captions: Record<string, string>;
+  hubNames: Partial<Record<HubId, string>>;
+}) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -32,6 +44,10 @@ export function FlyScene({ scene, captions }: { scene: FlySpec; captions: Record
     if (!el || !section || reducedMotion()) return;
     const plates = [...el.querySelectorAll<HTMLElement>(".plate")];
     const mists = [...el.querySelectorAll<HTMLElement>(".fly-mist")];
+    const inset = el.querySelector<HTMLElement>(".fly-inset");
+    const insetHubs = new Map([...el.querySelectorAll<SVGPathElement>("[data-hub]")].map((h) => [h.dataset.hub, h]));
+    const insetName = el.querySelector<HTMLElement>(".fly-inset-name");
+    let active = -1;
     el.dataset.live = "";
 
     let W = 0, H = 0, mobile = false, lastP = -1;
@@ -64,6 +80,17 @@ export function FlyScene({ scene, captions }: { scene: FlySpec; captions: Record
         pl.style.transform = `translate3d(${(dx * W * drift).toFixed(1)}px,${(dy * H).toFixed(1)}px,${z.toFixed(1)}px)`;
         pl.style.setProperty("--near", clamp((z + 1400) / 1100).toFixed(3));
       });
+      // The plate in view lights its hub on the inset map; it hands over once a plate is
+      // half-way through fading past the camera (z = -190).
+      const now = Math.min(n - 1, Math.max(0, Math.floor((cam + START + 190) / GAP) + 1));
+      if (now !== active && inset) {
+        active = now;
+        const hub = scene.plates[now].hub;
+        insetHubs.forEach((h, id) => h.toggleAttribute("data-on", id === hub));
+        inset.toggleAttribute("data-on", !!hub);
+        if (insetName) insetName.textContent = hub ? (hubNames[hub] ?? "") : "";
+      }
+      if (inset) inset.style.opacity = clamp((p - 0.04) / 0.08).toFixed(3);
       mists.forEach((m, i) => {
         const z = START - (i + 0.5) * GAP + cam;
         const o = clamp((z + 3800) / 1400) * clamp((-z - 40) / 600);
@@ -89,7 +116,9 @@ export function FlyScene({ scene, captions }: { scene: FlySpec; captions: Record
       el.removeAttribute("style");
       for (const pl of plates) pl.removeAttribute("style");
     };
-  }, [scene]);
+  }, [scene, hubNames]);
+
+  const insetHubs = Object.keys(hubNames) as HubId[];
 
   return (
     <div ref={root} className="scene scene-fly" data-scene="flythrough">
@@ -107,6 +136,19 @@ export function FlyScene({ scene, captions }: { scene: FlySpec; captions: Record
           </figure>
         ))}
       </div>
+      {insetHubs.length > 0 && (
+        <div className="fly-inset" aria-hidden>
+          <svg viewBox={INSET_VIEW} preserveAspectRatio="xMidYMid meet">
+            <path className="fly-inset-land" d={NEPAL_MAP.provinces.karnali.d} />
+            <path className="fly-inset-land" d={NEPAL_MAP.provinces.sudurpashchim.d} />
+            <path className="fly-inset-lines" d={NEPAL_MAP.westDistricts} />
+            {(Object.keys(NEPAL_MAP.hubs) as HubId[]).map((h) => (
+              <path key={h} data-hub={h} d={NEPAL_MAP.hubs[h].d} />
+            ))}
+          </svg>
+          <span className="fly-inset-name" />
+        </div>
+      )}
     </div>
   );
 }
