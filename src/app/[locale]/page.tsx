@@ -1,0 +1,43 @@
+import { getTranslations } from "next-intl/server";
+import { FEATURED } from "@/content/products";
+import { Header } from "@/components/chrome/Header";
+import { Footer } from "@/components/chrome/Footer";
+import { ChapterDots } from "@/components/chrome/ChapterDots";
+import { MobileQuoteBar } from "@/components/chrome/MobileQuoteBar";
+import { Journey } from "@/components/journey/Journey";
+import { Stage } from "@/motion/Stage";
+import { SmoothScroll } from "@/motion/SmoothScroll";
+import { CopyReveal } from "@/motion/CopyReveal";
+
+export default async function Home() {
+  const product = FEATURED;
+  const t = await getTranslations(product.messages);
+  const nav = product.chapters
+    .filter((c) => !c.hideInNav)
+    .map((c) => ({ id: c.id, label: t(`chapters.${c.id}.nav`) }));
+
+  return (
+    <>
+      <SmoothScroll />
+      {/* LCP: the first frame of the film as a real <img>, painted before any JS. */}
+      <img
+        src={`/sequences/${product.sequences.intro ?? product.sequences.hero}/poster.webp`}
+        alt=""
+        aria-hidden
+        fetchPriority="high"
+        decoding="async"
+        className="pointer-events-none fixed inset-0 -z-10 h-lvh w-full object-cover"
+      />
+      <Stage chapters={product.chapters} />
+      <div className="grain" aria-hidden />
+      <Header />
+      <ChapterDots items={nav} />
+      <main id="content">
+        <Journey product={product} />
+      </main>
+      <Footer />
+      <MobileQuoteBar />
+      <CopyReveal />
+    </>
+  );
+}

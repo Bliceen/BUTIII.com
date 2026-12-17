@@ -1,0 +1,604 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   BUTIII design tokens
+   Brand: charcoal #232629 · gold #B88446 · umber #3E271A
+   The stage is a hair darker than the brand charcoal so that the hero frames
+   (edge colour #1F2321) dissolve into it without a visible seam.
+   ========================================================================== */
+
+@theme {
+  --color-stage: #1e2123;
+  --color-charcoal: #232629;
+  --color-ink-950: #121415;
+  --color-ink-900: #181b1d;
+  --color-gold: #b88446;
+  --color-gold-soft: #e4bd84;
+  --color-gold-deep: #8a5f2e;
+  --color-umber: #3e271a;
+  --color-umber-deep: #22150e;
+  --color-parchment: #ede4d3;
+  --color-mist: #a9a296;
+  --color-lightbox: #e8e8e6;
+  --color-ink: #1b1a18;
+
+  --font-display: var(--font-display-stack);
+  --font-sans: var(--font-sans-stack);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-glide: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Fluid type: every size survives 40% text expansion because blocks are
+     width-limited in ch, never height-limited. */
+  --text-label: clamp(0.68rem, 0.62rem + 0.18vw, 0.78rem);
+  --text-body: clamp(0.98rem, 0.92rem + 0.25vw, 1.12rem);
+  --text-lead: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+  --text-chapter: clamp(2.4rem, 1.6rem + 3.6vw, 5.2rem);
+  --text-hero: clamp(2.8rem, 1.7rem + 5vw, 7rem);
+}
+
+/* ---- Font stacks per script ------------------------------------------------
+   Latin/Cyrillic/Vietnamese: Cormorant Garamond italic display + Inter UI.
+   CJK/Thai: self-hosted Noto Serif display (upright: there is no true italic
+   in these scripts, and synthetic slant looks cheap) + the OS's own high-quality
+   sans for body text, which is already installed on every buyer's machine. */
+:root {
+  --font-display-stack: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans-stack: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display-style: italic;
+  --display-tracking: -0.01em;
+  --body-leading: 1.65;
+}
+html[data-script="sc"] {
+  --font-display-stack: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-sans-stack: "Inter Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+html[data-script="tc"] {
+  --font-display-stack: "Cormorant Garamond", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-sans-stack: "Inter Variable", "PingFang TC", "PingFang HK", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+html[data-script="jp"] {
+  --font-display-stack: "Cormorant Garamond", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-sans-stack: "Inter Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+}
+html[data-script="kr"] {
+  --font-display-stack: "Cormorant Garamond", "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  --font-sans-stack: "Inter Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+html[data-script="thai"] {
+  --font-display-stack: "Cormorant Garamond", "Noto Serif Thai", "Thonburi", serif;
+  --font-sans-stack: "Inter Variable", "Noto Sans Thai", "Thonburi", "Leelawadee UI", sans-serif;
+  --body-leading: 1.85;
+}
+html[data-script="sc"],
+html[data-script="tc"],
+html[data-script="jp"],
+html[data-script="kr"],
+html[data-script="thai"] {
+  --display-style: normal;
+  --display-tracking: 0.02em;
+}
+/* CJK line breaking: no orphaned punctuation, Korean keeps words whole. */
+html[data-script="sc"],
+html[data-script="tc"],
+html[data-script="jp"] {
+  line-break: strict;
+}
+html[data-script="kr"] {
+  word-break: keep-all;
+}
+
+/* ---- Base ----------------------------------------------------------------- */
+html {
+  background: var(--color-stage);
+  color: var(--color-parchment);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+body {
+  min-height: 100svh;
+  line-height: var(--body-leading);
+  font-size: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+::selection {
+  background: color-mix(in oklab, var(--color-gold) 55%, transparent);
+  color: var(--color-parchment);
+}
+:focus-visible {
+  outline: 2px solid var(--color-gold-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- Typographic roles ---------------------------------------------------- */
+@utility display {
+  font-family: var(--font-display);
+  font-style: var(--display-style);
+  font-weight: 500;
+  letter-spacing: var(--display-tracking);
+  line-height: 1.02;
+  text-wrap: balance;
+  font-synthesis: none;
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 560;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+/* No uppercase / wide tracking for scripts that have no case. */
+html[data-script="sc"] .eyebrow,
+html[data-script="tc"] .eyebrow,
+html[data-script="jp"] .eyebrow,
+html[data-script="kr"] .eyebrow,
+html[data-script="thai"] .eyebrow {
+  letter-spacing: 0.12em;
+}
+@utility measure {
+  max-width: 34ch;
+}
+@utility measure-wide {
+  max-width: 46ch;
+}
+
+/* ---- Atmosphere ----------------------------------------------------------- */
+/* Film grain: a static SVG noise tile shifted in steps; costs one composited layer. */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.075;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 0.9s steps(6) infinite;
+  mix-blend-mode: overlay;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -4%); }
+  60% { transform: translate(-4%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Light-box theme flips the chrome to ink when the anatomy chapter is on screen. */
+html[data-theme="light"] {
+  --chrome-fg: var(--color-ink);
+}
+html[data-theme="dark"],
+html:not([data-theme]) {
+  --chrome-fg: var(--color-parchment);
+}
+
+/* ---- Reduced motion ------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Component styles sit in the components layer so Tailwind utilities
+   (e.g. max-md:hidden) can still override them. */
+@layer components {
+/* ==========================================================================
+   Journey layout
+   ========================================================================== */
+.chapter {
+  height: calc(var(--len) * 100lvh);
+}
+@media (max-width: 767px) {
+  .chapter {
+    height: calc(var(--len-m) * 100lvh);
+  }
+  /* Phones: object rides the top of the screen, copy sits on a scrim below. */
+  .chapter-pin::before {
+    content: "";
+    position: absolute;
+    inset: 38% 0 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-stage) 88%, transparent) 40%);
+  }
+  .chapter[data-theme="light"] .chapter-pin::before {
+    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-lightbox) 92%, transparent) 40%);
+  }
+}
+.chapter-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: min(36rem, 100%);
+}
+.chapter[data-kind="specs"] .chapter-copy,
+.chapter[data-kind="registry"] .chapter-copy {
+  max-width: min(44rem, 100%);
+}
+.chapter[data-theme="light"] {
+  color: var(--color-ink);
+}
+
+/* Chapter wipes: decorations on the incoming section's top edge. They travel
+   with the scroll, so the "wipe" is the hand-off itself: no timers, no JS. */
+.chapter[data-wipe="gold-bar"]::before,
+.chapter[data-wipe="white-glow"]::before,
+.chapter[data-wipe="dark"]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.chapter[data-wipe="gold-bar"]::before {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-soft) 30%, #fff6e4 50%, var(--color-gold-soft) 70%, transparent);
+  box-shadow:
+    0 0 24px 4px color-mix(in oklab, var(--color-gold) 60%, transparent),
+    0 0 120px 30px color-mix(in oklab, var(--color-gold) 18%, transparent);
+}
+.chapter[data-wipe="white-glow"]::before {
+  height: 40lvh;
+  translate: 0 -50%;
+  background: radial-gradient(60% 50% at 50% 50%, rgb(255 255 255 / 0.55), transparent 70%);
+  filter: blur(8px);
+}
+.chapter[data-wipe="dark"]::before {
+  height: 30lvh;
+  translate: 0 -50%;
+  background: linear-gradient(to bottom, transparent, rgb(10 11 12 / 0.65), transparent);
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+.skip-link {
+  position: fixed;
+  inset-inline-start: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--color-parchment);
+  color: var(--color-ink);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.chrome {
+  color: var(--chrome-fg);
+  transition: color 0.6s var(--ease-soft);
+}
+.chrome::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -2rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(18 20 21 / 0.55), transparent);
+  transition: opacity 0.6s var(--ease-soft);
+}
+html[data-theme="light"] .chrome::before {
+  opacity: 0;
+}
+html[data-theme="light"] .wordmark {
+  filter: invert(1) brightness(0.25) sepia(0.4);
+}
+.wordmark {
+  transition: filter 0.6s var(--ease-soft);
+}
+
+.chrome-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  border: 1px solid color-mix(in oklab, currentColor 22%, transparent);
+  background: color-mix(in oklab, var(--color-ink-950) 30%, transparent);
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 0.3s,
+    background-color 0.3s;
+}
+html[data-theme="light"] .chrome .chrome-btn {
+  background: rgb(255 255 255 / 0.4);
+}
+.chrome-btn:hover {
+  border-color: var(--color-gold);
+}
+
+.btn-gold,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 560;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition:
+    transform 0.4s var(--ease-soft),
+    box-shadow 0.4s var(--ease-soft),
+    background-color 0.3s;
+}
+.btn-gold {
+  color: var(--color-umber-deep);
+  background: linear-gradient(180deg, var(--color-gold-soft), var(--color-gold));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 10px 30px -12px color-mix(in oklab, var(--color-gold) 80%, transparent);
+}
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    0 16px 40px -12px var(--color-gold);
+}
+.btn-sm {
+  min-height: 2.5rem;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.85rem;
+}
+.btn-ghost {
+  border: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+}
+.btn-ghost:hover {
+  border-color: var(--color-gold-soft);
+}
+
+.lang-pop {
+  width: min(20rem, calc(100vw - 2rem));
+  border-radius: 1.1rem;
+  overflow: hidden;
+  color: var(--color-parchment);
+  background: color-mix(in oklab, var(--color-ink-900) 92%, transparent);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.6);
+}
+.lang-search {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: transparent;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  outline: none;
+}
+.lang-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 1rem;
+  line-height: 1.3;
+}
+.lang-item:hover,
+.lang-item:focus-visible {
+  background: rgb(255 255 255 / 0.06);
+  outline: none;
+}
+.lang-item[aria-current="true"] {
+  color: var(--color-gold-soft);
+}
+
+.info-drawer {
+  color: var(--color-parchment);
+  background: var(--color-ink-900);
+  border-inline-start: 1px solid rgb(255 255 255 / 0.07);
+}
+.facts {
+  display: grid;
+  gap: 1.1rem;
+}
+.facts dd {
+  font-size: 1.05rem;
+}
+
+.dot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.2rem 0;
+  color: var(--chrome-fg);
+}
+.dot-mark {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.35;
+  transition:
+    height 0.5s var(--ease-soft),
+    opacity 0.4s,
+    background-color 0.4s;
+}
+.dot[aria-current="step"] .dot-mark {
+  height: 22px;
+  opacity: 1;
+  background: var(--color-gold);
+}
+.dot-label {
+  font-size: 0.75rem;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 6px 0;
+  transition:
+    opacity 0.3s,
+    translate 0.3s var(--ease-soft);
+}
+.dot:hover .dot-label,
+.dot:focus-visible .dot-label,
+.dot[aria-current="step"] .dot-label {
+  opacity: 0.85;
+  translate: 0 0;
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+.chapter[data-kind="lightbox"] .chapter-copy {
+  max-width: min(27rem, 100%);
+}
+.chapter[data-theme="light"] .text-gold-soft {
+  color: var(--color-gold-deep);
+}
+.trust li::before,
+.points li::before {
+  content: "◆";
+  margin-inline-end: 0.5rem;
+  font-size: 0.55em;
+  vertical-align: 0.25em;
+  color: var(--color-gold);
+}
+.points {
+  display: grid;
+  gap: 0.5rem;
+}
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.places li {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--color-gold) 50%, transparent);
+  font-size: 0.9rem;
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  padding: 0.75rem;
+  border-top: 1px solid color-mix(in oklab, var(--color-gold) 45%, transparent);
+  font-size: 0.9rem;
+}
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  font-size: 0.7rem;
+  color: var(--color-gold-soft);
+}
+.hotspots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+.hotspots dt {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.hotspots dd {
+  font-size: 0.82rem;
+  opacity: 0.7;
+}
+.grade-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: color-mix(in oklab, var(--color-ink-950) 55%, transparent);
+  backdrop-filter: blur(8px);
+}
+.grade-card.is-core {
+  border-color: color-mix(in oklab, var(--color-gold) 60%, transparent);
+}
+.spec-table {
+  width: 100%;
+  font-size: 0.86rem;
+  border-collapse: collapse;
+  background: color-mix(in oklab, var(--color-ink-950) 45%, transparent);
+  backdrop-filter: blur(6px);
+}
+.spec-table th,
+.spec-table td {
+  padding: 0.45rem 0.6rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid rgb(255 255 255 / 0.07);
+}
+.spec-table th {
+  width: 40%;
+  font-weight: 500;
+  opacity: 0.65;
+}
+.draft-tag {
+  margin-inline-start: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  border: 1px solid color-mix(in oklab, var(--color-gold) 55%, transparent);
+  color: var(--color-gold-soft);
+  white-space: nowrap;
+}
+.registry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  text-align: start;
+}
+.registry li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 11rem;
+  padding: 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: color-mix(in oklab, var(--color-ink-950) 55%, transparent);
+}
+.registry li.is-live {
+  border-color: color-mix(in oklab, var(--color-gold) 60%, transparent);
+}
+.registry li.is-locked {
+  color: color-mix(in oklab, var(--color-parchment) 60%, transparent);
+  background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 16%, transparent), transparent 60%),
+    color-mix(in oklab, var(--color-ink-950) 55%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+/* ---- Reduced motion: shorter chapters, no pinning theatrics --------------- */
+@media (prefers-reduced-motion: reduce) {
+  .chapter {
+    height: auto;
+    min-height: 100svh;
+  }
+  .chapter-pin {
+    position: relative;
+  }
+}
+}

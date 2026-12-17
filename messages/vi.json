@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "title": "BUTIII · Đông trùng hạ thảo hoang dã Himalaya · Cung ứng thương mại",
+    "description": "Đông trùng hạ thảo hoang dã (Ophiocordyceps sinensis) thu hái thủ công ở độ cao 4.000–6.000 m tại Dolpa, Jumla, Bajhang và Darchula, Nepal. Nguồn cung loại A+ cho nhà nhập khẩu. Mẫu thử có phí từ 5 g.",
+    "ogAlt": "Một con đông trùng hạ thảo nguyên vẹn trên nền tối"
+  },
+  "a11y": { "skipToContent": "Bỏ qua đến nội dung", "stage": "Phim sản phẩm, điều khiển bằng thao tác cuộn" },
+  "header": { "home": "Trang chủ BUTIII", "requestQuote": "Yêu cầu báo giá", "requestQuoteShort": "Báo giá", "info": "Thông tin" },
+  "locale": {
+    "label": "Ngôn ngữ",
+    "change": "Đổi ngôn ngữ, hiện tại: {name}",
+    "search": "Tìm ngôn ngữ",
+    "noResults": "Không có ngôn ngữ nào khớp với “{query}”",
+    "listLabel": "Các ngôn ngữ có sẵn"
+  },
+  "nav": { "chapters": "Chương", "goTo": "Đến {chapter}", "skipIntro": "Bỏ qua phần mở đầu", "backToTop": "Quay lại từ đầu" },
+  "loader": { "label": "Đang chuẩn bị hành trình", "progress": "Đã tải {percent}%" },
+  "info": {
+    "title": "Thông tin nhanh",
+    "close": "Đóng",
+    "facts": {
+      "species": "Loài",
+      "speciesValue": "Ophiocordyceps sinensis",
+      "hubs": "Trung tâm thu mua",
+      "hubsValue": "Dolpa · Jumla · Bajhang · Darchula",
+      "altitude": "Độ cao",
+      "altitudeValue": "4.000–6.000 m",
+      "season": "Mùa thu hái chính",
+      "seasonValue": "Tháng 5–tháng 6",
+      "grade": "Loại chủ lực",
+      "gradeValue": "A+ (loại A vào một số mùa)",
+      "moq": "Đơn hàng tối thiểu",
+      "moqValue": "5 g, dưới dạng mẫu thử có phí"
+    },
+    "disclaimer": "BUTIII cung cấp nguyên liệu thực vật thô cho mục đích thương mại. Mô tả sản phẩm chỉ nói về cách dùng truyền thống và quy cách vật lý, không phải tuyên bố về sức khỏe."
+  },
+  "footer": {
+    "tagline": "Báu vật Himalaya",
+    "language": "Ngôn ngữ",
+    "rights": "© {year} BUTIII. Bảo lưu mọi quyền.",
+    "privacy": "Quyền riêng tư",
+    "terms": "Điều khoản",
+    "disclaimer": "BUTIII cung cấp nguyên liệu thực vật thô cho mục đích thương mại. Mô tả sản phẩm chỉ nói về cách dùng truyền thống và quy cách vật lý, không phải tuyên bố về sức khỏe. Nội dung trên trang này không phải lời khuyên y tế."
+  },
+  "products": {
+    "yarsa": {
+      "name": "Đông trùng hạ thảo (Yarsa Ghumba)",
+      "latin": "Ophiocordyceps sinensis",
+      "number": "Sản phẩm số 01",
+      "chapters": {
+        "find": {
+          "nav": "Khám phá",
+          "label": "Trên giới hạn rừng cây",
+          "title": "Điều không trang trại nào làm ra được.",
+          "body": "Mỗi mùa xuân, chỉ trong vài tuần, những người thu hái ở vùng cao Himalaya của Nepal quỳ trên đồng cỏ núi cao để tìm một cuống nấm còn mảnh hơn que diêm.",
+          "line2": "Mỗi con đều được tìm bằng mắt và nhấc lên bằng tay."
+        },
+        "hero": {
+          "nav": "Đông trùng hạ thảo",
+          "label": "BUTIII · Sản phẩm số 01",
+          "title": "Đông trùng hạ thảo hoang dã, phân loại cho thương mại.",
+          "body": "Thu hái thủ công ở độ cao 4.000 đến 6.000 mét tại vùng Himalaya viễn tây Nepal, tuyển chọn loại A+ và cung cấp cho các nhà nhập khẩu trên toàn thế giới.",
+          "cta": "Yêu cầu báo giá",
+          "secondary": "Xem quy cách",
+          "trust": {
+            "hubs": "Dolpa · Jumla · Bajhang · Darchula",
+            "wild": "Thu hái hoang dã, không nuôi trồng",
+            "sample": "Mẫu thử có phí từ 5 g",
+            "grade": "Nguồn cung chủ lực loại A+"
+          }
+        },
+        "names": {
+          "nav": "Tên gọi & lịch sử",
+          "label": "Mùa hè là cỏ, mùa đông là sâu",
+          "title": "Một sự sống, nhiều tên gọi.",
+          "body": "Yarsagumba ở Nepal, Yartsa Gunbu trong tiếng Tạng, 冬虫夏草 trong tiếng Trung và tiếng Nhật, 동충하초 trong tiếng Hàn. Mọi tên gọi đều chỉ cùng một sự sống kỳ lạ: loài nấm mọc lên từ ấu trùng bên dưới thảm cỏ núi cao.",
+          "history": "Được ghi chép trong văn bản Tây Tạng từ thế kỷ XV và trong dược thư Trung Hoa từ thế kỷ XVII."
+        },
+        "hubs": {
+          "nav": "Nguồn gốc",
+          "label": "Nguồn gốc",
+          "title": "Bốn trung tâm ở miền viễn tây.",
+          "body": "Mạng lưới thu mua của chúng tôi trải khắp Dolpa và Jumla thuộc tỉnh Karnali, Bajhang và Darchula thuộc tỉnh Sudurpashchim: những huyện vùng cao nơi mùa thu hái xuân là một phần đời sống làng bản.",
+          "places": { "dolpa": "Dolpa", "jumla": "Jumla", "bajhang": "Bajhang", "darchula": "Darchula" },
+          "altitude": "4.000–6.000 m"
+        },
+        "season": {
+          "nav": "Mùa vụ",
+          "label": "Mùa vụ",
+          "title": "Tính bằng tuần, không phải tháng.",
+          "body": "Phần lớn vụ thu hái diễn ra từ tháng 5 đến tháng 6, khi tuyết lùi dần và cuống nấm nhô lên khỏi đồng cỏ. Không thể nuôi trồng, nên sản lượng do núi quyết định, không phải nhu cầu."
+        },
+        "tradition": {
+          "nav": "Truyền thống",
+          "label": "Cách dùng truyền thống",
+          "title": "Được trân quý hàng thế kỷ.",
+          "body": "Trong truyền thống Tây Tạng và Trung Hoa, đông trùng hạ thảo từ lâu được quý như một vị bồi bổ, được hầm trong canh hoặc pha như trà. Ngày nay nó cũng là đối tượng của các nghiên cứu khoa học đang tiếp diễn. Chúng tôi cung cấp ở dạng nguyên con, chưa qua chế biến và không đưa ra bất kỳ tuyên bố y tế nào."
+        },
+        "anatomy": {
+          "nav": "Cấu tạo",
+          "label": "Cấu tạo",
+          "title": "Đọc hiểu từng con.",
+          "body": "Một con thật là hai sự sống liền làm một: thân ký chủ và cuống nấm sẫm màu mọc ra từ đầu. Bên trong, mặt cắt đặc và có màu trắng kem.",
+          "hotspots": {
+            "host": "Thân ký chủ",
+            "hostNote": "Màu vàng óng, có đốt, thấy rõ chân",
+            "section": "Mặt cắt ngang",
+            "sectionNote": "Ruột đặc, màu trắng kem",
+            "junction": "Điểm nối cuống và thân",
+            "junctionNote": "Mọc từ đầu, không phải ghép nối",
+            "stroma": "Cuống nấm",
+            "stromaNote": "Nâu sẫm, khô và nguyên vẹn",
+            "apex": "Đỉnh cuống",
+            "apexNote": "Đầu tự nhiên, không gãy"
+          }
+        },
+        "grades": {
+          "nav": "Phân loại",
+          "label": "Phân loại & quy cách",
+          "title": "Cốt lõi là A+.",
+          "body": "Nguồn cung chủ lực của chúng tôi là loại A+: con to, nguyên vẹn, màu đều, cuống còn nguyên. Vào những mùa thu hái con nhỏ hơn, chúng tôi cũng cung cấp loại A và ghi rõ trên mọi báo giá.",
+          "note": "Giá trị tham khảo. Giá trị cuối cùng được ghi theo từng lô trên báo giá."
+        },
+        "sourcing": {
+          "nav": "Thu mua",
+          "label": "Thu mua & chất lượng",
+          "title": "Từ đồng cỏ đến lô hàng niêm phong.",
+          "body": "Do các gia đình vùng cao thu hái, sau đó được làm sạch, sấy khô và phân loại thủ công trước khi đóng gói.",
+          "steps": { "harvest": "Thu hái", "clean": "Làm sạch", "dry": "Sấy khô", "grade": "Phân loại", "pack": "Đóng gói", "dispatch": "Giao hàng" }
+        },
+        "supply": {
+          "nav": "Cung ứng",
+          "label": "Cung ứng",
+          "title": "Bắt đầu với năm gam.",
+          "body": "Đặt mẫu thử có phí từ 5 g, tự tay kiểm tra, rồi mở rộng sang các lô thương mại được báo giá cho thị trường của bạn.",
+          "points": {
+            "sample": "Mẫu thử có phí từ 5 g",
+            "lots": "Lô thương mại báo giá theo từng đơn",
+            "terms": "Đóng gói, chứng từ và vận chuyển xác nhận trong báo giá"
+          }
+        },
+        "next": {
+          "nav": "Tiếp theo từ BUTIII",
+          "label": "Next from BUTIII",
+          "title": "Còn nhiều hơn từ vùng cao Himalaya.",
+          "body": "Đông trùng hạ thảo là sản phẩm đầu tiên. Nhiều thực vật quý hiếm khác của Himalaya đang được chuẩn bị theo cùng một tiêu chuẩn."
+        },
+        "quote": {
+          "nav": "Yêu cầu báo giá",
+          "label": "Yêu cầu báo giá",
+          "title": "Hãy cho chúng tôi biết nhu cầu của bạn.",
+          "body": "Chia sẻ công ty, thị trường, loại hàng và khối lượng, chúng tôi sẽ phản hồi bằng báo giá bằng văn bản."
+        }
+      },
+      "specs": {
+        "scientificName": { "label": "Loài", "value": "Ophiocordyceps sinensis (đồng danh Cordyceps sinensis)" },
+        "origin": { "label": "Xuất xứ", "value": "Dolpa, Jumla, Bajhang, Darchula · Nepal" },
+        "altitude": { "label": "Độ cao thu hái", "value": "4.000–6.000 m" },
+        "season": { "label": "Mùa thu hái", "value": "Tháng 5–tháng 6 (vụ chính)" },
+        "form": { "label": "Dạng", "value": "Nguyên con sấy khô, thân và cuống nguyên vẹn" },
+        "grade": { "label": "Loại", "value": "A+ (chủ lực) · A (theo mùa)" },
+        "piecesPerKg": { "label": "Số con mỗi kg (A+)", "value": "≈ 1.800–2.200" },
+        "length": { "label": "Chiều dài thân (A+)", "value": "≈ 4–5 cm" },
+        "colour": { "label": "Màu sắc", "value": "Thân vàng óng đến nâu vàng; cuống nâu sẫm" },
+        "broken": { "label": "Tỷ lệ gãy (A+)", "value": "≤ 3%" },
+        "moisture": { "label": "Độ ẩm khi đóng gói", "value": "≤ 10%" },
+        "packaging": { "label": "Đóng gói", "value": "Túi trong kín, chống ẩm; hộp ngoài cứng" },
+        "moq": { "label": "Đơn hàng tối thiểu", "value": "5 g (mẫu thử có phí)" },
+        "draft": "Tham khảo"
+      },
+      "grades": {
+        "aPlus": { "name": "A+", "availability": "Nguồn cung chủ lực", "summary": "Con to, nguyên vẹn, màu đều, cuống còn nguyên." },
+        "a": { "name": "A", "availability": "Theo mùa", "summary": "Cung cấp vào những mùa con nhỏ hơn; ghi rõ trên mọi báo giá." }
+      }
+    },
+    "next02": { "name": "Sản phẩm số 02", "teaser": "Từ những sống núi cao. Sắp ra mắt." },
+    "next03": { "name": "Sản phẩm số 03", "teaser": "Một loài thực vật quý của miền viễn tây. Sắp ra mắt." }
+  },
+  "registry": { "live": "Đang cung cấp", "locked": "Đang chuẩn bị", "notify": "Báo cho tôi", "email": "Email công việc", "notifyNote": "Chỉ một email khi ra mắt." }
+}

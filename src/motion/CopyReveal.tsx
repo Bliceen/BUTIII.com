@@ -1,0 +1,34 @@
+"use client";
+
+import { useEffect } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+/**
+ * Scrubbed in/out for every chapter's copy block ([data-copy]).
+ * The HTML is fully visible without JavaScript; this only adds motion.
+ */
+export function CopyReveal() {
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const sections = gsap.utils.toArray<HTMLElement>("[data-chapter]");
+      sections.forEach((section, idx) => {
+        const items = section.querySelectorAll<HTMLElement>("[data-copy] > *");
+        if (!items.length) return;
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: section, start: "top 75%", end: "bottom 25%", scrub: 0.6 },
+        });
+        // The first chapter is already on screen at load: start it visible.
+        if (idx > 0) tl.fromTo(items, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, stagger: 0.04, duration: 0.18, ease: "power2.out" });
+        else tl.set(items, { autoAlpha: 1 });
+        tl.to(items, { autoAlpha: 1, duration: 0.64 });
+        tl.to(items, { autoAlpha: 0, y: -28, stagger: 0.03, duration: 0.18, ease: "power2.in" });
+      });
+      ScrollTrigger.refresh();
+    });
+    return () => mm.revert();
+  }, []);
+  return null;
+}

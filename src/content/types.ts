@@ -1,0 +1,126 @@
+import type { SequenceId } from "./sequences.generated";
+
+/**
+ * Product registry schema.
+ *
+ * A product is DATA: adding one means adding a config file, its frame folders
+ * and a message namespace. Chapter components are chosen by `kind`, so no new
+ * page code is needed for a new product with the same story shape.
+ */
+
+/** Where the object sits on the stage, in fractions of the viewport. */
+export type StageKey = {
+  /** 0..1 position inside the chapter's own scroll. */
+  at: number;
+  /** Horizontal offset from centre, -0.5 (left edge) .. 0.5 (right edge). Mirrored in RTL. */
+  x: number;
+  /** Vertical offset from centre, -0.5 (top) .. 0.5 (bottom). */
+  y: number;
+  /** 1 = fitted to the viewport (cover or contain, see `fit`). */
+  scale: number;
+  opacity?: number;
+  /** 0 = hard frame edge, 1 = edges fully feathered into the stage colour. */
+  feather?: number;
+};
+
+/** [chapter progress 0..1, frame index]. Interpolated by a monotone cubic, so slow zones ease in and out. */
+export type Travel = readonly (readonly [number, number])[];
+
+export type StageLayer = {
+  sequence: SequenceId;
+  fit: "cover" | "contain";
+  travel: Travel;
+  desktop: readonly StageKey[];
+  mobile: readonly StageKey[];
+  /** [progress, darkness 0..1]: a whole-frame veil, only where type must stay legible. */
+  veil?: readonly (readonly [number, number])[];
+};
+
+export type ChapterKind =
+  | "film" // full-bleed scrubbed film (the find)
+  | "hero" // persistent object + headline + CTA
+  | "story" // object + chapter text, sides swap
+  | "parallax" // depth layers (hubs, sourcing)
+  | "lightbox" // light specimen stage (anatomy)
+  | "specs" // tables, grades
+  | "panel" // calm content (supply terms)
+  | "registry" // Next from BUTIII
+  | "quote"; // RFQ + return of the object
+
+export type Wipe = "none" | "gold-bar" | "white-glow" | "dark";
+
+export type Chapter = {
+  /** Also the DOM id / URL hash. */
+  id: string;
+  kind: ChapterKind;
+  /** Scroll length in viewport heights (desktop). Mobile uses `mobileLength` or 70% of this. */
+  length: number;
+  mobileLength?: number;
+  /** Where the copy sits. Mirrored automatically for RTL locales. */
+  side: "left" | "right" | "center";
+  theme: "dark" | "light";
+  wipeIn: Wipe;
+  /** Chapter copy lives at `<product.messages>.chapters.<id>`. */
+  layer?: StageLayer;
+  /** Hidden from the chapter-dot nav (e.g. the intro film). */
+  hideInNav?: boolean;
+};
+
+export type Confirmation = "confirmed" | "draft";
+
+export type SpecRow = {
+  /** Message key under `<product.messages>.specs.<key>` for label + value. */
+  key: string;
+  /** "draft" values are indicative and shown with a "confirmed on quotation" note. */
+  status: Confirmation;
+  /** Owner-review priority for translators (specs and claims are always high). */
+  review: "high" | "normal";
+};
+
+export type Grade = {
+  id: string;
+  /** Message key under `<product.messages>.grades.<id>`. */
+  availability: "core" | "seasonal";
+  status: Confirmation;
+  /** Which hero frame best represents the grade (grade swap in Phase 6). */
+  heroFrame: number;
+};
+
+export type Accent = {
+  /** Primary metal: buttons, rules, focus rings. */
+  primary: string;
+  /** Lighter tint for glows and light-bars. */
+  glow: string;
+  /** Depth colour for parallax layers. */
+  deep: string;
+};
+
+type ProductBase = {
+  id: string;
+  slug: string;
+  /** Root message namespace, e.g. "products.yarsa". */
+  messages: string;
+  accent: Accent;
+  /** Order in the "Next from BUTIII" registry. */
+  order: number;
+};
+
+export type LiveProduct = ProductBase & {
+  status: "live";
+  sequences: { intro?: SequenceId; hero: SequenceId; anatomy?: SequenceId };
+  chapters: readonly Chapter[];
+  specs: readonly SpecRow[];
+  grades: readonly Grade[];
+  /** Smallest order, in grams; shown as a paid sample. */
+  moqGrams: number;
+};
+
+export type LockedProduct = ProductBase & {
+  status: "locked";
+  /** Which "i" of the BUTiii wordmark hints at it: 2 = mountain, 3 = botanical. */
+  glyph: 2 | 3;
+  /** Optional silhouette image (public path) once the owner supplies one. */
+  silhouette?: string;
+};
+
+export type Product = LiveProduct | LockedProduct;

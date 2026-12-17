@@ -1,0 +1,220 @@
+{
+  "meta": {
+    "title": "BUTIII · Wild Himalayan Yarsagumba for trade",
+    "description": "Wild Yarsagumba (Ophiocordyceps sinensis) hand-collected at 4,000–6,000 m in Dolpa, Jumla, Bajhang and Darchula, Nepal. A+ grade supply for importers. Paid samples from 5 g.",
+    "ogAlt": "A whole Yarsagumba piece on a dark stage"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "stage": "Product film, controlled by scrolling"
+  },
+  "header": {
+    "home": "BUTIII home",
+    "requestQuote": "Request a quote",
+    "requestQuoteShort": "Quote",
+    "info": "Info"
+  },
+  "locale": {
+    "label": "Language",
+    "change": "Change language, current: {name}",
+    "search": "Search languages",
+    "noResults": "No language matches “{query}”",
+    "listLabel": "Available languages"
+  },
+  "nav": {
+    "chapters": "Chapters",
+    "goTo": "Go to {chapter}",
+    "skipIntro": "Skip intro",
+    "backToTop": "Back to the beginning"
+  },
+  "loader": {
+    "label": "Preparing the journey",
+    "progress": "{percent}% loaded"
+  },
+  "info": {
+    "title": "Quick facts",
+    "close": "Close",
+    "facts": {
+      "species": "Species",
+      "speciesValue": "Ophiocordyceps sinensis",
+      "hubs": "Collection hubs",
+      "hubsValue": "Dolpa · Jumla · Bajhang · Darchula",
+      "altitude": "Altitude",
+      "altitudeValue": "4,000–6,000 m",
+      "season": "Main harvest",
+      "seasonValue": "May–June",
+      "grade": "Core grade",
+      "gradeValue": "A+ (A in some seasons)",
+      "moq": "Minimum order",
+      "moqValue": "5 g, as a paid sample"
+    },
+    "disclaimer": "BUTIII supplies raw botanical material for trade. Descriptions reflect traditional use and physical specification only, and are not health claims."
+  },
+  "footer": {
+    "tagline": "Himalayan Treasures",
+    "language": "Language",
+    "rights": "© {year} BUTIII. All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "disclaimer": "BUTIII supplies raw botanical material for trade. Product descriptions reflect traditional use and physical specification only, and are not health claims. Nothing on this site is medical advice."
+  },
+  "products": {
+    "yarsa": {
+      "name": "Yarsa Ghumba",
+      "latin": "Ophiocordyceps sinensis",
+      "number": "Product No. 01",
+      "chapters": {
+        "find": {
+          "nav": "The find",
+          "label": "Above the tree line",
+          "title": "A find no farm can make.",
+          "body": "For a few weeks each spring, harvesters in Nepal’s high Himalaya search the alpine meadows on their knees for a stalk no thicker than a matchstick.",
+          "line2": "Every piece is found by eye and lifted by hand."
+        },
+        "hero": {
+          "nav": "Yarsa Ghumba",
+          "label": "BUTIII · Product No. 01",
+          "title": "Wild Yarsagumba, graded for trade.",
+          "body": "Hand-collected between 4,000 and 6,000 metres in Nepal’s far-west Himalaya, sorted to A+ grade and supplied to importers worldwide.",
+          "cta": "Request a quote",
+          "secondary": "See the specification",
+          "trust": {
+            "hubs": "Dolpa · Jumla · Bajhang · Darchula",
+            "wild": "Wild-harvested, never cultivated",
+            "sample": "Paid samples from 5 g",
+            "grade": "A+ grade core supply"
+          }
+        },
+        "names": {
+          "nav": "Names & history",
+          "label": "Summer grass, winter worm",
+          "title": "One life, many names.",
+          "body": "Yarsagumba in Nepal, Yartsa Gunbu in Tibetan, 冬虫夏草 in Chinese and Japanese, 동충하초 in Korean. Every name describes the same strange life: a fungus that grows from a caterpillar beneath the alpine turf.",
+          "history": "Recorded in Tibetan texts by the fifteenth century and in Chinese materia medica by the seventeenth."
+        },
+        "hubs": {
+          "nav": "Origin",
+          "label": "Origin",
+          "title": "Four hubs in the far west.",
+          "body": "Our collection network spans Dolpa and Jumla in Karnali Province and Bajhang and Darchula in Sudurpashchim Province: high districts where the spring harvest is part of village life.",
+          "places": {
+            "dolpa": "Dolpa",
+            "jumla": "Jumla",
+            "bajhang": "Bajhang",
+            "darchula": "Darchula"
+          },
+          "altitude": "4,000–6,000 m"
+        },
+        "season": {
+          "nav": "Season",
+          "label": "Season",
+          "title": "Weeks, not months.",
+          "body": "Most of the harvest happens between May and June, when the snow retreats and the stroma pushes up through the meadow. It cannot be farmed, so supply is set by the mountain, not by demand."
+        },
+        "tradition": {
+          "nav": "Tradition",
+          "label": "Traditional use",
+          "title": "Valued for centuries.",
+          "body": "In Tibetan and Chinese traditional practice, Yarsagumba has long been prized as a tonic, simmered in broths or steeped as tea. Today it is also the subject of ongoing scientific research. We supply it as a whole, raw botanical and make no medical claims."
+        },
+        "anatomy": {
+          "nav": "Anatomy",
+          "label": "Anatomy",
+          "title": "Read the piece.",
+          "body": "A genuine piece is two lives joined as one: the host body and the dark fungal stroma that grows from its head. Inside, the cross-section is dense and creamy-white.",
+          "hotspots": {
+            "host": "Host body",
+            "hostNote": "Golden, segmented, legs visible",
+            "section": "Cross-section",
+            "sectionNote": "Dense, creamy-white interior",
+            "junction": "Stroma–host junction",
+            "junctionNote": "Grows from the head, never joined",
+            "stroma": "Fungal stroma",
+            "stromaNote": "Dark brown, dry and intact",
+            "apex": "Fruiting apex",
+            "apexNote": "Natural, unbroken tip"
+          }
+        },
+        "grades": {
+          "nav": "Grades",
+          "label": "Grades & specification",
+          "title": "A+ at the core.",
+          "body": "Our core supply is A+: large, whole, evenly coloured pieces with the stroma intact. In seasons when the harvest runs smaller we also offer A grade, declared as such on every quotation.",
+          "note": "Indicative values. Final values are stated lot by lot on your quotation."
+        },
+        "sourcing": {
+          "nav": "Sourcing",
+          "label": "Sourcing & quality",
+          "title": "From meadow to sealed lot.",
+          "body": "Collected by highland families, then cleaned, dried and hand-sorted by grade before packing.",
+          "steps": {
+            "harvest": "Harvest",
+            "clean": "Cleaning",
+            "dry": "Drying",
+            "grade": "Grading",
+            "pack": "Packing",
+            "dispatch": "Dispatch"
+          }
+        },
+        "supply": {
+          "nav": "Supply",
+          "label": "Supply",
+          "title": "Start with five grams.",
+          "body": "Order a paid sample from 5 g, inspect it in your own hands, then scale to trade lots quoted for your market.",
+          "points": {
+            "sample": "Paid samples from 5 g",
+            "lots": "Trade lots quoted per order",
+            "terms": "Packaging, documents and shipping confirmed on quotation"
+          }
+        },
+        "next": {
+          "nav": "Next from BUTIII",
+          "label": "Next from BUTIII",
+          "title": "More from the high Himalaya.",
+          "body": "Yarsa Ghumba is the first. More rare Himalayan botanicals are being prepared to the same standard."
+        },
+        "quote": {
+          "nav": "Request a quote",
+          "label": "Request a quote",
+          "title": "Tell us what you need.",
+          "body": "Share your company, market, grade and volume, and we will reply with a written quotation."
+        }
+      },
+      "specs": {
+        "scientificName": { "label": "Species", "value": "Ophiocordyceps sinensis (syn. Cordyceps sinensis)" },
+        "origin": { "label": "Origin", "value": "Dolpa, Jumla, Bajhang, Darchula · Nepal" },
+        "altitude": { "label": "Collection altitude", "value": "4,000–6,000 m" },
+        "season": { "label": "Harvest season", "value": "May–June (main harvest)" },
+        "form": { "label": "Form", "value": "Whole dried pieces, host and stroma intact" },
+        "grade": { "label": "Grade", "value": "A+ (core) · A (seasonal)" },
+        "piecesPerKg": { "label": "Pieces per kg (A+)", "value": "≈ 1,800–2,200" },
+        "length": { "label": "Host body length (A+)", "value": "≈ 4–5 cm" },
+        "colour": { "label": "Colour", "value": "Golden-yellow to golden-brown body; dark-brown stroma" },
+        "broken": { "label": "Broken pieces (A+)", "value": "≤ 3%" },
+        "moisture": { "label": "Moisture at packing", "value": "≤ 10%" },
+        "packaging": { "label": "Packaging", "value": "Sealed moisture-proof inner pack, rigid outer case" },
+        "moq": { "label": "Minimum order", "value": "5 g (paid sample)" },
+        "draft": "Indicative"
+      },
+      "grades": {
+        "aPlus": { "name": "A+", "availability": "Core supply", "summary": "Large, whole, evenly coloured pieces, stroma intact." },
+        "a": { "name": "A", "availability": "Seasonal", "summary": "Offered in seasons when the harvest runs smaller; declared on every quotation." }
+      }
+    },
+    "next02": {
+      "name": "Product No. 02",
+      "teaser": "From the high ridges. Revealed soon."
+    },
+    "next03": {
+      "name": "Product No. 03",
+      "teaser": "A rare botanical of the far west. Revealed soon."
+    }
+  },
+  "registry": {
+    "live": "Available now",
+    "locked": "In preparation",
+    "notify": "Notify me",
+    "email": "Work email",
+    "notifyNote": "One email when it launches. Nothing else."
+  }
+}

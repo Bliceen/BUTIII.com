@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "title": "BUTIII · 喜馬拉雅野生冬蟲夏草 · 貿易供應",
+    "description": "野生冬蟲夏草（Ophiocordyceps sinensis），採自尼泊爾多爾帕、久姆拉、巴章、達丘拉海拔4,000–6,000公尺的高山草甸。為進口商提供A+級貨源，付費樣品5克起。",
+    "ogAlt": "深色背景上的一根完整冬蟲夏草"
+  },
+  "a11y": {
+    "skipToContent": "跳至正文",
+    "stage": "隨頁面捲動播放的產品影像"
+  },
+  "header": {
+    "home": "BUTIII 首頁",
+    "requestQuote": "索取報價",
+    "requestQuoteShort": "報價",
+    "info": "資訊"
+  },
+  "locale": {
+    "label": "語言",
+    "change": "切換語言，目前：{name}",
+    "search": "搜尋語言",
+    "noResults": "沒有與「{query}」相符的語言",
+    "listLabel": "可選語言"
+  },
+  "nav": {
+    "chapters": "章節",
+    "goTo": "前往：{chapter}",
+    "skipIntro": "跳過開場",
+    "backToTop": "返回開頭"
+  },
+  "loader": {
+    "label": "正在準備旅程",
+    "progress": "已載入 {percent}%"
+  },
+  "info": {
+    "title": "速覽",
+    "close": "關閉",
+    "facts": {
+      "species": "物種",
+      "speciesValue": "Ophiocordyceps sinensis",
+      "hubs": "採集中心",
+      "hubsValue": "多爾帕 · 久姆拉 · 巴章 · 達丘拉",
+      "altitude": "海拔",
+      "altitudeValue": "4,000–6,000 公尺",
+      "season": "主採季",
+      "seasonValue": "5月–6月",
+      "grade": "核心等級",
+      "gradeValue": "A+（部分年份提供A級）",
+      "moq": "最低訂購量",
+      "moqValue": "5克（付費樣品）"
+    },
+    "disclaimer": "BUTIII 供應作貿易用途的天然植物原料。產品描述僅涉及傳統用途及物理規格，並不構成任何健康聲稱。"
+  },
+  "footer": {
+    "tagline": "喜馬拉雅珍寶",
+    "language": "語言",
+    "rights": "© {year} BUTIII。版權所有。",
+    "privacy": "隱私權政策",
+    "terms": "條款",
+    "disclaimer": "BUTIII 供應作貿易用途的天然植物原料。產品描述僅涉及傳統用途及物理規格，並不構成任何健康聲稱。本網站內容並非醫療建議。"
+  },
+  "products": {
+    "yarsa": {
+      "name": "冬蟲夏草",
+      "latin": "Ophiocordyceps sinensis",
+      "number": "產品 No. 01",
+      "chapters": {
+        "find": {
+          "nav": "發現",
+          "label": "林線之上",
+          "title": "無法人工種植的發現。",
+          "body": "每年春季短短數週，尼泊爾喜馬拉雅高山的採集者跪伏在高山草甸上，尋找比火柴棒還細的子座。",
+          "line2": "每一根都憑肉眼尋得，親手採起。"
+        },
+        "hero": {
+          "nav": "冬蟲夏草",
+          "label": "BUTIII · 產品 No. 01",
+          "title": "野生冬蟲夏草，為貿易而分級。",
+          "body": "採自尼泊爾遠西部喜馬拉雅海拔4,000至6,000公尺，按A+級分選，供應全球進口商。",
+          "cta": "索取報價",
+          "secondary": "查看規格",
+          "trust": {
+            "hubs": "多爾帕 · 久姆拉 · 巴章 · 達丘拉",
+            "wild": "純野生採集，絕非人工培植",
+            "sample": "付費樣品5克起",
+            "grade": "A+級核心貨源"
+          }
+        },
+        "names": {
+          "nav": "名稱與歷史",
+          "label": "夏為草，冬為蟲",
+          "title": "同一生命，多個名字。",
+          "body": "尼泊爾稱 Yarsagumba，藏語稱 Yartsa Gunbu，中文及日文寫作冬蟲夏草，韓文為동충하초。每個名字描述的都是同一種奇特的生命：一種從高山草皮下的幼蟲體內長出的真菌。",
+          "history": "十五世紀已見於藏文典籍，十七世紀載入中國本草文獻。"
+        },
+        "hubs": {
+          "nav": "產地",
+          "label": "產地",
+          "title": "遠西部的四個採集中心。",
+          "body": "我們的採集網路覆蓋卡爾納利省的多爾帕及久姆拉，以及遠西省的巴章及達丘拉——在這些高山地區，春季採集是村落生活的一部分。",
+          "places": {
+            "dolpa": "多爾帕",
+            "jumla": "久姆拉",
+            "bajhang": "巴章",
+            "darchula": "達丘拉"
+          },
+          "altitude": "4,000–6,000 公尺"
+        },
+        "season": {
+          "nav": "採季",
+          "label": "採季",
+          "title": "以週計，而非以月計。",
+          "body": "大部分採集集中在5月至6月，積雪消退，子座破土而出。它無法人工種植，因此供應量由大山決定，而非由需求決定。"
+        },
+        "tradition": {
+          "nav": "傳統",
+          "label": "傳統用途",
+          "title": "珍視數百年。",
+          "body": "在藏醫及中醫傳統中，冬蟲夏草一直被視為珍貴的滋補之品，常用於燉湯或泡茶。如今它也是持續進行的科學研究對象。我們以完整、未經加工的天然植物形態供應，不作任何醫療聲稱。"
+        },
+        "anatomy": {
+          "nav": "結構",
+          "label": "結構解析",
+          "title": "讀懂每一根。",
+          "body": "真品由兩部分天然相連：蟲體，以及從其頭部長出的深色真菌子座。截面緻密，呈乳白色。",
+          "hotspots": {
+            "host": "蟲體",
+            "hostNote": "金黃色，環節分明，足部清晰可見",
+            "section": "橫切面",
+            "sectionNote": "緻密的乳白色內部",
+            "junction": "子座與蟲體連接處",
+            "junctionNote": "自頭部長出，絕非拼接",
+            "stroma": "真菌子座",
+            "stromaNote": "深褐色，乾燥完整",
+            "apex": "子座頂端",
+            "apexNote": "自然完整的末梢"
+          }
+        },
+        "grades": {
+          "nav": "等級",
+          "label": "等級與規格",
+          "title": "以A+為核心。",
+          "body": "我們的核心貨源為A+級：個大、完整、色澤均勻、子座完好。在採收個頭偏小的年份，我們也提供A級，並在每份報價中如實註明。",
+          "note": "參考數值。最終數值將按批次於報價中註明。"
+        },
+        "sourcing": {
+          "nav": "溯源",
+          "label": "溯源與品質",
+          "title": "由草甸到密封批次。",
+          "body": "由高山家庭採集，經清理、乾燥並按等級手工分選後包裝。",
+          "steps": {
+            "harvest": "採集",
+            "clean": "清理",
+            "dry": "乾燥",
+            "grade": "分級",
+            "pack": "包裝",
+            "dispatch": "發運"
+          }
+        },
+        "supply": {
+          "nav": "供應",
+          "label": "供應",
+          "title": "由五克開始。",
+          "body": "先訂購5克起的付費樣品，親手驗看，再按您的市場報價擴展至貿易批量。",
+          "points": {
+            "sample": "付費樣品5克起",
+            "lots": "貿易批量逐單報價",
+            "terms": "包裝、文件及運輸於報價中確認"
+          }
+        },
+        "next": {
+          "nav": "BUTIII 新品",
+          "label": "BUTIII 新品預告",
+          "title": "更多來自喜馬拉雅高地。",
+          "body": "冬蟲夏草只是第一款。更多珍稀喜馬拉雅植物正按同一標準準備中。"
+        },
+        "quote": {
+          "nav": "索取報價",
+          "label": "索取報價",
+          "title": "告訴我們您的需求。",
+          "body": "請提供公司、市場、等級及數量，我們將回覆書面報價。"
+        }
+      },
+      "specs": {
+        "scientificName": {
+          "label": "物種",
+          "value": "Ophiocordyceps sinensis（異名 Cordyceps sinensis）"
+        },
+        "origin": {
+          "label": "產地",
+          "value": "尼泊爾 · 多爾帕、久姆拉、巴章、達丘拉"
+        },
+        "altitude": {
+          "label": "採集海拔",
+          "value": "4,000–6,000 公尺"
+        },
+        "season": {
+          "label": "採集季節",
+          "value": "5月–6月（主採季）"
+        },
+        "form": {
+          "label": "形態",
+          "value": "完整乾品，蟲體與子座完好"
+        },
+        "grade": {
+          "label": "等級",
+          "value": "A+（核心）· A（季節性）"
+        },
+        "piecesPerKg": {
+          "label": "每公斤根數（A+）",
+          "value": "約 1,800–2,200 根"
+        },
+        "length": {
+          "label": "蟲體長度（A+）",
+          "value": "約 4–5 公分"
+        },
+        "colour": {
+          "label": "色澤",
+          "value": "蟲體金黃至金褐色；子座深褐色"
+        },
+        "broken": {
+          "label": "斷草比例（A+）",
+          "value": "≤ 3%"
+        },
+        "moisture": {
+          "label": "包裝時含水量",
+          "value": "≤ 10%"
+        },
+        "packaging": {
+          "label": "包裝",
+          "value": "密封防潮內包裝，硬質外盒"
+        },
+        "moq": {
+          "label": "最低訂購量",
+          "value": "5克（付費樣品）"
+        },
+        "draft": "參考值"
+      },
+      "grades": {
+        "aPlus": {
+          "name": "A+",
+          "availability": "核心貨源",
+          "summary": "個大完整，色澤均勻，子座完好。"
+        },
+        "a": {
+          "name": "A",
+          "availability": "季節性",
+          "summary": "在採收個頭偏小的年份提供，每份報價均會註明。"
+        }
+      }
+    },
+    "next02": {
+      "name": "產品 No. 02",
+      "teaser": "來自高山山脊。即將揭曉。"
+    },
+    "next03": {
+      "name": "產品 No. 03",
+      "teaser": "遠西部的珍稀植物。即將揭曉。"
+    }
+  },
+  "registry": {
+    "live": "現已供應",
+    "locked": "籌備中",
+    "notify": "上市時通知我",
+    "email": "工作電子郵件",
+    "notifyNote": "只會在上市時發送一封電子郵件。"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "title": "BUTIII · Yarsagumba selvatico dell’Himalaya per il commercio",
+    "description": "Yarsagumba selvatico (Ophiocordyceps sinensis) raccolto a mano tra 4.000 e 6.000 m a Dolpa, Jumla, Bajhang e Darchula, Nepal. Fornitura in qualità A+ per importatori. Campioni a pagamento da 5 g.",
+    "ogAlt": "Un esemplare intero di yarsagumba su un palco scuro"
+  },
+  "a11y": { "skipToContent": "Vai al contenuto", "stage": "Filmato del prodotto, guidato dallo scorrimento" },
+  "header": { "home": "Home BUTIII", "requestQuote": "Richiedi un preventivo", "requestQuoteShort": "Preventivo", "info": "Info" },
+  "locale": {
+    "label": "Lingua",
+    "change": "Cambia lingua, attuale: {name}",
+    "search": "Cerca una lingua",
+    "noResults": "Nessuna lingua corrisponde a «{query}»",
+    "listLabel": "Lingue disponibili"
+  },
+  "nav": { "chapters": "Capitoli", "goTo": "Vai a {chapter}", "skipIntro": "Salta l’intro", "backToTop": "Torna all’inizio" },
+  "loader": { "label": "Stiamo preparando il viaggio", "progress": "{percent}% caricato" },
+  "info": {
+    "title": "In breve",
+    "close": "Chiudi",
+    "facts": {
+      "species": "Specie",
+      "speciesValue": "Ophiocordyceps sinensis",
+      "hubs": "Centri di raccolta",
+      "hubsValue": "Dolpa · Jumla · Bajhang · Darchula",
+      "altitude": "Altitudine",
+      "altitudeValue": "4.000–6.000 m",
+      "season": "Raccolta principale",
+      "seasonValue": "maggio–giugno",
+      "grade": "Qualità principale",
+      "gradeValue": "A+ (A in alcune stagioni)",
+      "moq": "Ordine minimo",
+      "moqValue": "5 g, come campione a pagamento"
+    },
+    "disclaimer": "BUTIII fornisce materia prima vegetale destinata al commercio. Le descrizioni riguardano esclusivamente l’uso tradizionale e le caratteristiche fisiche e non costituiscono indicazioni sulla salute."
+  },
+  "footer": {
+    "tagline": "Tesori dell’Himalaya",
+    "language": "Lingua",
+    "rights": "© {year} BUTIII. Tutti i diritti riservati.",
+    "privacy": "Privacy",
+    "terms": "Termini",
+    "disclaimer": "BUTIII fornisce materia prima vegetale destinata al commercio. Le descrizioni dei prodotti riguardano esclusivamente l’uso tradizionale e le caratteristiche fisiche e non costituiscono indicazioni sulla salute. Nulla in questo sito costituisce un consiglio medico."
+  },
+  "products": {
+    "yarsa": {
+      "name": "Yarsa Ghumba",
+      "latin": "Ophiocordyceps sinensis",
+      "number": "Prodotto n. 01",
+      "chapters": {
+        "find": {
+          "nav": "La scoperta",
+          "label": "Oltre il limite degli alberi",
+          "title": "Una scoperta che nessuna coltivazione può dare.",
+          "body": "Ogni primavera, per poche settimane, i raccoglitori dell’alto Himalaya nepalese percorrono in ginocchio i prati alpini alla ricerca di uno stelo più sottile di un fiammifero.",
+          "line2": "Ogni esemplare è trovato a occhio e sollevato a mano."
+        },
+        "hero": {
+          "nav": "Yarsa Ghumba",
+          "label": "BUTIII · Prodotto n. 01",
+          "title": "Yarsagumba selvatico, selezionato per il commercio.",
+          "body": "Raccolto a mano tra 4.000 e 6.000 metri nell’Himalaya dell’estremo ovest del Nepal, selezionato in qualità A+ e fornito agli importatori di tutto il mondo.",
+          "cta": "Richiedi un preventivo",
+          "secondary": "Vedi la specifica",
+          "trust": {
+            "hubs": "Dolpa · Jumla · Bajhang · Darchula",
+            "wild": "Raccolta spontanea, mai coltivato",
+            "sample": "Campioni a pagamento da 5 g",
+            "grade": "Fornitura principale in A+"
+          }
+        },
+        "names": {
+          "nav": "Nomi e storia",
+          "label": "Erba d’estate, verme d’inverno",
+          "title": "Una vita, molti nomi.",
+          "body": "Yarsagumba in Nepal, Yartsa Gunbu in tibetano, 冬虫夏草 in cinese e giapponese, 동충하초 in coreano. Ogni nome descrive la stessa strana vita: un fungo che cresce da un bruco sotto il manto erboso alpino.",
+          "history": "Documentato nei testi tibetani dal XV secolo e nella materia medica cinese dal XVII."
+        },
+        "hubs": {
+          "nav": "Origine",
+          "label": "Origine",
+          "title": "Quattro centri nell’estremo ovest.",
+          "body": "La nostra rete di raccolta copre Dolpa e Jumla nella provincia di Karnali e Bajhang e Darchula nella provincia di Sudurpashchim: distretti d’alta quota dove la raccolta primaverile fa parte della vita dei villaggi.",
+          "places": { "dolpa": "Dolpa", "jumla": "Jumla", "bajhang": "Bajhang", "darchula": "Darchula" },
+          "altitude": "4.000–6.000 m"
+        },
+        "season": {
+          "nav": "Stagione",
+          "label": "Stagione",
+          "title": "Settimane, non mesi.",
+          "body": "Gran parte della raccolta avviene tra maggio e giugno, quando la neve si ritira e lo stroma spunta dal prato. Non si può coltivare: è la montagna a decidere l’offerta, non la domanda."
+        },
+        "tradition": {
+          "nav": "Tradizione",
+          "label": "Uso tradizionale",
+          "title": "Apprezzato da secoli.",
+          "body": "Nelle tradizioni tibetana e cinese lo yarsagumba è da tempo stimato come tonico, cotto lentamente nei brodi o infuso come tè. Oggi è anche oggetto di ricerche scientifiche in corso. Lo forniamo come materia vegetale intera e grezza, senza alcuna indicazione medica."
+        },
+        "anatomy": {
+          "nav": "Anatomia",
+          "label": "Anatomia",
+          "title": "Leggere l’esemplare.",
+          "body": "Un esemplare autentico sono due vite unite in una: il corpo dell’ospite e lo stroma fungino scuro che cresce dalla sua testa. In sezione l’interno è compatto e bianco crema.",
+          "hotspots": {
+            "host": "Corpo dell’ospite",
+            "hostNote": "Dorato, segmentato, zampe visibili",
+            "section": "Sezione trasversale",
+            "sectionNote": "Interno compatto, bianco crema",
+            "junction": "Giunzione stroma–ospite",
+            "junctionNote": "Cresce dalla testa, mai incollato",
+            "stroma": "Stroma fungino",
+            "stromaNote": "Marrone scuro, asciutto e integro",
+            "apex": "Apice dello stroma",
+            "apexNote": "Punta naturale, integra"
+          }
+        },
+        "grades": {
+          "nav": "Qualità",
+          "label": "Qualità e specifica",
+          "title": "A+ al centro.",
+          "body": "La nostra fornitura principale è in qualità A+: esemplari grandi, interi, di colore uniforme, con lo stroma integro. Nelle stagioni in cui la raccolta è più piccola offriamo anche la qualità A, indicata come tale in ogni preventivo.",
+          "note": "Valori indicativi. I valori definitivi sono indicati lotto per lotto nel preventivo."
+        },
+        "sourcing": {
+          "nav": "Approvvigionamento",
+          "label": "Approvvigionamento e qualità",
+          "title": "Dal prato al lotto sigillato.",
+          "body": "Raccolto da famiglie degli altipiani, poi pulito, essiccato e selezionato a mano per qualità prima del confezionamento.",
+          "steps": { "harvest": "Raccolta", "clean": "Pulizia", "dry": "Essiccazione", "grade": "Selezione", "pack": "Confezionamento", "dispatch": "Spedizione" }
+        },
+        "supply": {
+          "nav": "Fornitura",
+          "label": "Fornitura",
+          "title": "Iniziate da cinque grammi.",
+          "body": "Ordinate un campione a pagamento da 5 g, verificatelo con le vostre mani, poi passate a lotti commerciali quotati per il vostro mercato.",
+          "points": {
+            "sample": "Campioni a pagamento da 5 g",
+            "lots": "Lotti commerciali quotati per ordine",
+            "terms": "Imballaggio, documenti e spedizione confermati nel preventivo"
+          }
+        },
+        "next": {
+          "nav": "Presto da BUTIII",
+          "label": "Next from BUTIII",
+          "title": "Ancora dall’alto Himalaya.",
+          "body": "Lo Yarsa Ghumba è il primo. Altre rare piante himalayane sono in preparazione secondo lo stesso standard."
+        },
+        "quote": {
+          "nav": "Richiedi un preventivo",
+          "label": "Richiedi un preventivo",
+          "title": "Diteci di cosa avete bisogno.",
+          "body": "Indicate azienda, mercato, qualità e volume: risponderemo con un preventivo scritto."
+        }
+      },
+      "specs": {
+        "scientificName": { "label": "Specie", "value": "Ophiocordyceps sinensis (sin. Cordyceps sinensis)" },
+        "origin": { "label": "Origine", "value": "Dolpa, Jumla, Bajhang, Darchula · Nepal" },
+        "altitude": { "label": "Altitudine di raccolta", "value": "4.000–6.000 m" },
+        "season": { "label": "Stagione di raccolta", "value": "maggio–giugno (raccolta principale)" },
+        "form": { "label": "Forma", "value": "Esemplari interi essiccati, ospite e stroma integri" },
+        "grade": { "label": "Qualità", "value": "A+ (principale) · A (stagionale)" },
+        "piecesPerKg": { "label": "Pezzi per kg (A+)", "value": "≈ 1.800–2.200" },
+        "length": { "label": "Lunghezza del corpo (A+)", "value": "≈ 4–5 cm" },
+        "colour": { "label": "Colore", "value": "Corpo da giallo dorato a bruno dorato; stroma marrone scuro" },
+        "broken": { "label": "Pezzi rotti (A+)", "value": "≤ 3%" },
+        "moisture": { "label": "Umidità al confezionamento", "value": "≤ 10%" },
+        "packaging": { "label": "Imballaggio", "value": "Busta interna sigillata antiumidità, astuccio esterno rigido" },
+        "moq": { "label": "Ordine minimo", "value": "5 g (campione a pagamento)" },
+        "draft": "Indicativo"
+      },
+      "grades": {
+        "aPlus": { "name": "A+", "availability": "Fornitura principale", "summary": "Esemplari grandi, interi, di colore uniforme, stroma integro." },
+        "a": { "name": "A", "availability": "Stagionale", "summary": "Offerta nelle stagioni di raccolta più piccola; indicata in ogni preventivo." }
+      }
+    },
+    "next02": { "name": "Prodotto n. 02", "teaser": "Dalle alte creste. Presto svelato." },
+    "next03": { "name": "Prodotto n. 03", "teaser": "Una pianta rara dell’estremo ovest. Presto svelata." }
+  },
+  "registry": { "live": "Disponibile", "locked": "In preparazione", "notify": "Avvisami", "email": "E-mail di lavoro", "notifyNote": "Una sola e-mail al lancio. Nient’altro." }
+}
