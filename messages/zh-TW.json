@@ -12,7 +12,10 @@
     "home": "BUTIII 首頁",
     "requestQuote": "索取報價",
     "requestQuoteShort": "報價",
-    "info": "資訊"
+    "info": "資訊",
+    "sound": "聲音",
+    "soundOn": "開啟環境音",
+    "soundOff": "關閉環境音"
   },
   "locale": {
     "label": "語言",
@@ -25,11 +28,13 @@
     "chapters": "章節",
     "goTo": "前往：{chapter}",
     "skipIntro": "跳過開場",
-    "backToTop": "返回開頭"
+    "backToTop": "返回開頭",
+    "scroll": "向下捲動"
   },
   "loader": {
     "label": "正在準備旅程",
-    "progress": "已載入 {percent}%"
+    "progress": "已載入 {percent}%",
+    "skip": "略過"
   },
   "info": {
     "title": "速覽",

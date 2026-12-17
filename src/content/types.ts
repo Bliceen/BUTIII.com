@@ -34,6 +34,20 @@ export type StageLayer = {
   mobile: readonly StageKey[];
   /** [progress, darkness 0..1]: a whole-frame veil, only where type must stay legible. */
   veil?: readonly (readonly [number, number])[];
+  /** [progress, 0..1]: warm light over the whole stage (hand-offs: the film "flares" into the next scene). */
+  bloom?: readonly (readonly [number, number])[];
+  /** [progress, 0..1]: soft back-light behind the object, following it. */
+  halo?: readonly (readonly [number, number])[];
+};
+
+/** Ambient layers drawn above the stage; values blend between neighbouring chapters. */
+export type Atmosphere = {
+  /** Gold dust motes, 0..1. */
+  dust?: number;
+  /** Light shafts falling on the object, 0..1. */
+  rays?: number;
+  /** Ambient sound level multiplier, 0..1 (default 1). */
+  sound?: number;
 };
 
 export type ChapterKind =
@@ -64,6 +78,7 @@ export type Chapter = {
   layer?: StageLayer;
   /** Hidden from the chapter-dot nav (e.g. the intro film). */
   hideInNav?: boolean;
+  atmosphere?: Atmosphere;
 };
 
 export type Confirmation = "confirmed" | "draft";

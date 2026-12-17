@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { keyed, lerp, monotone } from "../src/motion/spline";
 import { PRODUCTS } from "../src/content/products";
+import type { StageKey, StageLayer } from "../src/content/types";
 import { SEQUENCES } from "../src/content/sequences.generated";
 
 test("monotone spline hits every key and never overshoots", () => {
@@ -55,6 +56,24 @@ test("every product chapter stays inside its film and its keys are ordered", () 
       }
       for (const keys of [c.layer.desktop, c.layer.mobile]) {
         for (let i = 1; i < keys.length; i++) assert.ok(keys[i].at >= keys[i - 1].at, `${c.id} key order`);
+      }
+    }
+  }
+});
+
+test("the object never jumps: chained chapters share their boundary key and frame", () => {
+  for (const p of PRODUCTS) {
+    if (p.status !== "live") continue;
+    for (let i = 1; i < p.chapters.length; i++) {
+      const a: StageLayer | undefined = p.chapters[i - 1].layer;
+      const b: StageLayer | undefined = p.chapters[i].layer;
+      if (!a || !b || a.sequence !== b.sequence) continue;
+      const id: string = `${p.chapters[i - 1].id} -> ${p.chapters[i].id}`;
+      assert.equal(a.travel.at(-1)![1], b.travel[0][1], `${id}: frame`);
+      for (const side of ["desktop", "mobile"] as const) {
+        const end: StageKey = a[side].at(-1)!;
+        const start: StageKey = b[side][0];
+        for (const k of ["x", "y", "scale"] as const) assert.equal(end[k], start[k], `${id} ${side}.${k}`);
       }
     }
   }

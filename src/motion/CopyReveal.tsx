@@ -18,7 +18,8 @@ export function CopyReveal() {
         const items = section.querySelectorAll<HTMLElement>("[data-copy] > *");
         if (!items.length) return;
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: section, start: "top 75%", end: "bottom 25%", scrub: 0.6 },
+          // Chapters born from a flare reveal their copy only once pinned, never over the light.
+          scrollTrigger: { trigger: section, start: section.dataset.reveal === "late" ? "top 2%" : "top 45%", end: "bottom 25%", scrub: 0.6 },
         });
         // The first chapter is already on screen at load: start it visible.
         if (idx > 0) tl.fromTo(items, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, stagger: 0.04, duration: 0.18, ease: "power2.out" });

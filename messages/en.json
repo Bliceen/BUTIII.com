@@ -12,7 +12,10 @@
     "home": "BUTIII home",
     "requestQuote": "Request a quote",
     "requestQuoteShort": "Quote",
-    "info": "Info"
+    "info": "Info",
+    "sound": "Sound",
+    "soundOn": "Turn ambient sound on",
+    "soundOff": "Turn ambient sound off"
   },
   "locale": {
     "label": "Language",
@@ -25,11 +28,13 @@
     "chapters": "Chapters",
     "goTo": "Go to {chapter}",
     "skipIntro": "Skip intro",
-    "backToTop": "Back to the beginning"
+    "backToTop": "Back to the beginning",
+    "scroll": "Scroll"
   },
   "loader": {
     "label": "Preparing the journey",
-    "progress": "{percent}% loaded"
+    "progress": "{percent}% loaded",
+    "skip": "Skip"
   },
   "info": {
     "title": "Quick facts",
@@ -181,24 +186,71 @@
         }
       },
       "specs": {
-        "scientificName": { "label": "Species", "value": "Ophiocordyceps sinensis (syn. Cordyceps sinensis)" },
-        "origin": { "label": "Origin", "value": "Dolpa, Jumla, Bajhang, Darchula · Nepal" },
-        "altitude": { "label": "Collection altitude", "value": "4,000–6,000 m" },
-        "season": { "label": "Harvest season", "value": "May–June (main harvest)" },
-        "form": { "label": "Form", "value": "Whole dried pieces, host and stroma intact" },
-        "grade": { "label": "Grade", "value": "A+ (core) · A (seasonal)" },
-        "piecesPerKg": { "label": "Pieces per kg (A+)", "value": "≈ 1,800–2,200" },
-        "length": { "label": "Host body length (A+)", "value": "≈ 4–5 cm" },
-        "colour": { "label": "Colour", "value": "Golden-yellow to golden-brown body; dark-brown stroma" },
-        "broken": { "label": "Broken pieces (A+)", "value": "≤ 3%" },
-        "moisture": { "label": "Moisture at packing", "value": "≤ 10%" },
-        "packaging": { "label": "Packaging", "value": "Sealed moisture-proof inner pack, rigid outer case" },
-        "moq": { "label": "Minimum order", "value": "5 g (paid sample)" },
+        "scientificName": {
+          "label": "Species",
+          "value": "Ophiocordyceps sinensis (syn. Cordyceps sinensis)"
+        },
+        "origin": {
+          "label": "Origin",
+          "value": "Dolpa, Jumla, Bajhang, Darchula · Nepal"
+        },
+        "altitude": {
+          "label": "Collection altitude",
+          "value": "4,000–6,000 m"
+        },
+        "season": {
+          "label": "Harvest season",
+          "value": "May–June (main harvest)"
+        },
+        "form": {
+          "label": "Form",
+          "value": "Whole dried pieces, host and stroma intact"
+        },
+        "grade": {
+          "label": "Grade",
+          "value": "A+ (core) · A (seasonal)"
+        },
+        "piecesPerKg": {
+          "label": "Pieces per kg (A+)",
+          "value": "≈ 1,800–2,200"
+        },
+        "length": {
+          "label": "Host body length (A+)",
+          "value": "≈ 4–5 cm"
+        },
+        "colour": {
+          "label": "Colour",
+          "value": "Golden-yellow to golden-brown body; dark-brown stroma"
+        },
+        "broken": {
+          "label": "Broken pieces (A+)",
+          "value": "≤ 3%"
+        },
+        "moisture": {
+          "label": "Moisture at packing",
+          "value": "≤ 10%"
+        },
+        "packaging": {
+          "label": "Packaging",
+          "value": "Sealed moisture-proof inner pack, rigid outer case"
+        },
+        "moq": {
+          "label": "Minimum order",
+          "value": "5 g (paid sample)"
+        },
         "draft": "Indicative"
       },
       "grades": {
-        "aPlus": { "name": "A+", "availability": "Core supply", "summary": "Large, whole, evenly coloured pieces, stroma intact." },
-        "a": { "name": "A", "availability": "Seasonal", "summary": "Offered in seasons when the harvest runs smaller; declared on every quotation." }
+        "aPlus": {
+          "name": "A+",
+          "availability": "Core supply",
+          "summary": "Large, whole, evenly coloured pieces, stroma intact."
+        },
+        "a": {
+          "name": "A",
+          "availability": "Seasonal",
+          "summary": "Offered in seasons when the harvest runs smaller; declared on every quotation."
+        }
       }
     },
     "next02": {

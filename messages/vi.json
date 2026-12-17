@@ -4,8 +4,19 @@
     "description": "Đông trùng hạ thảo hoang dã (Ophiocordyceps sinensis) thu hái thủ công ở độ cao 4.000–6.000 m tại Dolpa, Jumla, Bajhang và Darchula, Nepal. Nguồn cung loại A+ cho nhà nhập khẩu. Mẫu thử có phí từ 5 g.",
     "ogAlt": "Một con đông trùng hạ thảo nguyên vẹn trên nền tối"
   },
-  "a11y": { "skipToContent": "Bỏ qua đến nội dung", "stage": "Phim sản phẩm, điều khiển bằng thao tác cuộn" },
-  "header": { "home": "Trang chủ BUTIII", "requestQuote": "Yêu cầu báo giá", "requestQuoteShort": "Báo giá", "info": "Thông tin" },
+  "a11y": {
+    "skipToContent": "Bỏ qua đến nội dung",
+    "stage": "Phim sản phẩm, điều khiển bằng thao tác cuộn"
+  },
+  "header": {
+    "home": "Trang chủ BUTIII",
+    "requestQuote": "Yêu cầu báo giá",
+    "requestQuoteShort": "Báo giá",
+    "info": "Thông tin",
+    "sound": "Âm thanh",
+    "soundOn": "Bật âm thanh nền",
+    "soundOff": "Tắt âm thanh nền"
+  },
   "locale": {
     "label": "Ngôn ngữ",
     "change": "Đổi ngôn ngữ, hiện tại: {name}",
@@ -13,8 +24,18 @@
     "noResults": "Không có ngôn ngữ nào khớp với “{query}”",
     "listLabel": "Các ngôn ngữ có sẵn"
   },
-  "nav": { "chapters": "Chương", "goTo": "Đến {chapter}", "skipIntro": "Bỏ qua phần mở đầu", "backToTop": "Quay lại từ đầu" },
-  "loader": { "label": "Đang chuẩn bị hành trình", "progress": "Đã tải {percent}%" },
+  "nav": {
+    "chapters": "Chương",
+    "goTo": "Đến {chapter}",
+    "skipIntro": "Bỏ qua phần mở đầu",
+    "backToTop": "Quay lại từ đầu",
+    "scroll": "Cuộn xuống"
+  },
+  "loader": {
+    "label": "Đang chuẩn bị hành trình",
+    "progress": "Đã tải {percent}%",
+    "skip": "Bỏ qua"
+  },
   "info": {
     "title": "Thông tin nhanh",
     "close": "Đóng",
@@ -81,7 +102,12 @@
           "label": "Nguồn gốc",
           "title": "Bốn trung tâm ở miền viễn tây.",
           "body": "Mạng lưới thu mua của chúng tôi trải khắp Dolpa và Jumla thuộc tỉnh Karnali, Bajhang và Darchula thuộc tỉnh Sudurpashchim: những huyện vùng cao nơi mùa thu hái xuân là một phần đời sống làng bản.",
-          "places": { "dolpa": "Dolpa", "jumla": "Jumla", "bajhang": "Bajhang", "darchula": "Darchula" },
+          "places": {
+            "dolpa": "Dolpa",
+            "jumla": "Jumla",
+            "bajhang": "Bajhang",
+            "darchula": "Darchula"
+          },
           "altitude": "4.000–6.000 m"
         },
         "season": {
@@ -126,7 +152,14 @@
           "label": "Thu mua & chất lượng",
           "title": "Từ đồng cỏ đến lô hàng niêm phong.",
           "body": "Do các gia đình vùng cao thu hái, sau đó được làm sạch, sấy khô và phân loại thủ công trước khi đóng gói.",
-          "steps": { "harvest": "Thu hái", "clean": "Làm sạch", "dry": "Sấy khô", "grade": "Phân loại", "pack": "Đóng gói", "dispatch": "Giao hàng" }
+          "steps": {
+            "harvest": "Thu hái",
+            "clean": "Làm sạch",
+            "dry": "Sấy khô",
+            "grade": "Phân loại",
+            "pack": "Đóng gói",
+            "dispatch": "Giao hàng"
+          }
         },
         "supply": {
           "nav": "Cung ứng",
@@ -153,28 +186,87 @@
         }
       },
       "specs": {
-        "scientificName": { "label": "Loài", "value": "Ophiocordyceps sinensis (đồng danh Cordyceps sinensis)" },
-        "origin": { "label": "Xuất xứ", "value": "Dolpa, Jumla, Bajhang, Darchula · Nepal" },
-        "altitude": { "label": "Độ cao thu hái", "value": "4.000–6.000 m" },
-        "season": { "label": "Mùa thu hái", "value": "Tháng 5–tháng 6 (vụ chính)" },
-        "form": { "label": "Dạng", "value": "Nguyên con sấy khô, thân và cuống nguyên vẹn" },
-        "grade": { "label": "Loại", "value": "A+ (chủ lực) · A (theo mùa)" },
-        "piecesPerKg": { "label": "Số con mỗi kg (A+)", "value": "≈ 1.800–2.200" },
-        "length": { "label": "Chiều dài thân (A+)", "value": "≈ 4–5 cm" },
-        "colour": { "label": "Màu sắc", "value": "Thân vàng óng đến nâu vàng; cuống nâu sẫm" },
-        "broken": { "label": "Tỷ lệ gãy (A+)", "value": "≤ 3%" },
-        "moisture": { "label": "Độ ẩm khi đóng gói", "value": "≤ 10%" },
-        "packaging": { "label": "Đóng gói", "value": "Túi trong kín, chống ẩm; hộp ngoài cứng" },
-        "moq": { "label": "Đơn hàng tối thiểu", "value": "5 g (mẫu thử có phí)" },
+        "scientificName": {
+          "label": "Loài",
+          "value": "Ophiocordyceps sinensis (đồng danh Cordyceps sinensis)"
+        },
+        "origin": {
+          "label": "Xuất xứ",
+          "value": "Dolpa, Jumla, Bajhang, Darchula · Nepal"
+        },
+        "altitude": {
+          "label": "Độ cao thu hái",
+          "value": "4.000–6.000 m"
+        },
+        "season": {
+          "label": "Mùa thu hái",
+          "value": "Tháng 5–tháng 6 (vụ chính)"
+        },
+        "form": {
+          "label": "Dạng",
+          "value": "Nguyên con sấy khô, thân và cuống nguyên vẹn"
+        },
+        "grade": {
+          "label": "Loại",
+          "value": "A+ (chủ lực) · A (theo mùa)"
+        },
+        "piecesPerKg": {
+          "label": "Số con mỗi kg (A+)",
+          "value": "≈ 1.800–2.200"
+        },
+        "length": {
+          "label": "Chiều dài thân (A+)",
+          "value": "≈ 4–5 cm"
+        },
+        "colour": {
+          "label": "Màu sắc",
+          "value": "Thân vàng óng đến nâu vàng; cuống nâu sẫm"
+        },
+        "broken": {
+          "label": "Tỷ lệ gãy (A+)",
+          "value": "≤ 3%"
+        },
+        "moisture": {
+          "label": "Độ ẩm khi đóng gói",
+          "value": "≤ 10%"
+        },
+        "packaging": {
+          "label": "Đóng gói",
+          "value": "Túi trong kín, chống ẩm; hộp ngoài cứng"
+        },
+        "moq": {
+          "label": "Đơn hàng tối thiểu",
+          "value": "5 g (mẫu thử có phí)"
+        },
         "draft": "Tham khảo"
       },
       "grades": {
-        "aPlus": { "name": "A+", "availability": "Nguồn cung chủ lực", "summary": "Con to, nguyên vẹn, màu đều, cuống còn nguyên." },
-        "a": { "name": "A", "availability": "Theo mùa", "summary": "Cung cấp vào những mùa con nhỏ hơn; ghi rõ trên mọi báo giá." }
+        "aPlus": {
+          "name": "A+",
+          "availability": "Nguồn cung chủ lực",
+          "summary": "Con to, nguyên vẹn, màu đều, cuống còn nguyên."
+        },
+        "a": {
+          "name": "A",
+          "availability": "Theo mùa",
+          "summary": "Cung cấp vào những mùa con nhỏ hơn; ghi rõ trên mọi báo giá."
+        }
       }
     },
-    "next02": { "name": "Sản phẩm số 02", "teaser": "Từ những sống núi cao. Sắp ra mắt." },
-    "next03": { "name": "Sản phẩm số 03", "teaser": "Một loài thực vật quý của miền viễn tây. Sắp ra mắt." }
+    "next02": {
+      "name": "Sản phẩm số 02",
+      "teaser": "Từ những sống núi cao. Sắp ra mắt."
+    },
+    "next03": {
+      "name": "Sản phẩm số 03",
+      "teaser": "Một loài thực vật quý của miền viễn tây. Sắp ra mắt."
+    }
   },
-  "registry": { "live": "Đang cung cấp", "locked": "Đang chuẩn bị", "notify": "Báo cho tôi", "email": "Email công việc", "notifyNote": "Chỉ một email khi ra mắt." }
+  "registry": {
+    "live": "Đang cung cấp",
+    "locked": "Đang chuẩn bị",
+    "notify": "Báo cho tôi",
+    "email": "Email công việc",
+    "notifyNote": "Chỉ một email khi ra mắt."
+  }
 }

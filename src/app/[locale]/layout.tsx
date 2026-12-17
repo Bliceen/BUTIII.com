@@ -66,8 +66,15 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
   const extraScript = def.script !== "latin" && def.script !== "cyrillic" ? def.script : null;
 
   return (
-    <html lang={def.hreflang} dir={def.dir} data-script={def.script} data-theme="dark" data-locale={locale}>
+    <html lang={def.hreflang} dir={def.dir} data-script={def.script} data-theme="dark" data-locale={locale} suppressHydrationWarning>
       <head>
+        {/* Before first paint: mark JS as available (the preloader only exists with JS) and
+            restore scroll to the top so the intro always starts at the find. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(d){d.classList.add("js");d.dataset.intro="loading";if(!location.hash&&"scrollRestoration"in history){history.scrollRestoration="manual";scrollTo(0,0)}})(document.documentElement)`,
+          }}
+        />
         {/* eslint-disable-next-line @next/next/no-css-tags -- self-hosted per-script font CSS, hoisted by React */}
         <link rel="stylesheet" href="/fonts/base.css" precedence="default" />
         {extraScript && <link rel="stylesheet" href={`/fonts/${extraScript}.css`} precedence="default" />}

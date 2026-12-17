@@ -27,6 +27,7 @@ export const yarsaGhumba = {
       side: "left",
       theme: "dark",
       wipeIn: "none",
+      atmosphere: { dust: 0.1, sound: 1 },
       hideInNav: true,
       layer: {
         sequence: "picking",
@@ -42,21 +43,34 @@ export const yarsaGhumba = {
           [0.9, 116],
           [1, 120],
         ],
+        // Hand-off: from 0.78 the camera dives into the lifted piece (frame
+        // point ≈ 0.42, 0.70), the meadow flares to light, and the studio
+        // piece is born from that light in the next chapter.
         desktop: [
           { at: 0, x: 0, y: 0, scale: 1.06, feather: 0 },
-          { at: 0.85, x: 0, y: 0, scale: 1, feather: 0 },
-          { at: 1, x: 0, y: 0, scale: 1, feather: 0.2, opacity: 0 },
+          { at: 0.78, x: 0, y: 0, scale: 1, feather: 0 },
+          { at: 0.95, x: 0.21, y: -0.48, scale: 2.4, feather: 0.2 },
+          { at: 1, x: 0.23, y: -0.52, scale: 2.6, feather: 0.45, opacity: 0 },
         ],
         mobile: [
           { at: 0, x: 0, y: 0, scale: 1.04, feather: 0 },
-          { at: 1, x: 0, y: 0, scale: 1, feather: 0.2, opacity: 0 },
+          { at: 0.8, x: 0, y: 0, scale: 1, feather: 0 },
+          { at: 0.95, x: 0.55, y: -0.36, scale: 1.8, feather: 0.2 },
+          { at: 1, x: 0.6, y: -0.4, scale: 2, feather: 0.45, opacity: 0 },
         ],
         veil: [
           [0, 0.35],
           [0.3, 0.15],
           [0.62, 0.15],
-          [0.75, 0.3],
-          [1, 0.45],
+          [0.74, 0.3],
+          [0.86, 0.12],
+          [1, 0],
+        ],
+        bloom: [
+          [0, 0],
+          [0.8, 0],
+          [0.93, 0.5],
+          [1, 0.92],
         ],
       },
     },
@@ -68,6 +82,7 @@ export const yarsaGhumba = {
       side: "left",
       theme: "dark",
       wipeIn: "gold-bar",
+      atmosphere: { dust: 1, rays: 1 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -75,15 +90,24 @@ export const yarsaGhumba = {
           [0, 0],
           [1, 24],
         ],
+        bloom: [
+          [0, 0.85],
+          [0.16, 0],
+        ],
+        halo: [
+          [0, 0.9],
+          [0.2, 0.55],
+          [1, 0.4],
+        ],
         desktop: [
-          { at: 0, x: 0.17, y: -0.01, scale: 0.94, feather: 0.55, opacity: 0 },
-          { at: 0.15, x: 0.17, y: -0.01, scale: 1.02, feather: 0.55, opacity: 1 },
+          { at: 0, x: 0.03, y: -0.01, scale: 1.32, feather: 0.55, opacity: 0 },
+          { at: 0.16, x: 0.17, y: -0.01, scale: 1.02, feather: 0.55, opacity: 1 },
           { at: 1, x: 0.2, y: 0, scale: 0.92, feather: 0.6 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.16, scale: 1.25, feather: 0.5, opacity: 0 },
-          { at: 0.15, x: 0, y: -0.16, scale: 1.35, feather: 0.5, opacity: 1 },
-          { at: 1, x: 0, y: -0.2, scale: 1.3, feather: 0.5 },
+          { at: 0, x: 0, y: -0.27, scale: 1.5, feather: 0.5, opacity: 0 },
+          { at: 0.15, x: 0, y: -0.29, scale: 1.18, feather: 0.5, opacity: 1 },
+          { at: 1, x: 0, y: -0.24, scale: 1.25, feather: 0.5 },
         ],
       },
     },
@@ -95,6 +119,7 @@ export const yarsaGhumba = {
       side: "left",
       theme: "dark",
       wipeIn: "none",
+      atmosphere: { dust: 0.6, rays: 0.45 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -102,12 +127,16 @@ export const yarsaGhumba = {
           [0, 24],
           [1, 48],
         ],
+        halo: [
+          [0, 0.4],
+          [1, 0.25],
+        ],
         desktop: [
           { at: 0, x: 0.2, y: 0, scale: 0.92, feather: 0.6 },
           { at: 1, x: 0.24, y: 0.02, scale: 0.82, feather: 0.6 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.2, scale: 1.3, feather: 0.5 },
+          { at: 0, x: 0, y: -0.24, scale: 1.25, feather: 0.5 },
           { at: 1, x: 0, y: -0.22, scale: 1.2, feather: 0.5 },
         ],
       },
@@ -120,6 +149,7 @@ export const yarsaGhumba = {
       side: "right",
       theme: "dark",
       wipeIn: "gold-bar",
+      atmosphere: { dust: 0.3 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -147,6 +177,7 @@ export const yarsaGhumba = {
       side: "left",
       theme: "dark",
       wipeIn: "none",
+      atmosphere: { dust: 0.5, rays: 0.2 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -174,6 +205,7 @@ export const yarsaGhumba = {
       side: "right",
       theme: "dark",
       wipeIn: "none",
+      atmosphere: { dust: 0.6, rays: 0.35 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -201,6 +233,7 @@ export const yarsaGhumba = {
       side: "left",
       theme: "light",
       wipeIn: "white-glow",
+      atmosphere: { dust: 0, sound: 0.7 },
       layer: {
         sequence: "hero-anatomy",
         fit: "contain",
@@ -234,6 +267,7 @@ export const yarsaGhumba = {
       side: "left",
       theme: "dark",
       wipeIn: "dark",
+      atmosphere: { dust: 0.35, sound: 0.55 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -261,6 +295,7 @@ export const yarsaGhumba = {
       side: "right",
       theme: "dark",
       wipeIn: "gold-bar",
+      atmosphere: { dust: 0.2 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -280,8 +315,8 @@ export const yarsaGhumba = {
         ],
       },
     },
-    { id: "supply", kind: "panel", length: 1.4, side: "center", theme: "dark", wipeIn: "none" },
-    { id: "next", kind: "registry", length: 1.6, side: "center", theme: "dark", wipeIn: "dark" },
+    { id: "supply", kind: "panel", length: 1.4, side: "center", theme: "dark", wipeIn: "none", atmosphere: { dust: 0.3, sound: 0.6 } },
+    { id: "next", kind: "registry", length: 1.6, side: "center", theme: "dark", wipeIn: "dark", atmosphere: { dust: 0.4 } },
     {
       // 12. The object returns for the quote; a slow full orbit while the form is filled.
       id: "quote",
@@ -290,12 +325,18 @@ export const yarsaGhumba = {
       side: "left",
       theme: "dark",
       wipeIn: "gold-bar",
+      atmosphere: { dust: 0.7, rays: 0.5, sound: 0.45 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
         travel: [
           [0, 0],
           [1, 120],
+        ],
+        halo: [
+          [0, 0],
+          [0.2, 0.45],
+          [1, 0.45],
         ],
         desktop: [
           { at: 0, x: 0.24, y: 0, scale: 0.6, feather: 0.7, opacity: 0 },

@@ -4,8 +4,19 @@
     "description": "野生冬虫夏草（Ophiocordyceps sinensis），采自尼泊尔多尔帕、久姆拉、巴章、达丘拉海拔4,000–6,000米的高山草甸。面向进口商的A+级供应，付费样品5克起。",
     "ogAlt": "深色背景上的一根完整冬虫夏草"
   },
-  "a11y": { "skipToContent": "跳至正文", "stage": "随页面滚动播放的产品影像" },
-  "header": { "home": "BUTIII 首页", "requestQuote": "索取报价", "requestQuoteShort": "报价", "info": "资讯" },
+  "a11y": {
+    "skipToContent": "跳至正文",
+    "stage": "随页面滚动播放的产品影像"
+  },
+  "header": {
+    "home": "BUTIII 首页",
+    "requestQuote": "索取报价",
+    "requestQuoteShort": "报价",
+    "info": "资讯",
+    "sound": "声音",
+    "soundOn": "开启环境音",
+    "soundOff": "关闭环境音"
+  },
   "locale": {
     "label": "语言",
     "change": "切换语言，当前：{name}",
@@ -13,8 +24,18 @@
     "noResults": "没有与“{query}”匹配的语言",
     "listLabel": "可选语言"
   },
-  "nav": { "chapters": "章节", "goTo": "前往：{chapter}", "skipIntro": "跳过开场", "backToTop": "回到开头" },
-  "loader": { "label": "正在准备旅程", "progress": "已加载 {percent}%" },
+  "nav": {
+    "chapters": "章节",
+    "goTo": "前往：{chapter}",
+    "skipIntro": "跳过开场",
+    "backToTop": "回到开头",
+    "scroll": "向下滚动"
+  },
+  "loader": {
+    "label": "正在准备旅程",
+    "progress": "已加载 {percent}%",
+    "skip": "跳过"
+  },
   "info": {
     "title": "速览",
     "close": "关闭",
@@ -81,7 +102,12 @@
           "label": "产地",
           "title": "远西部的四个采集中心。",
           "body": "我们的采集网络覆盖卡尔纳利省的多尔帕与久姆拉，以及远西省的巴章与达丘拉——在这些高山地区，春季采集是村庄生活的一部分。",
-          "places": { "dolpa": "多尔帕", "jumla": "久姆拉", "bajhang": "巴章", "darchula": "达丘拉" },
+          "places": {
+            "dolpa": "多尔帕",
+            "jumla": "久姆拉",
+            "bajhang": "巴章",
+            "darchula": "达丘拉"
+          },
           "altitude": "4,000–6,000 米"
         },
         "season": {
@@ -126,7 +152,14 @@
           "label": "溯源与品质",
           "title": "从草甸到密封批次。",
           "body": "由高山家庭采集，经清理、干燥并按等级手工分选后包装。",
-          "steps": { "harvest": "采集", "clean": "清理", "dry": "干燥", "grade": "分级", "pack": "包装", "dispatch": "发运" }
+          "steps": {
+            "harvest": "采集",
+            "clean": "清理",
+            "dry": "干燥",
+            "grade": "分级",
+            "pack": "包装",
+            "dispatch": "发运"
+          }
         },
         "supply": {
           "nav": "供应",
@@ -153,28 +186,87 @@
         }
       },
       "specs": {
-        "scientificName": { "label": "物种", "value": "Ophiocordyceps sinensis（异名 Cordyceps sinensis）" },
-        "origin": { "label": "产地", "value": "尼泊尔 · 多尔帕、久姆拉、巴章、达丘拉" },
-        "altitude": { "label": "采集海拔", "value": "4,000–6,000 米" },
-        "season": { "label": "采集季节", "value": "5月–6月（主采季）" },
-        "form": { "label": "形态", "value": "完整干品，虫体与子座完好" },
-        "grade": { "label": "等级", "value": "A+（核心）· A（季节性）" },
-        "piecesPerKg": { "label": "每公斤根数（A+）", "value": "约 1,800–2,200 根" },
-        "length": { "label": "虫体长度（A+）", "value": "约 4–5 厘米" },
-        "colour": { "label": "色泽", "value": "虫体金黄至金棕色；子座深棕色" },
-        "broken": { "label": "断草比例（A+）", "value": "≤ 3%" },
-        "moisture": { "label": "包装时含水率", "value": "≤ 10%" },
-        "packaging": { "label": "包装", "value": "密封防潮内包装，硬质外箱" },
-        "moq": { "label": "最低起订量", "value": "5克（付费样品）" },
+        "scientificName": {
+          "label": "物种",
+          "value": "Ophiocordyceps sinensis（异名 Cordyceps sinensis）"
+        },
+        "origin": {
+          "label": "产地",
+          "value": "尼泊尔 · 多尔帕、久姆拉、巴章、达丘拉"
+        },
+        "altitude": {
+          "label": "采集海拔",
+          "value": "4,000–6,000 米"
+        },
+        "season": {
+          "label": "采集季节",
+          "value": "5月–6月（主采季）"
+        },
+        "form": {
+          "label": "形态",
+          "value": "完整干品，虫体与子座完好"
+        },
+        "grade": {
+          "label": "等级",
+          "value": "A+（核心）· A（季节性）"
+        },
+        "piecesPerKg": {
+          "label": "每公斤根数（A+）",
+          "value": "约 1,800–2,200 根"
+        },
+        "length": {
+          "label": "虫体长度（A+）",
+          "value": "约 4–5 厘米"
+        },
+        "colour": {
+          "label": "色泽",
+          "value": "虫体金黄至金棕色；子座深棕色"
+        },
+        "broken": {
+          "label": "断草比例（A+）",
+          "value": "≤ 3%"
+        },
+        "moisture": {
+          "label": "包装时含水率",
+          "value": "≤ 10%"
+        },
+        "packaging": {
+          "label": "包装",
+          "value": "密封防潮内包装，硬质外箱"
+        },
+        "moq": {
+          "label": "最低起订量",
+          "value": "5克（付费样品）"
+        },
         "draft": "参考值"
       },
       "grades": {
-        "aPlus": { "name": "A+", "availability": "核心供应", "summary": "个大完整，色泽均匀，子座完好。" },
-        "a": { "name": "A", "availability": "季节性", "summary": "在采收个头偏小的年份提供，每份报价中均会注明。" }
+        "aPlus": {
+          "name": "A+",
+          "availability": "核心供应",
+          "summary": "个大完整，色泽均匀，子座完好。"
+        },
+        "a": {
+          "name": "A",
+          "availability": "季节性",
+          "summary": "在采收个头偏小的年份提供，每份报价中均会注明。"
+        }
       }
     },
-    "next02": { "name": "产品 No. 02", "teaser": "来自高山山脊。即将揭晓。" },
-    "next03": { "name": "产品 No. 03", "teaser": "远西部的珍稀植物。即将揭晓。" }
+    "next02": {
+      "name": "产品 No. 02",
+      "teaser": "来自高山山脊。即将揭晓。"
+    },
+    "next03": {
+      "name": "产品 No. 03",
+      "teaser": "远西部的珍稀植物。即将揭晓。"
+    }
   },
-  "registry": { "live": "现已供应", "locked": "筹备中", "notify": "上市通知我", "email": "工作邮箱", "notifyNote": "仅在上市时发送一封邮件。" }
+  "registry": {
+    "live": "现已供应",
+    "locked": "筹备中",
+    "notify": "上市通知我",
+    "email": "工作邮箱",
+    "notifyNote": "仅在上市时发送一封邮件。"
+  }
 }

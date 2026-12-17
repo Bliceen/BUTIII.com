@@ -8,10 +8,14 @@ import { Journey } from "@/components/journey/Journey";
 import { Stage } from "@/motion/Stage";
 import { SmoothScroll } from "@/motion/SmoothScroll";
 import { CopyReveal } from "@/motion/CopyReveal";
+import { Atmosphere } from "@/motion/Atmosphere";
+import { Headlines } from "@/motion/Headlines";
+import { Preloader } from "@/components/loader/Preloader";
 
 export default async function Home() {
   const product = FEATURED;
   const t = await getTranslations(product.messages);
+  const root = await getTranslations();
   const nav = product.chapters
     .filter((c) => !c.hideInNav)
     .map((c) => ({ id: c.id, label: t(`chapters.${c.id}.nav`) }));
@@ -29,6 +33,7 @@ export default async function Home() {
         className="pointer-events-none fixed inset-0 -z-10 h-lvh w-full object-cover"
       />
       <Stage chapters={product.chapters} />
+      <Atmosphere chapters={product.chapters} />
       <div className="grain" aria-hidden />
       <Header />
       <ChapterDots items={nav} />
@@ -38,6 +43,8 @@ export default async function Home() {
       <Footer />
       <MobileQuoteBar />
       <CopyReveal />
+      <Headlines />
+      <Preloader label={root("loader.label")} skip={root("loader.skip")} tagline={root("footer.tagline")} />
     </>
   );
 }

@@ -4,8 +4,19 @@
     "description": "Wilder Yarsagumba (Ophiocordyceps sinensis), von Hand gesammelt auf 4.000–6.000 m in Dolpa, Jumla, Bajhang und Darchula, Nepal. Qualität A+ für Importeure. Kostenpflichtige Muster ab 5 g.",
     "ogAlt": "Ein ganzes Yarsagumba-Stück auf dunkler Bühne"
   },
-  "a11y": { "skipToContent": "Zum Inhalt springen", "stage": "Produktfilm, gesteuert durch Scrollen" },
-  "header": { "home": "BUTIII Startseite", "requestQuote": "Angebot anfordern", "requestQuoteShort": "Angebot", "info": "Info" },
+  "a11y": {
+    "skipToContent": "Zum Inhalt springen",
+    "stage": "Produktfilm, gesteuert durch Scrollen"
+  },
+  "header": {
+    "home": "BUTIII Startseite",
+    "requestQuote": "Angebot anfordern",
+    "requestQuoteShort": "Angebot",
+    "info": "Info",
+    "sound": "Ton",
+    "soundOn": "Umgebungston einschalten",
+    "soundOff": "Umgebungston ausschalten"
+  },
   "locale": {
     "label": "Sprache",
     "change": "Sprache ändern, aktuell: {name}",
@@ -13,8 +24,18 @@
     "noResults": "Keine Sprache passt zu „{query}“",
     "listLabel": "Verfügbare Sprachen"
   },
-  "nav": { "chapters": "Kapitel", "goTo": "Zu {chapter}", "skipIntro": "Intro überspringen", "backToTop": "Zurück zum Anfang" },
-  "loader": { "label": "Die Reise wird vorbereitet", "progress": "{percent} % geladen" },
+  "nav": {
+    "chapters": "Kapitel",
+    "goTo": "Zu {chapter}",
+    "skipIntro": "Intro überspringen",
+    "backToTop": "Zurück zum Anfang",
+    "scroll": "Scrollen"
+  },
+  "loader": {
+    "label": "Die Reise wird vorbereitet",
+    "progress": "{percent} % geladen",
+    "skip": "Überspringen"
+  },
   "info": {
     "title": "Kurzinfo",
     "close": "Schließen",
@@ -81,7 +102,12 @@
           "label": "Herkunft",
           "title": "Vier Zentren im fernen Westen.",
           "body": "Unser Sammelnetz umfasst Dolpa und Jumla in der Provinz Karnali sowie Bajhang und Darchula in der Provinz Sudurpashchim: Hochlagen, in denen die Frühjahrsernte zum Dorfleben gehört.",
-          "places": { "dolpa": "Dolpa", "jumla": "Jumla", "bajhang": "Bajhang", "darchula": "Darchula" },
+          "places": {
+            "dolpa": "Dolpa",
+            "jumla": "Jumla",
+            "bajhang": "Bajhang",
+            "darchula": "Darchula"
+          },
           "altitude": "4.000–6.000 m"
         },
         "season": {
@@ -126,7 +152,14 @@
           "label": "Beschaffung & Qualität",
           "title": "Von der Wiese zur versiegelten Partie.",
           "body": "Von Familien im Hochland gesammelt, dann gereinigt, getrocknet und vor dem Verpacken von Hand nach Qualität sortiert.",
-          "steps": { "harvest": "Ernte", "clean": "Reinigung", "dry": "Trocknung", "grade": "Sortierung", "pack": "Verpackung", "dispatch": "Versand" }
+          "steps": {
+            "harvest": "Ernte",
+            "clean": "Reinigung",
+            "dry": "Trocknung",
+            "grade": "Sortierung",
+            "pack": "Verpackung",
+            "dispatch": "Versand"
+          }
         },
         "supply": {
           "nav": "Lieferung",
@@ -153,28 +186,87 @@
         }
       },
       "specs": {
-        "scientificName": { "label": "Art", "value": "Ophiocordyceps sinensis (syn. Cordyceps sinensis)" },
-        "origin": { "label": "Herkunft", "value": "Dolpa, Jumla, Bajhang, Darchula · Nepal" },
-        "altitude": { "label": "Sammelhöhe", "value": "4.000–6.000 m" },
-        "season": { "label": "Erntezeit", "value": "Mai–Juni (Haupternte)" },
-        "form": { "label": "Form", "value": "Ganze getrocknete Stücke, Wirt und Stroma intakt" },
-        "grade": { "label": "Qualität", "value": "A+ (Kern) · A (saisonal)" },
-        "piecesPerKg": { "label": "Stück pro kg (A+)", "value": "≈ 1.800–2.200" },
-        "length": { "label": "Länge Wirtskörper (A+)", "value": "≈ 4–5 cm" },
-        "colour": { "label": "Farbe", "value": "Körper goldgelb bis goldbraun; Stroma dunkelbraun" },
-        "broken": { "label": "Bruchanteil (A+)", "value": "≤ 3 %" },
-        "moisture": { "label": "Feuchte bei Verpackung", "value": "≤ 10 %" },
-        "packaging": { "label": "Verpackung", "value": "Versiegelter, feuchtigkeitsdichter Innenbeutel, feste Außenbox" },
-        "moq": { "label": "Mindestbestellmenge", "value": "5 g (kostenpflichtiges Muster)" },
+        "scientificName": {
+          "label": "Art",
+          "value": "Ophiocordyceps sinensis (syn. Cordyceps sinensis)"
+        },
+        "origin": {
+          "label": "Herkunft",
+          "value": "Dolpa, Jumla, Bajhang, Darchula · Nepal"
+        },
+        "altitude": {
+          "label": "Sammelhöhe",
+          "value": "4.000–6.000 m"
+        },
+        "season": {
+          "label": "Erntezeit",
+          "value": "Mai–Juni (Haupternte)"
+        },
+        "form": {
+          "label": "Form",
+          "value": "Ganze getrocknete Stücke, Wirt und Stroma intakt"
+        },
+        "grade": {
+          "label": "Qualität",
+          "value": "A+ (Kern) · A (saisonal)"
+        },
+        "piecesPerKg": {
+          "label": "Stück pro kg (A+)",
+          "value": "≈ 1.800–2.200"
+        },
+        "length": {
+          "label": "Länge Wirtskörper (A+)",
+          "value": "≈ 4–5 cm"
+        },
+        "colour": {
+          "label": "Farbe",
+          "value": "Körper goldgelb bis goldbraun; Stroma dunkelbraun"
+        },
+        "broken": {
+          "label": "Bruchanteil (A+)",
+          "value": "≤ 3 %"
+        },
+        "moisture": {
+          "label": "Feuchte bei Verpackung",
+          "value": "≤ 10 %"
+        },
+        "packaging": {
+          "label": "Verpackung",
+          "value": "Versiegelter, feuchtigkeitsdichter Innenbeutel, feste Außenbox"
+        },
+        "moq": {
+          "label": "Mindestbestellmenge",
+          "value": "5 g (kostenpflichtiges Muster)"
+        },
         "draft": "Richtwert"
       },
       "grades": {
-        "aPlus": { "name": "A+", "availability": "Kernversorgung", "summary": "Große, ganze, gleichmäßig gefärbte Stücke, Stroma intakt." },
-        "a": { "name": "A", "availability": "Saisonal", "summary": "In Jahren mit kleinerer Ernte; in jedem Angebot ausgewiesen." }
+        "aPlus": {
+          "name": "A+",
+          "availability": "Kernversorgung",
+          "summary": "Große, ganze, gleichmäßig gefärbte Stücke, Stroma intakt."
+        },
+        "a": {
+          "name": "A",
+          "availability": "Saisonal",
+          "summary": "In Jahren mit kleinerer Ernte; in jedem Angebot ausgewiesen."
+        }
       }
     },
-    "next02": { "name": "Produkt Nr. 02", "teaser": "Von den hohen Graten. Bald enthüllt." },
-    "next03": { "name": "Produkt Nr. 03", "teaser": "Eine seltene Pflanze des fernen Westens. Bald enthüllt." }
+    "next02": {
+      "name": "Produkt Nr. 02",
+      "teaser": "Von den hohen Graten. Bald enthüllt."
+    },
+    "next03": {
+      "name": "Produkt Nr. 03",
+      "teaser": "Eine seltene Pflanze des fernen Westens. Bald enthüllt."
+    }
   },
-  "registry": { "live": "Jetzt verfügbar", "locked": "In Vorbereitung", "notify": "Benachrichtigen", "email": "Geschäftliche E-Mail", "notifyNote": "Eine E-Mail zum Start. Sonst nichts." }
+  "registry": {
+    "live": "Jetzt verfügbar",
+    "locked": "In Vorbereitung",
+    "notify": "Benachrichtigen",
+    "email": "Geschäftliche E-Mail",
+    "notifyNote": "Eine E-Mail zum Start. Sonst nichts."
+  }
 }

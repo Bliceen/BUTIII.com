@@ -4,8 +4,19 @@
     "description": "ネパールのドルパ、ジュムラ、バジャン、ダルチュラの標高4,000〜6,000mで手採りされた天然冬虫夏草（Ophiocordyceps sinensis）。輸入事業者向けA+グレード供給。有償サンプルは5gから。",
     "ogAlt": "暗いステージに置かれた一本の冬虫夏草"
   },
-  "a11y": { "skipToContent": "本文へスキップ", "stage": "スクロールに連動する製品映像" },
-  "header": { "home": "BUTIII ホーム", "requestQuote": "見積もりを依頼", "requestQuoteShort": "見積もり", "info": "情報" },
+  "a11y": {
+    "skipToContent": "本文へスキップ",
+    "stage": "スクロールに連動する製品映像"
+  },
+  "header": {
+    "home": "BUTIII ホーム",
+    "requestQuote": "見積もりを依頼",
+    "requestQuoteShort": "見積もり",
+    "info": "情報",
+    "sound": "サウンド",
+    "soundOn": "環境音をオンにする",
+    "soundOff": "環境音をオフにする"
+  },
   "locale": {
     "label": "言語",
     "change": "言語を変更（現在：{name}）",
@@ -13,8 +24,18 @@
     "noResults": "「{query}」に一致する言語はありません",
     "listLabel": "選択できる言語"
   },
-  "nav": { "chapters": "チャプター", "goTo": "{chapter}へ移動", "skipIntro": "イントロをスキップ", "backToTop": "最初に戻る" },
-  "loader": { "label": "準備しています", "progress": "{percent}% 読み込み済み" },
+  "nav": {
+    "chapters": "チャプター",
+    "goTo": "{chapter}へ移動",
+    "skipIntro": "イントロをスキップ",
+    "backToTop": "最初に戻る",
+    "scroll": "スクロール"
+  },
+  "loader": {
+    "label": "準備しています",
+    "progress": "{percent}% 読み込み済み",
+    "skip": "スキップ"
+  },
   "info": {
     "title": "概要",
     "close": "閉じる",
@@ -81,7 +102,12 @@
           "label": "産地",
           "title": "極西部の四つの拠点。",
           "body": "私たちの採集ネットワークは、カルナリ州のドルパとジュムラ、スドゥルパシチム州のバジャンとダルチュラに広がっています。春の採集が村の暮らしの一部となっている高地です。",
-          "places": { "dolpa": "ドルパ", "jumla": "ジュムラ", "bajhang": "バジャン", "darchula": "ダルチュラ" },
+          "places": {
+            "dolpa": "ドルパ",
+            "jumla": "ジュムラ",
+            "bajhang": "バジャン",
+            "darchula": "ダルチュラ"
+          },
           "altitude": "4,000〜6,000 m"
         },
         "season": {
@@ -126,7 +152,14 @@
           "label": "調達と品質",
           "title": "草原から、封をしたロットへ。",
           "body": "高地の家族が採集し、洗浄・乾燥のうえ、グレードごとに手作業で選別してから梱包します。",
-          "steps": { "harvest": "採集", "clean": "洗浄", "dry": "乾燥", "grade": "選別", "pack": "梱包", "dispatch": "出荷" }
+          "steps": {
+            "harvest": "採集",
+            "clean": "洗浄",
+            "dry": "乾燥",
+            "grade": "選別",
+            "pack": "梱包",
+            "dispatch": "出荷"
+          }
         },
         "supply": {
           "nav": "供給",
@@ -153,28 +186,87 @@
         }
       },
       "specs": {
-        "scientificName": { "label": "学名", "value": "Ophiocordyceps sinensis（シノニム：Cordyceps sinensis）" },
-        "origin": { "label": "産地", "value": "ネパール · ドルパ、ジュムラ、バジャン、ダルチュラ" },
-        "altitude": { "label": "採集標高", "value": "4,000〜6,000 m" },
-        "season": { "label": "採集期", "value": "5月〜6月（主な採集期）" },
-        "form": { "label": "形態", "value": "丸ごとの乾燥品、虫体と子実体が揃ったもの" },
-        "grade": { "label": "グレード", "value": "A+（主力）· A（季節により）" },
-        "piecesPerKg": { "label": "1kgあたり本数（A+）", "value": "約1,800〜2,200本" },
-        "length": { "label": "虫体の長さ（A+）", "value": "約4〜5 cm" },
-        "colour": { "label": "色", "value": "虫体は黄金色〜金褐色、子実体は濃い褐色" },
-        "broken": { "label": "折れ品の割合（A+）", "value": "3%以下" },
-        "moisture": { "label": "梱包時の水分", "value": "10%以下" },
-        "packaging": { "label": "梱包", "value": "密封防湿の内装、硬質の外箱" },
-        "moq": { "label": "最小注文量", "value": "5g（有償サンプル）" },
+        "scientificName": {
+          "label": "学名",
+          "value": "Ophiocordyceps sinensis（シノニム：Cordyceps sinensis）"
+        },
+        "origin": {
+          "label": "産地",
+          "value": "ネパール · ドルパ、ジュムラ、バジャン、ダルチュラ"
+        },
+        "altitude": {
+          "label": "採集標高",
+          "value": "4,000〜6,000 m"
+        },
+        "season": {
+          "label": "採集期",
+          "value": "5月〜6月（主な採集期）"
+        },
+        "form": {
+          "label": "形態",
+          "value": "丸ごとの乾燥品、虫体と子実体が揃ったもの"
+        },
+        "grade": {
+          "label": "グレード",
+          "value": "A+（主力）· A（季節により）"
+        },
+        "piecesPerKg": {
+          "label": "1kgあたり本数（A+）",
+          "value": "約1,800〜2,200本"
+        },
+        "length": {
+          "label": "虫体の長さ（A+）",
+          "value": "約4〜5 cm"
+        },
+        "colour": {
+          "label": "色",
+          "value": "虫体は黄金色〜金褐色、子実体は濃い褐色"
+        },
+        "broken": {
+          "label": "折れ品の割合（A+）",
+          "value": "3%以下"
+        },
+        "moisture": {
+          "label": "梱包時の水分",
+          "value": "10%以下"
+        },
+        "packaging": {
+          "label": "梱包",
+          "value": "密封防湿の内装、硬質の外箱"
+        },
+        "moq": {
+          "label": "最小注文量",
+          "value": "5g（有償サンプル）"
+        },
         "draft": "参考値"
       },
       "grades": {
-        "aPlus": { "name": "A+", "availability": "主力供給", "summary": "大ぶりで欠けがなく色が均一、子実体が揃ったもの。" },
-        "a": { "name": "A", "availability": "季節により", "summary": "採集物が小ぶりな年に供給。毎回の見積もりに明記します。" }
+        "aPlus": {
+          "name": "A+",
+          "availability": "主力供給",
+          "summary": "大ぶりで欠けがなく色が均一、子実体が揃ったもの。"
+        },
+        "a": {
+          "name": "A",
+          "availability": "季節により",
+          "summary": "採集物が小ぶりな年に供給。毎回の見積もりに明記します。"
+        }
       }
     },
-    "next02": { "name": "Product No. 02", "teaser": "高い尾根から。まもなく公開。" },
-    "next03": { "name": "Product No. 03", "teaser": "極西部の希少な植物。まもなく公開。" }
+    "next02": {
+      "name": "Product No. 02",
+      "teaser": "高い尾根から。まもなく公開。"
+    },
+    "next03": {
+      "name": "Product No. 03",
+      "teaser": "極西部の希少な植物。まもなく公開。"
+    }
   },
-  "registry": { "live": "供給中", "locked": "準備中", "notify": "発売を通知", "email": "業務用メールアドレス", "notifyNote": "発売時に一度だけメールをお送りします。" }
+  "registry": {
+    "live": "供給中",
+    "locked": "準備中",
+    "notify": "発売を通知",
+    "email": "業務用メールアドレス",
+    "notifyNote": "発売時に一度だけメールをお送りします。"
+  }
 }

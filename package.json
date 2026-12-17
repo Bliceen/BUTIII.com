@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit",
     "frames": "node scripts/build-frames.mjs",
     "i18n:check": "node scripts/check-messages.mjs",
-    "test": "node --import tsx --test tests/*.test.ts"
+    "test": "node --import tsx --test tests/*.test.ts",
+    "photos": "node scripts/build-photos.mjs",
+    "brand": "node scripts/build-brand.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

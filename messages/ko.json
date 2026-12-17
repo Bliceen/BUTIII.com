@@ -4,8 +4,19 @@
     "description": "네팔 돌파, 줌라, 바장, 다르출라 해발 4,000~6,000m에서 손으로 채취한 야생 동충하초(Ophiocordyceps sinensis). 수입업체를 위한 A+ 등급 공급. 유료 샘플 5g부터.",
     "ogAlt": "어두운 무대 위에 놓인 동충하초 한 개"
   },
-  "a11y": { "skipToContent": "본문으로 건너뛰기", "stage": "스크롤에 따라 재생되는 제품 영상" },
-  "header": { "home": "BUTIII 홈", "requestQuote": "견적 요청", "requestQuoteShort": "견적", "info": "정보" },
+  "a11y": {
+    "skipToContent": "본문으로 건너뛰기",
+    "stage": "스크롤에 따라 재생되는 제품 영상"
+  },
+  "header": {
+    "home": "BUTIII 홈",
+    "requestQuote": "견적 요청",
+    "requestQuoteShort": "견적",
+    "info": "정보",
+    "sound": "사운드",
+    "soundOn": "배경음 켜기",
+    "soundOff": "배경음 끄기"
+  },
   "locale": {
     "label": "언어",
     "change": "언어 변경, 현재: {name}",
@@ -13,8 +24,18 @@
     "noResults": "“{query}”와(과) 일치하는 언어가 없습니다",
     "listLabel": "사용 가능한 언어"
   },
-  "nav": { "chapters": "챕터", "goTo": "{chapter}(으)로 이동", "skipIntro": "인트로 건너뛰기", "backToTop": "처음으로" },
-  "loader": { "label": "여정을 준비하고 있습니다", "progress": "{percent}% 로드됨" },
+  "nav": {
+    "chapters": "챕터",
+    "goTo": "{chapter}(으)로 이동",
+    "skipIntro": "인트로 건너뛰기",
+    "backToTop": "처음으로",
+    "scroll": "스크롤"
+  },
+  "loader": {
+    "label": "여정을 준비하고 있습니다",
+    "progress": "{percent}% 로드됨",
+    "skip": "건너뛰기"
+  },
   "info": {
     "title": "핵심 정보",
     "close": "닫기",
@@ -81,7 +102,12 @@
           "label": "원산지",
           "title": "극서부의 네 거점.",
           "body": "우리의 채집 네트워크는 카르날리주의 돌파와 줌라, 수두르파스침주의 바장과 다르출라에 걸쳐 있습니다. 봄 채집이 마을 생활의 일부인 고지대입니다.",
-          "places": { "dolpa": "돌파", "jumla": "줌라", "bajhang": "바장", "darchula": "다르출라" },
+          "places": {
+            "dolpa": "돌파",
+            "jumla": "줌라",
+            "bajhang": "바장",
+            "darchula": "다르출라"
+          },
           "altitude": "4,000~6,000m"
         },
         "season": {
@@ -126,7 +152,14 @@
           "label": "조달과 품질",
           "title": "초원에서 밀봉된 로트까지.",
           "body": "고지대 가족들이 채집한 뒤 세척하고 건조하여 등급별로 손으로 선별한 다음 포장합니다.",
-          "steps": { "harvest": "채집", "clean": "세척", "dry": "건조", "grade": "선별", "pack": "포장", "dispatch": "출고" }
+          "steps": {
+            "harvest": "채집",
+            "clean": "세척",
+            "dry": "건조",
+            "grade": "선별",
+            "pack": "포장",
+            "dispatch": "출고"
+          }
         },
         "supply": {
           "nav": "공급",
@@ -153,28 +186,87 @@
         }
       },
       "specs": {
-        "scientificName": { "label": "학명", "value": "Ophiocordyceps sinensis (이명 Cordyceps sinensis)" },
-        "origin": { "label": "원산지", "value": "네팔 · 돌파, 줌라, 바장, 다르출라" },
-        "altitude": { "label": "채집 고도", "value": "4,000~6,000m" },
-        "season": { "label": "채집 시기", "value": "5월~6월 (주요 채집기)" },
-        "form": { "label": "형태", "value": "온전한 건조품, 몸체와 자실체 온전" },
-        "grade": { "label": "등급", "value": "A+ (주력) · A (시즌별)" },
-        "piecesPerKg": { "label": "kg당 개수 (A+)", "value": "약 1,800~2,200개" },
-        "length": { "label": "몸체 길이 (A+)", "value": "약 4~5cm" },
-        "colour": { "label": "색상", "value": "몸체 황금색~황갈색, 자실체 짙은 갈색" },
-        "broken": { "label": "부러진 개체 비율 (A+)", "value": "3% 이하" },
-        "moisture": { "label": "포장 시 수분", "value": "10% 이하" },
-        "packaging": { "label": "포장", "value": "밀봉 방습 내포장, 견고한 외부 케이스" },
-        "moq": { "label": "최소 주문량", "value": "5g (유료 샘플)" },
+        "scientificName": {
+          "label": "학명",
+          "value": "Ophiocordyceps sinensis (이명 Cordyceps sinensis)"
+        },
+        "origin": {
+          "label": "원산지",
+          "value": "네팔 · 돌파, 줌라, 바장, 다르출라"
+        },
+        "altitude": {
+          "label": "채집 고도",
+          "value": "4,000~6,000m"
+        },
+        "season": {
+          "label": "채집 시기",
+          "value": "5월~6월 (주요 채집기)"
+        },
+        "form": {
+          "label": "형태",
+          "value": "온전한 건조품, 몸체와 자실체 온전"
+        },
+        "grade": {
+          "label": "등급",
+          "value": "A+ (주력) · A (시즌별)"
+        },
+        "piecesPerKg": {
+          "label": "kg당 개수 (A+)",
+          "value": "약 1,800~2,200개"
+        },
+        "length": {
+          "label": "몸체 길이 (A+)",
+          "value": "약 4~5cm"
+        },
+        "colour": {
+          "label": "색상",
+          "value": "몸체 황금색~황갈색, 자실체 짙은 갈색"
+        },
+        "broken": {
+          "label": "부러진 개체 비율 (A+)",
+          "value": "3% 이하"
+        },
+        "moisture": {
+          "label": "포장 시 수분",
+          "value": "10% 이하"
+        },
+        "packaging": {
+          "label": "포장",
+          "value": "밀봉 방습 내포장, 견고한 외부 케이스"
+        },
+        "moq": {
+          "label": "최소 주문량",
+          "value": "5g (유료 샘플)"
+        },
         "draft": "참고값"
       },
       "grades": {
-        "aPlus": { "name": "A+", "availability": "주력 공급", "summary": "크고 온전하며 색이 고르고 자실체가 온전한 개체." },
-        "a": { "name": "A", "availability": "시즌별", "summary": "채집물이 작은 시즌에 공급하며 모든 견적서에 명시합니다." }
+        "aPlus": {
+          "name": "A+",
+          "availability": "주력 공급",
+          "summary": "크고 온전하며 색이 고르고 자실체가 온전한 개체."
+        },
+        "a": {
+          "name": "A",
+          "availability": "시즌별",
+          "summary": "채집물이 작은 시즌에 공급하며 모든 견적서에 명시합니다."
+        }
       }
     },
-    "next02": { "name": "Product No. 02", "teaser": "높은 능선에서. 곧 공개됩니다." },
-    "next03": { "name": "Product No. 03", "teaser": "극서부의 희귀 식물. 곧 공개됩니다." }
+    "next02": {
+      "name": "Product No. 02",
+      "teaser": "높은 능선에서. 곧 공개됩니다."
+    },
+    "next03": {
+      "name": "Product No. 03",
+      "teaser": "극서부의 희귀 식물. 곧 공개됩니다."
+    }
   },
-  "registry": { "live": "공급 중", "locked": "준비 중", "notify": "출시 알림 받기", "email": "업무용 이메일", "notifyNote": "출시 시 이메일 한 통만 보내 드립니다." }
+  "registry": {
+    "live": "공급 중",
+    "locked": "준비 중",
+    "notify": "출시 알림 받기",
+    "email": "업무용 이메일",
+    "notifyNote": "출시 시 이메일 한 통만 보내 드립니다."
+  }
 }

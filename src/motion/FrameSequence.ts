@@ -37,6 +37,9 @@ export class FrameSequence {
   private cache: number;
   private onFrame?: () => void;
   loaded = 0;
+  /** Frames of the first stride pass (every 8th) that have arrived. */
+  private coarseLoaded = 0;
+  static readonly COARSE = 8;
 
   constructor(o: Options) {
     this.id = o.id;
@@ -53,6 +56,15 @@ export class FrameSequence {
 
   get progress() {
     return this.loaded / this.frames;
+  }
+
+  /** 0..1: share of the coarse pass loaded, i.e. the whole film is scrubbable at low frame density. */
+  get coarse() {
+    return this.coarseLoaded / Math.ceil(this.frames / FrameSequence.COARSE);
+  }
+
+  hasBitmap(i: number) {
+    return this.bitmaps.has(i);
   }
 
   /** Start (or re-prioritise) loading. `from` puts nearby frames first. */
@@ -85,6 +97,7 @@ export class FrameSequence {
       .then((b) => {
         this.blobs[i] = b;
         this.loaded++;
+        if (i % FrameSequence.COARSE === 0) this.coarseLoaded++;
         // Decode the coarse keyframes eagerly so the first scrub is never blank.
         if (this.bitmaps.size < Math.min(this.cache, 12)) void this.decode(i);
       })

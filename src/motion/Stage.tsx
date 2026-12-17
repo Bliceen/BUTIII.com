@@ -5,7 +5,7 @@ import type { Chapter, StageKey } from "@/content/types";
 import { SEQUENCES, type SequenceId } from "@/content/sequences.generated";
 import { FrameSequence, type Tier } from "./FrameSequence";
 import { clamp, hexToRgb, keyed, lerp, mixRgb, monotone } from "./spline";
-import { journey } from "./store";
+import { frame as shared, journey } from "./store";
 
 const THEME_RGB = { dark: hexToRgb("#1E2123"), light: hexToRgb("#E8E8E6") } as const;
 const VEIL_RGB = hexToRgb("#121415");
@@ -21,11 +21,15 @@ const mixKey = (a: StageKey, b: StageKey, t: number): StageKey => ({
   feather: lerp(a.feather ?? 0, b.feather ?? 0, t),
 });
 
+type Curve = (p: number) => number;
 type Track = {
   chapter: Chapter;
   top: number;
   height: number;
-  travel?: (p: number) => number;
+  travel?: Curve;
+  veil?: Curve;
+  bloom?: Curve;
+  halo?: Curve;
 };
 
 function pickTier(): { tier: Tier; dpr: number; cache: number } {
@@ -45,8 +49,10 @@ function pickTier(): { tier: Tier; dpr: number; cache: number } {
  * The fixed product stage. One canvas for the whole page: every chapter only
  * describes where the object is (StageKey) and which frame shows (travel), so
  * the piece never jumps between "sections": it is one continuous shot.
+ *
+ * Draw order: stage colour → halo (behind) → frame → feather → veil → bloom (over).
  */
-export function Stage({ chapters, reducedMotionOverride }: { chapters: readonly Chapter[]; reducedMotionOverride?: boolean }) {
+export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -55,7 +61,7 @@ export function Stage({ chapters, reducedMotionOverride }: { chapters: readonly 
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    const reduced = reducedMotionOverride ?? matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const { tier, dpr, cache } = pickTier();
     let dirty = true;
     const seqs = new Map<SequenceId, FrameSequence>();
@@ -68,17 +74,34 @@ export function Stage({ chapters, reducedMotionOverride }: { chapters: readonly 
       return s;
     };
 
-    // The first two films are needed immediately; later ones load one chapter ahead.
+    // The opening films load at once; later ones one chapter ahead of need.
     const firstUse = new Map<SequenceId, number>();
     chapters.forEach((c, i) => c.layer && !firstUse.has(c.layer.sequence) && firstUse.set(c.layer.sequence, i));
+    const opening = [...firstUse.entries()].filter(([, i]) => i <= 1).map(([id]) => id);
     const ensureLoaded = (active: number) => {
       for (const [id, idx] of firstUse) if (idx <= active + 1 || idx <= 1) seq(id).load(0);
+    };
+
+    // Preloader progress: fonts 15%, opening films' coarse pass 85% (first film weighted most).
+    let fontsReady = false;
+    void document.fonts?.ready.then(() => (fontsReady = true));
+    const reportProgress = () => {
+      if (journey.get().progress >= 1) return;
+      const weights = opening.map((_, i) => (i === 0 ? 0.6 : 0.25 / Math.max(1, opening.length - 1)));
+      let p = fontsReady ? 0.15 : 0;
+      opening.forEach((id, i) => {
+        const s = seq(id);
+        const first = i === 0 ? (s.hasBitmap(0) ? 1 : 0.9) : 1;
+        p += weights[i] * Math.min(1, s.coarse) * first;
+      });
+      journey.set({ progress: Math.min(1, Math.round(p * 100) / 100) });
     };
 
     let tracks: Track[] = [];
     let W = 0;
     let H = 0;
     let mobile = false;
+    const curve = (pts?: readonly (readonly [number, number])[]) => (pts ? monotone(pts) : undefined);
     const measure = () => {
       mobile = matchMedia("(max-width: 767px)").matches;
       W = Math.round(canvas.clientWidth * dpr);
@@ -94,7 +117,10 @@ export function Stage({ chapters, reducedMotionOverride }: { chapters: readonly 
           chapter,
           top: (r?.top ?? 0) + window.scrollY,
           height: Math.max(1, r?.height ?? 1),
-          travel: chapter.layer ? monotone(chapter.layer.travel) : undefined,
+          travel: curve(chapter.layer?.travel),
+          veil: curve(chapter.layer?.veil),
+          bloom: curve(chapter.layer?.bloom),
+          halo: curve(chapter.layer?.halo),
         };
       });
       dirty = true;
@@ -103,9 +129,23 @@ export function Stage({ chapters, reducedMotionOverride }: { chapters: readonly 
     let lastY = -1;
     let lastFrame = 0;
     let lastActive = -1;
+    let velocity = 0;
+
+    const radial = (x: number, y: number, r: number, rgb: readonly number[], a: number, mode: GlobalCompositeOperation) => {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, `rgba(${rgb.join(",")},${a})`);
+      g.addColorStop(0.45, `rgba(${rgb.join(",")},${a * 0.35})`);
+      g.addColorStop(1, `rgba(${rgb.join(",")},0)`);
+      ctx.globalCompositeOperation = mode;
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "source-over";
+    };
 
     const draw = () => {
       const y = window.scrollY;
+      velocity = lerp(velocity, lastY < 0 ? 0 : y - lastY, 0.2);
+      shared.velocity = velocity;
       if (!dirty && y === lastY) return;
       dirty = false;
       lastY = y;
@@ -116,7 +156,9 @@ export function Stage({ chapters, reducedMotionOverride }: { chapters: readonly 
       while (i < tracks.length - 1 && tracks[i + 1].top <= y) i++;
       const t = tracks[i];
       let p = clamp((y - t.top) / t.height);
-      if (reduced) p = 0.5;
+      if (reduced) p = t.chapter.layer?.bloom ? 0.3 : 0.5;
+      shared.chapter = i;
+      shared.p = p;
 
       // Nav chapter: the one under the middle of the viewport.
       const mid = y + window.innerHeight * 0.5;
@@ -138,69 +180,75 @@ export function Stage({ chapters, reducedMotionOverride }: { chapters: readonly 
       if (!reduced && prev && prev !== t.chapter.theme && p < THEME_EDGE) bg = mixRgb(THEME_RGB[prev], cur, p / THEME_EDGE);
       if (!reduced && next && next !== t.chapter.theme && p > 1 - THEME_EDGE)
         bg = mixRgb(cur, THEME_RGB[next], (p - (1 - THEME_EDGE)) / THEME_EDGE);
-      const bgCss = `rgb(${bg.map(Math.round).join(",")})`;
+      const bgRgb = bg.map(Math.round);
+      const bgCss = `rgb(${bgRgb.join(",")})`;
 
       ctx.globalAlpha = 1;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.fillStyle = bgCss;
       ctx.fillRect(0, 0, W, H);
 
+      shared.opacity = 0;
       const layer = t.chapter.layer;
-      if (!layer || !t.travel) return;
-      const keys = mobile ? layer.mobile : layer.desktop;
-      const k = keyed(keys, p, mixKey);
-      const opacity = k.opacity ?? 1;
-      if (opacity <= 0.002) return;
+      if (layer && t.travel) {
+        const keys = mobile ? layer.mobile : layer.desktop;
+        const k = keyed(keys, p, mixKey);
+        const opacity = k.opacity ?? 1;
+        const fw = layer.fit === "cover" ? Math.max(W / 1280, H / 720) : Math.min(W / 1280, H / 720);
+        const w = 1280 * fw * k.scale;
+        const h = 720 * fw * k.scale;
+        const cx = W / 2 + k.x * W;
+        const cy = H / 2 + k.y * H;
+        Object.assign(shared, { cx: cx / dpr, cy: cy / dpr, w: w / dpr, h: h / dpr, opacity });
 
-      const frame = t.travel(p);
-      const s = seq(layer.sequence);
-      const bmp = s.nearest(frame, frame >= lastFrame ? 1 : -1);
-      lastFrame = frame;
-      if (!bmp) {
-        dirty = true; // try again next tick
-        return;
-      }
+        // Back-light behind the object.
+        const halo = t.halo?.(p) ?? 0;
+        if (halo > 0.01 && opacity > 0.01) radial(cx, cy - h * 0.05, Math.max(w, h) * 0.55, [184, 132, 70], 0.34 * halo, "lighter");
 
-      const iw = bmp.width;
-      const ih = bmp.height;
-      const fit = layer.fit === "cover" ? Math.max(W / iw, H / ih) : Math.min(W / iw, H / ih);
-      const w = iw * fit * k.scale;
-      const h = ih * fit * k.scale;
-      const cx = W / 2 + k.x * W;
-      const cy = H / 2 + k.y * H;
+        if (opacity > 0.002) {
+          const frameIdx = t.travel(p);
+          const bmp = seq(layer.sequence).nearest(frameIdx, frameIdx >= lastFrame ? 1 : -1);
+          lastFrame = frameIdx;
+          if (!bmp) {
+            dirty = true; // retry next tick
+          } else {
+            ctx.globalAlpha = opacity;
+            ctx.drawImage(bmp, cx - w / 2, cy - h / 2, w, h);
+            ctx.globalAlpha = 1;
 
-      ctx.globalAlpha = opacity;
-      ctx.drawImage(bmp, cx - w / 2, cy - h / 2, w, h);
+            // Feather: elliptical fade into the stage colour, so the frame has no edge.
+            const f = k.feather ?? 0;
+            if (f > 0.01) {
+              ctx.setTransform(w / 2, 0, 0, h / 2, cx, cy);
+              const g = ctx.createRadialGradient(0, 0, lerp(0.92, 0.35, f), 0, 0, 1);
+              g.addColorStop(0, `rgba(${bgRgb.join(",")},0)`);
+              g.addColorStop(1, bgCss);
+              ctx.fillStyle = g;
+              ctx.fillRect(-1.02, -1.02, 2.04, 2.04);
+              ctx.setTransform(1, 0, 0, 1, 0, 0);
+            }
+            if (!journey.get().ready) journey.set({ ready: true });
+          }
+        }
 
-      // Feather: an elliptical fade from transparent to the stage colour, so the
-      // rectangular frame dissolves into the stage instead of showing an edge.
-      const f = k.feather ?? 0;
-      if (f > 0.01) {
-        ctx.globalAlpha = 1;
-        ctx.setTransform(w / 2, 0, 0, h / 2, cx, cy);
-        const g = ctx.createRadialGradient(0, 0, lerp(0.92, 0.35, f), 0, 0, 1);
-        g.addColorStop(0, `rgba(${bg.map(Math.round).join(",")},0)`);
-        g.addColorStop(1, bgCss);
-        ctx.fillStyle = g;
-        ctx.fillRect(-1.02, -1.02, 2.04, 2.04);
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-      }
-
-      if (layer.veil) {
-        const v = monotone(layer.veil)(p);
+        const v = t.veil?.(p) ?? 0;
         if (v > 0.005) {
           ctx.globalAlpha = clamp(v);
           ctx.fillStyle = `rgb(${VEIL_RGB.join(",")})`;
           ctx.fillRect(0, 0, W, H);
+          ctx.globalAlpha = 1;
         }
       }
-      ctx.globalAlpha = 1;
-      if (!journey.get().ready) journey.set({ ready: true });
+
+      // Bloom: the hand-off flare, centred where the dive ends.
+      const bloom = reduced ? 0 : (t.bloom?.(p) ?? 0);
+      if (bloom > 0.01) radial(W / 2, H * 0.48, Math.max(W, H) * 0.75, [255, 236, 205], clamp(bloom), "lighter");
     };
 
     let raf = 0;
     const loop = () => {
       draw();
+      reportProgress();
       raf = requestAnimationFrame(loop);
     };
 
@@ -219,7 +267,7 @@ export function Stage({ chapters, reducedMotionOverride }: { chapters: readonly 
       window.removeEventListener("resize", measure);
       seqs.forEach((s) => s.dispose());
     };
-  }, [chapters, reducedMotionOverride]);
+  }, [chapters]);
 
   return <canvas ref={canvasRef} aria-hidden className="pointer-events-none fixed inset-0 z-0 h-lvh w-full" />;
 }

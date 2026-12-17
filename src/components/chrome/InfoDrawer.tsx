@@ -33,7 +33,7 @@ export function InfoDrawer() {
           <circle cx="12" cy="12" r="9" />
           <path d="M12 11v5M12 8h.01" strokeLinecap="round" />
         </svg>
-        <span>{t("header.info")}</span>
+        <span className="max-sm:sr-only">{t("header.info")}</span>
       </button>
       <AnimatePresence>
         {open && (

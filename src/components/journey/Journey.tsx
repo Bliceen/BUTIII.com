@@ -29,6 +29,7 @@ export async function Journey({ product }: { product: LiveProduct }) {
       data-kind={c.kind}
       data-theme={c.theme}
       data-wipe={c.wipeIn}
+      data-reveal={(c.layer?.bloom?.[0]?.[1] ?? 0) > 0 ? "late" : undefined}
       aria-labelledby={`${c.id}-title`}
       className="chapter relative"
       style={{ "--len": c.length, "--len-m": c.mobileLength ?? +(c.length * 0.75).toFixed(2) } as CSSProperties}
@@ -36,6 +37,7 @@ export async function Journey({ product }: { product: LiveProduct }) {
       <div className="chapter-pin sticky top-0 flex min-h-svh w-full items-end px-[max(1.25rem,4vw)] pb-28 pt-28 md:items-center md:pb-16">
         <div className={`flex w-full ${SIDE[c.side]}`}>
           <div data-copy className={`chapter-copy ${c.side === "center" ? "md:mx-auto md:items-center" : ""}`}>
+            <div className="scrim" aria-hidden />
             <Copy chapter={c} index={i} t={t} root={root} product={product} />
           </div>
         </div>
@@ -49,7 +51,7 @@ function Head({ c, t, as = "h2", size = "chapter" }: { c: Chapter; t: T; as?: "h
   return (
     <>
       <p className="eyebrow text-gold-soft">{t(`chapters.${c.id}.label`)}</p>
-      <H id={`${c.id}-title`} className={`display ${size === "hero" ? "text-(length:--text-hero)" : "text-(length:--text-chapter)"}`}>
+      <H id={`${c.id}-title`} data-split className={`display ${size === "hero" ? "text-(length:--text-hero)" : "text-(length:--text-chapter)"}`}>
         {t(`chapters.${c.id}.title`)}
       </H>
     </>
@@ -70,9 +72,15 @@ function Copy({ chapter: c, index, t, root, product }: { chapter: Chapter; index
           <Body>{t(k("body"))}</Body>
           {t.has(k("line2")) && <p className="display text-2xl text-gold-soft">{t(k("line2"))}</p>}
           {index === 0 && (
-            <ScrollLink to={product.chapters[index + 1]?.id ?? "hero"} className="btn-ghost mt-4 self-start">
-              {root("nav.skipIntro")}
-            </ScrollLink>
+            <>
+              <ScrollLink to={product.chapters[index + 1]?.id ?? "hero"} className="btn-ghost mt-4 self-start">
+                {root("nav.skipIntro")}
+              </ScrollLink>
+              <p className="scroll-cue" aria-hidden>
+                <span>{root("nav.scroll")}</span>
+                <i />
+              </p>
+            </>
           )}
         </>
       );
@@ -81,7 +89,7 @@ function Copy({ chapter: c, index, t, root, product }: { chapter: Chapter; index
       return (
         <>
           <p className="eyebrow text-gold-soft">{t(k("label"))}</p>
-          <h1 id={`${c.id}-title`} className="display text-(length:--text-hero)">
+          <h1 id={`${c.id}-title`} data-split className="display text-(length:--text-hero)">
             <span className="sr-only">{t("name")}: </span>
             {t(k("title"))}
           </h1>
@@ -90,7 +98,7 @@ function Copy({ chapter: c, index, t, root, product }: { chapter: Chapter; index
             <ScrollLink to="quote" className="btn-gold">
               {t(k("cta"))}
             </ScrollLink>
-            <ScrollLink to="grades" className="btn-ghost">
+            <ScrollLink to="grades" className="btn-ghost max-md:hidden">
               {t(k("secondary"))}
             </ScrollLink>
           </div>

@@ -14,7 +14,7 @@ export async function Footer() {
     <footer className="relative z-10 border-t border-white/8 bg-ink-950 px-[max(1.25rem,4vw)] pb-28 pt-16 sm:pb-12">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:items-start md:justify-between">
         <div className="flex flex-col gap-3">
-          <img src="/brand/lockup.webp" alt="BUTIII" width={900} height={768} loading="lazy" className="h-auto w-48" />
+          <img src="/brand/lockup-gold.webp" alt="BUTIII" width={900} height={772} loading="lazy" className="h-auto w-48" />
           <p className="display text-2xl text-gold-soft">{t("footer.tagline")}</p>
         </div>
         <div className="flex flex-col gap-3">
