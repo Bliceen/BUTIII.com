@@ -28,7 +28,6 @@ type Track = {
   height: number;
   travel?: Curve;
   veil?: Curve;
-  bloom?: Curve;
   halo?: Curve;
 };
 
@@ -36,12 +35,14 @@ function pickTier(): { tier: Tier; dpr: number; cache: number } {
   const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
   const small = matchMedia("(max-width: 767px)").matches;
   const lowEnd = nav.connection?.saveData === true || (nav.deviceMemory ?? 8) <= 4;
-  const tier: Tier = small || lowEnd ? "m" : "d";
+  const ratio = window.devicePixelRatio || 1;
+  // Frames come in 1920 (h), 1280 (d) and 960 px (m). Large or high-DPR desktops get the
+  // full 2K frames; drawing above 2x DPR buys nothing visible.
+  const tier: Tier = small || lowEnd ? "m" : window.innerWidth * ratio >= 1900 ? "h" : "d";
   return {
     tier,
-    // Frames are 1280 px (desktop) / 768 px (mobile); rendering above ~1.75x DPR buys nothing.
-    dpr: Math.min(window.devicePixelRatio || 1, tier === "m" ? 2 : 1.75),
-    cache: tier === "m" ? 36 : 48,
+    dpr: Math.min(ratio, 2),
+    cache: tier === "m" ? 36 : tier === "h" ? 24 : 48,
   };
 }
 
@@ -50,7 +51,8 @@ function pickTier(): { tier: Tier; dpr: number; cache: number } {
  * describes where the object is (StageKey) and which frame shows (travel), so
  * the piece never jumps between "sections": it is one continuous shot.
  *
- * Draw order: stage colour → halo (behind) → frame → feather → veil → bloom (over).
+ * Draw order: stage colour → halo (behind) → frame → feather → veil. No flares: the
+ * background stays one calm colour from the first chapter to the last.
  */
 export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -119,7 +121,6 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
           height: Math.max(1, r?.height ?? 1),
           travel: curve(chapter.layer?.travel),
           veil: curve(chapter.layer?.veil),
-          bloom: curve(chapter.layer?.bloom),
           halo: curve(chapter.layer?.halo),
         };
       });
@@ -156,7 +157,7 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
       while (i < tracks.length - 1 && tracks[i + 1].top <= y) i++;
       const t = tracks[i];
       let p = clamp((y - t.top) / t.height);
-      if (reduced) p = t.chapter.layer?.bloom ? 0.3 : 0.5;
+      if (reduced) p = 0.5;
       shared.chapter = i;
       shared.p = p;
 
@@ -239,10 +240,6 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
           ctx.globalAlpha = 1;
         }
       }
-
-      // Bloom: the hand-off flare, centred where the dive ends.
-      const bloom = reduced ? 0 : (t.bloom?.(p) ?? 0);
-      if (bloom > 0.01) radial(W / 2, H * 0.48, Math.max(W, H) * 0.75, [255, 236, 205], clamp(bloom), "lighter");
     };
 
     let raf = 0;

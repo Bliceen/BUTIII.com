@@ -8,10 +8,10 @@ import { frame } from "./store";
 type Mote = { x: number; y: number; z: number; r: number; phase: number; drift: number };
 
 /**
- * Gold dust and light shafts above the stage, at 1x DPR (soft by nature, so
+ * Gold dust above the stage, at 1x DPR (soft by nature, so
  * cheap). Intensity comes from each chapter's `atmosphere` and is blended into
- * the next chapter over the last 25% of scroll, so nothing pops. Dust gathers
- * light near the piece; a fast scroll streaks it. Sleeps when nothing is
+ * the next chapter over the last 25% of scroll, so nothing pops. Dust is a touch
+ * brighter near the piece; it never streaks or twinkles. Sleeps when nothing is
  * visible or the tab is hidden. Not rendered at all for reduced motion.
  */
 export function Atmosphere({ chapters }: { chapters: readonly Chapter[] }) {
@@ -24,7 +24,7 @@ export function Atmosphere({ chapters }: { chapters: readonly Chapter[] }) {
     if (!ctx) return;
 
     const small = matchMedia("(max-width: 767px)").matches;
-    const COUNT = small ? 42 : 96;
+    const COUNT = small ? 28 : 64;
     let W = 0;
     let H = 0;
     const resize = () => {
@@ -56,7 +56,7 @@ export function Atmosphere({ chapters }: { chapters: readonly Chapter[] }) {
       drift: 0.4 + rnd() * 0.6,
     }));
 
-    const level = (key: "dust" | "rays") => {
+    const level = (key: "dust") => {
       const c = chapters[frame.chapter];
       const n = chapters[frame.chapter + 1];
       const a = c?.atmosphere?.[key] ?? 0;
@@ -72,8 +72,7 @@ export function Atmosphere({ chapters }: { chapters: readonly Chapter[] }) {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const dust = level("dust");
-      const rays = level("rays") * frame.opacity;
-      if (dust < 0.01 && rays < 0.01) {
+      if (dust < 0.01) {
         if (!idle) ctx.clearRect(0, 0, W, H);
         idle = true;
         return;
@@ -83,35 +82,13 @@ export function Atmosphere({ chapters }: { chapters: readonly Chapter[] }) {
       ctx.globalCompositeOperation = "lighter";
       const t = now / 1000;
 
-      // Light shafts from above-left of the piece, slowly breathing.
-      if (rays > 0.01) {
-        const sx = frame.cx - frame.w * 0.28;
-        const sy = -H * 0.15;
-        for (let k = 0; k < 6; k++) {
-          const ang = 1.05 + k * 0.07 + Math.sin(t * 0.13 + k * 1.7) * 0.025;
-          const len = H * 1.5;
-          const spread = 0.018 + (k % 3) * 0.008;
-          const g = ctx.createLinearGradient(sx, sy, sx + Math.cos(ang) * len, sy + Math.sin(ang) * len);
-          const a = rays * (0.05 + 0.03 * Math.sin(t * 0.4 + k));
-          g.addColorStop(0, `rgba(255,232,190,${a})`);
-          g.addColorStop(0.55, `rgba(228,189,132,${a * 0.45})`);
-          g.addColorStop(1, "rgba(184,132,70,0)");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.moveTo(sx, sy);
-          ctx.lineTo(sx + Math.cos(ang - spread) * len, sy + Math.sin(ang - spread) * len);
-          ctx.lineTo(sx + Math.cos(ang + spread) * len, sy + Math.sin(ang + spread) * len);
-          ctx.closePath();
-          ctx.fill();
-        }
-      }
-
-      // Dust: rises slowly, sways, streaks with scroll, brightens near the piece.
+      // Dust: rises slowly and sways; it never streaks or flickers, and a fast scroll only
+      // carries it gently with the page. It is a touch brighter near the piece.
       if (dust > 0.01) {
-        const v = clamp(frame.velocity, -60, 60);
+        const v = clamp(frame.velocity, -40, 40);
         const reach = Math.max(frame.w, frame.h) * 0.6 || 1;
         for (const m of motes) {
-          m.y -= (dt * m.drift * m.z * 0.012) + (v * m.z * 0.35) / H;
+          m.y -= dt * m.drift * m.z * 0.01 + (v * m.z * 0.12) / H;
           m.x += Math.sin(t * 0.3 + m.phase) * dt * 0.004 * m.z;
           if (m.y < -0.05) m.y += 1.1;
           if (m.y > 1.05) m.y -= 1.1;
@@ -121,13 +98,11 @@ export function Atmosphere({ chapters }: { chapters: readonly Chapter[] }) {
           const py = m.y * H;
           const d = Math.hypot(px - frame.cx, py - frame.cy) / reach;
           const near = frame.opacity * Math.max(0, 1 - d) * 0.9;
-          const twinkle = 0.55 + 0.45 * Math.sin(t * (0.8 + m.drift) + m.phase);
-          const a = dust * m.z * twinkle * (0.32 + near);
+          const a = dust * m.z * 0.7 * (0.3 + near * 0.6);
           if (a < 0.01) continue;
           const size = m.r * (2.5 + 5 * m.z);
-          const streak = Math.min(4, Math.abs(v) * 0.08 * m.z);
           ctx.globalAlpha = Math.min(1, a);
-          ctx.drawImage(sprite, px - size / 2, py - size / 2 - streak * size * 0.5, size, size * (1 + streak));
+          ctx.drawImage(sprite, px - size / 2, py - size / 2, size, size);
         }
         ctx.globalAlpha = 1;
       }

@@ -3,8 +3,9 @@
  * Frame-sequence pipeline.
  *
  *   assets-src/sequences/<id>/*.jpg   (raw export, git-ignored, ~80 MB)
+ *        -> public/sequences/<id>/h/0001.webp   large-screen tier (1920 px)
  *        -> public/sequences/<id>/d/0001.webp   desktop tier (1280 px)
- *        -> public/sequences/<id>/m/0001.webp   mobile tier  (768 px)
+ *        -> public/sequences/<id>/m/0001.webp   mobile tier  (960 px)
  *        -> public/sequences/<id>/poster.webp   high-quality still for LCP / reduced motion
  *        -> src/content/sequences.generated.ts  manifest the engine imports
  *
@@ -20,9 +21,11 @@ const SRC = path.join(ROOT, "assets-src/sequences");
 const OUT = path.join(ROOT, "public/sequences");
 const MANIFEST = path.join(ROOT, "src/content/sequences.generated.ts");
 
+// Sources are 1920 px (owner's 2K upscale). h: large/high-DPR desktops, d: desktop, m: phones.
 const TIERS = [
+  { key: "h", width: 1920, quality: 72 },
   { key: "d", width: 1280, quality: 74 },
-  { key: "m", width: 768, quality: 68 },
+  { key: "m", width: 960, quality: 66 },
 ];
 const POSTER = { width: 1600, quality: 82 };
 
@@ -93,10 +96,10 @@ for (const id of ids) {
     edgeStart: await edgeColour(first),
     edgeEnd: await edgeColour(last),
     blurDataURL: `data:image/webp;base64,${blur.toString("base64")}`,
-    bytes: { d: bytes.d, m: bytes.m },
+    bytes: { h: bytes.h, d: bytes.d, m: bytes.m },
   };
   console.log(
-    `${id.padEnd(14)} ${String(files.length).padStart(4)} frames  desktop ${(bytes.d / 1048576).toFixed(2)} MB  mobile ${(bytes.m / 1048576).toFixed(2)} MB  edge ${sequences[id].edgeStart} -> ${sequences[id].edgeEnd}`,
+    `${id.padEnd(14)} ${String(files.length).padStart(4)} frames  large ${(bytes.h / 1048576).toFixed(2)} MB  desktop ${(bytes.d / 1048576).toFixed(2)} MB  mobile ${(bytes.m / 1048576).toFixed(2)} MB  edge ${sequences[id].edgeStart} -> ${sequences[id].edgeEnd}`,
   );
 }
 

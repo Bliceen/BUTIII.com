@@ -157,24 +157,15 @@ html[data-script="thai"] .eyebrow {
 }
 
 /* ---- Atmosphere ----------------------------------------------------------- */
-/* Film grain: a static SVG noise tile shifted in steps; costs one composited layer. */
+/* Film grain: a still SVG noise tile (no jitter: the stage stays calm). */
 .grain {
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 40;
   pointer-events: none;
-  opacity: 0.075;
+  opacity: 0.055;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 0.9s steps(6) infinite;
   mix-blend-mode: overlay;
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -4%); }
-  60% { transform: translate(-4%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
 }
 
 /* Light-box theme flips the chrome to ink when the anatomy chapter is on screen. */
@@ -188,9 +179,6 @@ html:not([data-theme]) {
 
 /* ---- Reduced motion ------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .grain {
-    animation: none;
-  }
   *,
   *::before,
   *::after {
@@ -259,35 +247,17 @@ html:not([data-theme]) {
   color: var(--color-ink);
 }
 
-/* Chapter wipes: decorations on the incoming section's top edge. They travel
-   with the scroll, so the "wipe" is the hand-off itself: no timers, no JS. */
-.chapter[data-wipe="gold-bar"]::before,
-.chapter[data-wipe="white-glow"]::before,
-.chapter[data-wipe="dark"]::before {
+/* Chapter hand-offs: a single hairline on the incoming section's top edge that
+   travels with the scroll. No glow, no flash: the stage keeps one calm background. */
+.chapter[data-wipe="gold-bar"]::before {
   content: "";
   position: absolute;
-  inset-inline: 0;
+  inset-inline: 12%;
   top: 0;
   z-index: 1;
-  pointer-events: none;
-}
-.chapter[data-wipe="gold-bar"]::before {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-gold-soft) 30%, #fff6e4 50%, var(--color-gold-soft) 70%, transparent);
-  box-shadow:
-    0 0 24px 4px color-mix(in oklab, var(--color-gold) 60%, transparent),
-    0 0 120px 30px color-mix(in oklab, var(--color-gold) 18%, transparent);
-}
-.chapter[data-wipe="white-glow"]::before {
-  height: 40lvh;
-  translate: 0 -50%;
-  background: radial-gradient(60% 50% at 50% 50%, rgb(255 255 255 / 0.55), transparent 70%);
-  filter: blur(8px);
-}
-.chapter[data-wipe="dark"]::before {
-  height: 30lvh;
-  translate: 0 -50%;
-  background: linear-gradient(to bottom, transparent, rgb(10 11 12 / 0.65), transparent);
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(228 189 132 / 0.28), transparent);
 }
 
 /* ==========================================================================
@@ -525,19 +495,6 @@ html[data-theme="light"] .chrome .chrome-btn {
   display: block;
   font-size: 0.7rem;
   color: var(--color-gold-soft);
-}
-.hotspots {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: 0.75rem 1.5rem;
-}
-.hotspots dt {
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-.hotspots dd {
-  font-size: 0.82rem;
-  opacity: 0.7;
 }
 .grade-card {
   display: flex;
@@ -1145,18 +1102,8 @@ html[data-theme="light"] .chrome .chrome-btn {
     width: 180px;
     height: 180px;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(255 244 223 / 0.95), rgb(228 189 132 / 0.5) 35%, transparent);
+    background: radial-gradient(closest-side, rgb(255 236 205 / 0.5), rgb(228 189 132 / 0.22) 40%, transparent);
     mix-blend-mode: screen;
-  }
-  .map-pulse::after {
-    content: "";
-    position: absolute;
-    left: -60px;
-    top: -60px;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    border: 1px solid rgb(228 189 132 / 0.8);
   }
   .altitude {
     display: flex;
@@ -1585,8 +1532,402 @@ html[data-theme="light"] .chrome .chrome-btn {
   }
 }
 
+/* ==========================================================================
+   Phase 4: anatomy (guide lines, lit labels, close-ups) and the morph light-box.
+   One background throughout: the matted film and close-ups sit on the stage colour.
+   ========================================================================== */
+@layer components {
+  /* The copy column must not swallow clicks meant for the labels on the stage. */
+  .chapter[data-kind="lightbox"] .chapter-pin {
+    pointer-events: none;
+  }
+  .chapter[data-kind="lightbox"] .chapter-copy {
+    pointer-events: auto;
+  }
+  .scene-anatomy::after {
+    content: none;
+  }
+
+  /* ---- Static close-ups (no JS / reduced motion): a captioned grid --------- */
+  .closeups {
+    position: absolute;
+    inset-inline-end: 3vw;
+    top: 50%;
+    translate: 0 -50%;
+    width: min(50vw, 860px);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+  .closeups li {
+    grid-column: span 2;
+  }
+  .closeups li:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .closeups a {
+    display: block;
+    pointer-events: auto;
+    border-radius: 4px;
+    cursor: zoom-in;
+  }
+  .closeups a:focus-visible {
+    outline: 1px solid var(--color-gold-soft);
+    outline-offset: 4px;
+  }
+  .closeups img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: var(--color-stage);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .closeups a:hover img {
+    transform: scale(1.03);
+  }
+  .closeups p {
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: rgb(237 228 211 / 0.82);
+  }
+  .scene-anatomy[data-live] .closeups,
+  .scene-anatomy:not([data-live]) .anat-lines,
+  .scene-anatomy:not([data-live]) .anat-labels {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .closeups {
+      inset-inline: 0;
+      top: 7svh;
+      width: auto;
+      translate: none;
+      display: flex;
+      gap: 0.75rem;
+      padding-inline: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      pointer-events: auto;
+    }
+    .closeups li {
+      flex: 0 0 38vw;
+      scroll-snap-align: start;
+    }
+  }
+
+  /* ---- Live: guide lines and labels on the held pieces --------------------- */
+  .anat-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .anat-line {
+    stroke: rgb(228 189 132 / 0.62);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+  }
+  .anat-end {
+    fill: var(--color-gold-soft);
+    opacity: 0;
+  }
+  .anat-labels {
+    position: absolute;
+    inset: 0;
+  }
+  .anat-label,
+  .anat-dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .scene-anatomy[data-active] .anat-label,
+  .scene-anatomy[data-active] .anat-dot {
+    pointer-events: auto;
+  }
+  .anat-label {
+    --k: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    max-width: 15rem;
+    color: var(--color-parchment);
+    text-align: center;
+    cursor: zoom-in;
+  }
+  /* Where the label sits relative to the end of its line. */
+  .anat-label[data-place="n"] {
+    translate: -50% -100%;
+    padding-bottom: 0.55rem;
+    align-items: center;
+  }
+  .anat-label[data-place="s"] {
+    translate: -50% 0;
+    padding-top: 0.55rem;
+    align-items: center;
+  }
+  .anat-label[data-place="w"] {
+    translate: -100% -50%;
+    padding-right: 0.7rem;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .anat-label[data-place="sw"] {
+    translate: -100% 0;
+    padding-top: 0.55rem;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .anat-term {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.35vw, 1.35rem);
+    line-height: 1.1;
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+  /* Letters light one after another as the label's --k runs 0 → 1. */
+  .anat-term > span {
+    opacity: clamp(0, calc((var(--k) * (var(--n) + 4) - var(--i)) / 4), 1);
+  }
+  .anat-note {
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--color-mist);
+    opacity: clamp(0, calc((var(--k) - 0.6) * 2.5), 1);
+  }
+  .anat-label:hover .anat-term,
+  .anat-label:focus-visible .anat-term {
+    color: var(--color-gold-soft);
+  }
+  .anat-label:focus-visible,
+  .anat-dot:focus-visible {
+    outline: 1px solid var(--color-gold-soft);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+  .anat-dot {
+    display: none;
+    translate: -50% -50%;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-gold-soft);
+    background: rgb(30 33 35 / 0.72);
+    color: var(--color-gold-soft);
+    font-size: 0.72rem;
+    line-height: 1;
+    opacity: 0;
+  }
+  @media (max-width: 767px) {
+    .anat-label {
+      display: none;
+    }
+    .anat-dot {
+      display: grid;
+      place-items: center;
+    }
+  }
+
+  /* ---- The parts list in the copy (phones) ---------------------------------- */
+  .parts {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .parts a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .parts-no {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    border: 1px solid rgb(228 189 132 / 0.7);
+    color: var(--color-gold-soft);
+    font-size: 0.68rem;
+    translate: 0 0.3rem;
+  }
+  .parts strong {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .parts-note {
+    display: block;
+    font-size: 0.78rem;
+    opacity: 0.7;
+  }
+  /* Live on phones: a compact row of numbered chips, so the copy stays below the piece.
+     (The notes show in the light-box caption.) */
+  html.js .parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.5rem;
+  }
+  html.js .parts a {
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem 0.3rem 0.3rem;
+    border: 1px solid rgb(237 228 211 / 0.16);
+    border-radius: 999px;
+  }
+  html.js .parts-no {
+    width: 1.3rem;
+    height: 1.3rem;
+    translate: none;
+  }
+  html.js .parts strong {
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  html.js .parts-note {
+    display: none;
+  }
+
+  /* ---- Morph light-box ------------------------------------------------------ */
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    color: var(--color-parchment);
+    touch-action: pan-y;
+  }
+  /* The picture is drawn here, above the dialog; it never covers the caption or buttons. */
+  .lb-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 96;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+  }
+  .lb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--color-stage);
+    cursor: zoom-out;
+  }
+  .lb-fallback {
+    position: absolute;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+  .lb-bar {
+    position: absolute;
+    left: 50%;
+    bottom: max(1.25rem, 4.5vh);
+    translate: -50% 0;
+    width: min(60rem, calc(100% - 2.5rem));
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    opacity: var(--fade, 1);
+  }
+  .lb-caption {
+    transition: opacity 0.5s ease, translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lb-bar:not([data-settled]) .lb-caption {
+    opacity: 0;
+    translate: 0 0.4rem;
+  }
+  .lb-title {
+    font-size: clamp(1.35rem, 2.3vw, 1.9rem);
+    line-height: 1.15;
+  }
+  .lb-note {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: var(--color-mist);
+  }
+  .lb-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .lb-count {
+    margin-right: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-gold-soft);
+  }
+  .lb-btn,
+  .lb-close {
+    border: 1px solid rgb(237 228 211 / 0.22);
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .lb-btn {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+  }
+  .lb-btn svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .lb-close {
+    position: absolute;
+    top: max(1rem, 3vh);
+    right: max(1rem, 3vw);
+    z-index: 97;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: var(--fade, 1);
+  }
+  .lb-btn:hover,
+  .lb-close:hover,
+  .lb-btn:focus-visible,
+  .lb-close:focus-visible {
+    border-color: var(--color-gold-soft);
+    color: var(--color-gold-soft);
+    outline: none;
+  }
+  @media (max-width: 767px) {
+    .lb-bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.9rem;
+    }
+    .lb-nav {
+      justify-content: flex-end;
+    }
+    .lb-count {
+      margin-right: auto;
+    }
+  }
+}
+
 /* Without JS there is no stage to take over from the poster: let it scroll away
    with the opening chapter instead of sitting behind every later one. */
 html:not(.js) .lcp-poster {
   position: absolute;
+}
+
+/* Anatomy on phones (live): the piece rides the top of the screen, so the copy starts just
+   below it instead of rising from the bottom over it. Unlayered, to override the pin's
+   utility classes. The offset follows the stage key (y -0.265, scale 1.05, 16:9 frame). */
+@media (max-width: 767px) {
+  html.js .chapter[data-kind="lightbox"] .chapter-pin {
+    align-items: flex-start;
+    padding-top: calc(23.5lvh + 16vw + 0.75rem);
+  }
+}
+/* Short phones: the numbered points on the piece are the way in; the chips would crowd it. */
+@media (max-width: 767px) and (max-height: 700px) {
+  html.js .chapter[data-kind="lightbox"] .parts {
+    display: none;
+  }
 }

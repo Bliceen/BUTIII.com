@@ -173,7 +173,22 @@
             "stroma": "真菌子座",
             "stromaNote": "深棕色，干燥完整",
             "apex": "子座顶端",
-            "apexNote": "自然完整的末梢"
+            "apexNote": "顶端自然圆钝"
+          },
+          "hint": "选择部位查看特写",
+          "closeups": {
+            "host": "虫体特写：体节与腹足",
+            "section": "横切面，内部致密、呈乳白色",
+            "junction": "子座从头部长出处的特写",
+            "stroma": "整体腹面，可见从头部长出的子座",
+            "apex": "子座顶端特写"
+          },
+          "ui": {
+            "close": "关闭",
+            "prev": "上一个部位",
+            "next": "下一个部位",
+            "of": "{n} / {total}",
+            "open": "查看特写：{part}"
           }
         },
         "grades": {

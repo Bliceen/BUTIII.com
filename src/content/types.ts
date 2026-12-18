@@ -36,8 +36,6 @@ export type StageLayer = {
   mobile: readonly StageKey[];
   /** [progress, darkness 0..1]: a whole-frame veil, only where type must stay legible. */
   veil?: readonly (readonly [number, number])[];
-  /** [progress, 0..1]: warm light over the whole stage (hand-offs: the film "flares" into the next scene). */
-  bloom?: readonly (readonly [number, number])[];
   /** [progress, 0..1]: soft back-light behind the object, following it. */
   halo?: readonly (readonly [number, number])[];
 };
@@ -46,8 +44,6 @@ export type StageLayer = {
 export type Atmosphere = {
   /** Gold dust motes, 0..1. */
   dust?: number;
-  /** Light shafts falling on the object, 0..1. */
-  rays?: number;
   /** Ambient sound level multiplier, 0..1 (default 1). */
   sound?: number;
 };
@@ -80,7 +76,29 @@ export type Scene =
        * `hub` lights that district on the flight's inset map while the plate is in view.
        */
       plates: readonly { photo: PhotoId; caption: string; desktop: ViewPoint; mobile: ViewPoint; hub?: HubId }[];
+    }
+  | {
+      type: "anatomy";
+      /** Chapter progress range in which the split pieces hold still and the labels show. */
+      window: readonly [number, number];
+      parts: readonly AnatomyPart[];
     };
+
+/** A labelled part of the held, split piece in the anatomy chapter. */
+export type AnatomyPart = {
+  /** Message key under chapters.<id>.hotspots (term) and <key>Note. */
+  id: string;
+  /** Where the leader line starts: a point on the part, in frame coordinates (0..1). */
+  at: ViewPoint;
+  /** Where the leader line ends and the label sits, in frame coordinates. */
+  label: ViewPoint;
+  /** Which side of the line end the label text goes. */
+  place: "n" | "s" | "w" | "sw";
+  /** The part's bounding box in frame coordinates [u0, v0, u1, v1]: the close-up grows out of it. */
+  box: readonly [number, number, number, number];
+  /** Close-up photo. */
+  photo: PhotoId;
+};
 
 /** Extra in-copy features for story chapters. */
 export type Feature = "names" | "calendar";
@@ -90,13 +108,14 @@ export type ChapterKind =
   | "hero" // persistent object + headline + CTA
   | "story" // object + chapter text, sides swap
   | "parallax" // depth layers (hubs, sourcing)
-  | "lightbox" // light specimen stage (anatomy)
+  | "lightbox" // specimen stage with close-ups (anatomy)
   | "specs" // tables, grades
   | "panel" // calm content (supply terms)
   | "registry" // Next from BUTIII
   | "quote"; // RFQ + return of the object
 
-export type Wipe = "none" | "gold-bar" | "white-glow" | "dark";
+/** Hand-off at a chapter's top edge: none, or a faint gold hairline. */
+export type Wipe = "none" | "gold-bar";
 
 export type Chapter = {
   /** Also the DOM id / URL hash. */

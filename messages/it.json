@@ -173,7 +173,22 @@
             "stroma": "Stroma fungino",
             "stromaNote": "Marrone scuro, asciutto e integro",
             "apex": "Apice dello stroma",
-            "apexNote": "Punta naturale, integra"
+            "apexNote": "Punta naturale e arrotondata"
+          },
+          "hint": "Seleziona una parte per vederla da vicino",
+          "closeups": {
+            "host": "Primo piano del corpo ospite: segmenti e pseudozampe",
+            "section": "Sezione trasversale con interno denso, bianco crema",
+            "junction": "Primo piano del punto in cui lo stroma nasce dalla testa",
+            "stroma": "Pezzo intero visto da sotto, con lo stroma fungino che nasce dalla testa",
+            "apex": "Primo piano della punta dello stroma"
+          },
+          "ui": {
+            "close": "Chiudi",
+            "prev": "Parte precedente",
+            "next": "Parte successiva",
+            "of": "{n} di {total}",
+            "open": "Apri il primo piano: {part}"
           }
         },
         "grades": {

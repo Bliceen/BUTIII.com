@@ -173,7 +173,22 @@
             "stroma": "Pilzstroma",
             "stromaNote": "Dunkelbraun, trocken und intakt",
             "apex": "Stroma-Spitze",
-            "apexNote": "Natürliche, unversehrte Spitze"
+            "apexNote": "Natürliche, abgerundete Spitze"
+          },
+          "hint": "Teil auswählen für die Nahaufnahme",
+          "closeups": {
+            "host": "Nahaufnahme des Wirtskörpers: Segmente und Bauchfüße",
+            "section": "Querschnitt mit dichtem, cremeweißem Inneren",
+            "junction": "Nahaufnahme der Stelle, an der das Stroma aus dem Kopf wächst",
+            "stroma": "Ganzes Stück von unten, mit dem Pilz-Stroma, das aus dem Kopf wächst",
+            "apex": "Nahaufnahme der Stroma-Spitze"
+          },
+          "ui": {
+            "close": "Schließen",
+            "prev": "Vorheriges Teil",
+            "next": "Nächstes Teil",
+            "of": "{n} von {total}",
+            "open": "Nahaufnahme öffnen: {part}"
           }
         },
         "grades": {

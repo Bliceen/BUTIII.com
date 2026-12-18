@@ -102,6 +102,16 @@ test("every scene photo and hub exists", async () => {
     if (p.status !== "live") continue;
     for (const c of p.chapters) {
       if (c.scene?.type === "flythrough") for (const pl of c.scene.plates) assert.ok(pl.photo in PHOTOS, pl.photo);
+      if (c.scene?.type === "anatomy") {
+        const [w0, w1] = c.scene.window;
+        assert.ok(0 < w0 && w0 < w1 && w1 < 1, `${c.id} window`);
+        for (const part of c.scene.parts) {
+          assert.ok(part.photo in PHOTOS, part.photo);
+          const [u0, v0, u1, v1] = part.box;
+          assert.ok(0 <= u0 && u0 < u1 && u1 <= 1 && 0 <= v0 && v0 < v1 && v1 <= 1, `${part.id} box`);
+          for (const [x, y] of [part.at, part.label]) assert.ok(x >= 0 && x <= 1 && y >= 0 && y <= 1, `${part.id} point`);
+        }
+      }
       if (c.scene?.type === "map") {
         for (const h of c.scene.hubs) assert.ok(h in NEPAL_MAP.hubs, h);
         if (c.scene.backdrop) assert.ok(c.scene.backdrop in PHOTOS, c.scene.backdrop);

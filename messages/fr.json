@@ -173,7 +173,22 @@
             "stroma": "Stroma fongique",
             "stromaNote": "Brun foncé, sec et intact",
             "apex": "Sommet du stroma",
-            "apexNote": "Pointe naturelle, intacte"
+            "apexNote": "Extrémité naturelle et arrondie"
+          },
+          "hint": "Sélectionnez une partie pour la voir de près",
+          "closeups": {
+            "host": "Gros plan du corps hôte : segments et fausses pattes",
+            "section": "Coupe transversale à l'intérieur dense, blanc crème",
+            "junction": "Gros plan de la jonction où le stroma sort de la tête",
+            "stroma": "Pièce entière vue de dessous, avec le stroma fongique issu de la tête",
+            "apex": "Gros plan de l'extrémité du stroma"
+          },
+          "ui": {
+            "close": "Fermer",
+            "prev": "Partie précédente",
+            "next": "Partie suivante",
+            "of": "{n} sur {total}",
+            "open": "Voir de près : {part}"
           }
         },
         "grades": {

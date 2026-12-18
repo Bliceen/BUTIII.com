@@ -10,7 +10,7 @@
  * - nearest(i) always returns something drawable: the closest decoded frame,
  *   while the exact frame decodes in the background.
  */
-export type Tier = "d" | "m";
+export type Tier = "h" | "d" | "m";
 
 type Options = {
   id: string;

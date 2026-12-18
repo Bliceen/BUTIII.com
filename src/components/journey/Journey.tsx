@@ -5,6 +5,7 @@ import { LOCKED_PRODUCTS } from "@/content/products";
 import { ScrollLink } from "@/components/chrome/ScrollLink";
 import { MapScene } from "@/components/scenes/MapScene";
 import { FlyScene } from "@/components/scenes/FlyScene";
+import { AnatomyScene } from "@/components/scenes/AnatomyScene";
 import { NameRoll, type RollName } from "@/components/scenes/NameRoll";
 import { SeasonCalendar } from "@/components/scenes/SeasonCalendar";
 import NAMES from "@/content/names.json";
@@ -38,12 +39,12 @@ export async function Journey({ product }: { product: LiveProduct }) {
       data-theme={c.theme}
       data-wipe={c.wipeIn}
       data-side={c.side}
-      data-reveal={(c.layer?.bloom?.[0]?.[1] ?? 0) > 0 ? "late" : c.scene ? "scene" : undefined}
+      data-reveal={c.kind === "hero" ? "late" : c.scene ? "scene" : undefined}
       aria-labelledby={`${c.id}-title`}
       className="chapter relative"
       style={{ "--len": c.length, "--len-m": c.mobileLength ?? +(c.length * 0.75).toFixed(2) } as CSSProperties}
     >
-      {c.scene && <SceneFor chapter={c} ctx={ctx} />}
+      {c.scene && <SceneFor chapter={c} index={i} ctx={ctx} />}
       <div className="chapter-pin sticky top-0 flex min-h-svh w-full items-end px-[max(1.25rem,4vw)] pb-28 pt-28 md:items-center md:pb-16">
         <div className={`flex w-full ${SIDE[c.side]}`}>
           <div data-copy className={`chapter-copy ${c.side === "center" ? "md:mx-auto md:items-center" : ""}`}>
@@ -73,9 +74,28 @@ function Body({ children }: { children: ReactNode }) {
 }
 
 /** Full-viewport scene behind a chapter's copy (map, photo flight). */
-function SceneFor({ chapter: c, ctx: { t, locale } }: { chapter: Chapter; ctx: Ctx }) {
+function SceneFor({ chapter: c, index, ctx: { t, locale } }: { chapter: Chapter; index: number; ctx: Ctx }) {
   const k = (key: string) => `chapters.${c.id}.${key}`;
   const scene = c.scene!;
+  if (scene.type === "anatomy") {
+    return (
+      <AnatomyScene
+        scene={scene}
+        index={index}
+        parts={Object.fromEntries(
+          scene.parts.map((p) => [p.id, { term: t(k(`hotspots.${p.id}`)), note: t(k(`hotspots.${p.id}Note`)), alt: t(k(`closeups.${p.id}`)) }]),
+        )}
+        ui={{
+          close: t(k("ui.close")),
+          prev: t(k("ui.prev")),
+          next: t(k("ui.next")),
+          of: t.raw(k("ui.of")) as string,
+          open: t.raw(k("ui.open")) as string,
+          hint: t(k("hint")),
+        }}
+      />
+    );
+  }
   if (scene.type === "map") {
     const region = new Intl.DisplayNames([locale], { type: "region" });
     return (
@@ -178,22 +198,32 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
         </>
       );
 
-    case "lightbox":
+    case "lightbox": {
+      const ids = c.scene?.type === "anatomy" ? c.scene.parts.map((p) => p.id) : [];
       return (
         <>
           <Head c={c} t={t} />
           <Body>{t(k("body"))}</Body>
-          {/* Phase 4 pins each term to its leader line on the film; here they are a readable list. */}
-          <dl className="hotspots mt-4 max-md:hidden">
-            {["host", "section", "junction", "stroma", "apex"].map((h) => (
-              <div key={h}>
-                <dt>{t(k(`hotspots.${h}`))}</dt>
-                <dd>{t(k(`hotspots.${h}Note`))}</dd>
-              </div>
+          <p className="eyebrow anat-hint mt-1 text-gold-soft">{t(k("hint"))}</p>
+          {/* Phones: the numbered parts (the stage shows matching numbers). Each opens its close-up. */}
+          <ol className="parts mt-1 md:hidden">
+            {ids.map((h, n) => (
+              <li key={h}>
+                <a href={`#closeup-${h}`} data-closeup={h}>
+                  <span className="parts-no" aria-hidden>
+                    {n + 1}
+                  </span>
+                  <span>
+                    <strong>{t(k(`hotspots.${h}`))}</strong>
+                    <span className="parts-note">{t(k(`hotspots.${h}Note`))}</span>
+                  </span>
+                </a>
+              </li>
             ))}
-          </dl>
+          </ol>
         </>
       );
+    }
 
     case "parallax":
       return (

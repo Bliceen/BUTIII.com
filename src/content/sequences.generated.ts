@@ -4,43 +4,46 @@ export const SEQUENCES = {
   "hero-anatomy": {
     "id": "hero-anatomy",
     "frames": 241,
-    "width": 1280,
-    "height": 720,
+    "width": 1920,
+    "height": 1080,
     "aspect": 1.7778,
-    "edgeStart": "#e8e8e6",
-    "edgeEnd": "#e8e8e6",
-    "blurDataURL": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACwAwCdASoYAA4APu1yrU+pp6QiMAgBMB2JZQDG9CHfx3R0+7y56AD+7UFyGvodutzgR5p7aauR/1HfMcYVLL+YEbrfJOc/p7aAAA==",
+    "edgeStart": "#1d2124",
+    "edgeEnd": "#1d2124",
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAACQAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JZQAAW+uElOvFtGcAAP7rzbWNV+YfAfFV/LvXJEau5YvhaTJt4EAA",
     "bytes": {
-      "d": 3903212,
-      "m": 1936924
+      "h": 6083312,
+      "d": 3874724,
+      "m": 2553750
     }
   },
   "hero-rotate": {
     "id": "hero-rotate",
     "frames": 121,
-    "width": 1280,
-    "height": 720,
+    "width": 1920,
+    "height": 1080,
     "aspect": 1.7778,
-    "edgeStart": "#1f2321",
-    "edgeEnd": "#33322d",
-    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JQBdgBH/lNLcndxFsAP5+ExvetxObbjwt5CIMDiEMKtgB2tstfBDZpU01W1NzkGiFiOfNI9PPs0mBWqYsQhbWm4IAAA==",
+    "edgeStart": "#222322",
+    "edgeEnd": "#33332f",
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoYAA4APu1kqU4ppaOiMAgBMB2JQBdgBH2tojvSC8VzkAD+fhMb3rCYbjwt5CIL1pj6GDnLQhd8BlkDwkZJVAttP2q3Ev0MqER7Gj6yNL+LtZZAAAA=",
     "bytes": {
-      "d": 2652764,
-      "m": 1316022
+      "h": 4562918,
+      "d": 2860080,
+      "m": 1846052
     }
   },
   "picking": {
     "id": "picking",
     "frames": 121,
-    "width": 1280,
-    "height": 720,
+    "width": 1920,
+    "height": 1080,
     "aspect": 1.7778,
-    "edgeStart": "#777558",
-    "edgeEnd": "#cacad1",
-    "blurDataURL": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JYgCdAAnmPZCohwaGQAB8LEgG5lJQzhF6o9lo4Roa4I3cABf2VRNhrQTuw1xoSj9/b0BRFp+sql8x/NALlGcGTsFKrbKFCOiE9y0AfnuQhHZYC0iGnxJ9/pjwu4ZUZ+WoF/svgqVmzcHrMtD9jSEj1e/8isAA",
+    "edgeStart": "#787659",
+    "edgeEnd": "#cfced2",
+    "blurDataURL": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABQBACdASoYAA4APu1kq04ppaQiMAgBMB2JYgCdACLkXR5j+mX1Sx1vrJ7SAHwsSAbmUlDNlz8n4yJbRM1i5ezsVOgwtoJ3YSXtTzf29AURO/cEt+Y/jCrKk7wIF1j+aqQXlwnAqWlV1PmqjvNGxLLly/wrDRvHWH5xiShqM12cKpEQwZOISAE1PPXM1GkAAAA=",
     "bytes": {
-      "d": 5912632,
-      "m": 3067514
+      "h": 9608126,
+      "d": 6234778,
+      "m": 4169006
     }
   }
 } as const;

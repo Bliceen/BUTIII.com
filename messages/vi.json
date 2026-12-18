@@ -173,7 +173,22 @@
             "stroma": "Cuống nấm",
             "stromaNote": "Nâu sẫm, khô và nguyên vẹn",
             "apex": "Đỉnh cuống",
-            "apexNote": "Đầu tự nhiên, không gãy"
+            "apexNote": "Đầu tròn tự nhiên"
+          },
+          "hint": "Chọn một phần để xem cận cảnh",
+          "closeups": {
+            "host": "Cận cảnh thân ký chủ: các đốt và chân giả",
+            "section": "Mặt cắt ngang với lõi đặc, màu trắng kem",
+            "junction": "Cận cảnh chỗ nối nơi quả thể mọc ra từ đầu",
+            "stroma": "Toàn bộ cây nhìn từ dưới, với quả thể nấm mọc từ đầu",
+            "apex": "Cận cảnh đầu quả thể"
+          },
+          "ui": {
+            "close": "Đóng",
+            "prev": "Phần trước",
+            "next": "Phần tiếp theo",
+            "of": "{n}/{total}",
+            "open": "Xem cận cảnh: {part}"
           }
         },
         "grades": {

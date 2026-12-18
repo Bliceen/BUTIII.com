@@ -84,6 +84,65 @@ export const PHOTOS = {
     "color": "#78b8f8",
     "blurDataURL": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoYAAcAPu1kqU2ppaOiMAgBMB2JZACdACB0SKFQ9V/b/gf0APfQNcxJlQDfMaccnk5SIjHCkbU5m1RvQ5hFItd8KVoax92Wp8UcZu5/JfFGkzzNQmjIjUFH28sSZEDUOv4woUPgcd6AAA=="
   },
+  "macro-apex": {
+    "width": 2000,
+    "height": 1280,
+    "aspect": 1.5625,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "color": "#182828",
+    "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAgCdASoYAA8APu1iqU2ppaOiMAgBMB2JZwAAeyAA/u8Pko33J/RX88X5e9VmEtW8eZe+S/59+PALjlSWfcyAAAA="
+  },
+  "macro-junction": {
+    "width": 2000,
+    "height": 1300,
+    "aspect": 1.5385,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "color": "#182828",
+    "blurDataURL": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdIMgDAwk1ECikfhMjYAD+69lmbn6joPvhUB9er3/l7HIiiIT7TgaGyIiIkkcYreYAN/yljBJOTOAPzJLr8AcclVfkYLKusYJ57iifKdTbbNA9w0RhTLjlN2qhm2OQMGW+F8Mv9BUi2TY5N2AA"
+  },
+  "macro-section": {
+    "width": 1080,
+    "height": 690,
+    "aspect": 1.5652,
+    "widths": [
+      640,
+      1080
+    ],
+    "color": "#182828",
+    "blurDataURL": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoYAA8APu1kqk4ppaQiMAgBMB2JZgAAW+wKit7dWkvEq4AA/uvbqg8BTKo8WWZaoX7Zce0L6B1vIh4hB74PdDl04Z2YlKfNPKUcxc38EgewUaNFx6VKIAAA"
+  },
+  "macro-segments": {
+    "width": 2000,
+    "height": 1290,
+    "aspect": 1.5504,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "color": "#182828",
+    "blurDataURL": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBQCdASoYAA8APu1iqU2ppaOiMAgBMB2JaACdMoMYPYE//7WFv/i2GG+cpJREAKqPdgAA/ulcAFKj0O2t/jISsi7bX9jZCKasB9pshijrfH3BHx8VIK7mH1hIjTqL/rDccEQENEZcV7xloE5j/1EL+rnEvtJwR8Zg1G9J1YKDz6VQQOeswKBN/iwTGudBJzizUE1Qv2paHYYAAAA="
+  },
+  "macro-ventral": {
+    "width": 2000,
+    "height": 1270,
+    "aspect": 1.5748,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "color": "#182828",
+    "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoYAA8AA4BaJQBhQCHfvu3V34bBAAD+9Bnv9trg1er8xHLCBqK3Vgz0XJQjNLV5fsYKND3EIYRLHzuMrDum+LO/q7dMAAAA"
+  },
   "prayer-flags-pass": {
     "width": 2000,
     "height": 1334,

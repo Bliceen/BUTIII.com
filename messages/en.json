@@ -173,7 +173,22 @@
             "stroma": "Fungal stroma",
             "stromaNote": "Dark brown, dry and intact",
             "apex": "Fruiting apex",
-            "apexNote": "Natural, unbroken tip"
+            "apexNote": "Natural, rounded tip"
+          },
+          "hint": "Select a part to see it up close",
+          "closeups": {
+            "host": "Close-up of the host body: segments and prolegs",
+            "section": "Cross-section showing the dense, creamy-white interior",
+            "junction": "Close-up of the junction where the stroma grows from the head",
+            "stroma": "Whole piece from below, with the fungal stroma rising from the head",
+            "apex": "Close-up of the stroma's tip"
+          },
+          "ui": {
+            "close": "Close",
+            "prev": "Previous part",
+            "next": "Next part",
+            "of": "{n} of {total}",
+            "open": "Open close-up: {part}"
           }
         },
         "grades": {

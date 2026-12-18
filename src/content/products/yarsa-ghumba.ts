@@ -46,8 +46,8 @@ export const yarsaGhumba = {
           [1, 120],
         ],
         // Hand-off: from 0.78 the camera dives into the lifted piece (frame
-        // point ≈ 0.42, 0.70), the meadow flares to light, and the studio
-        // piece is born from that light in the next chapter.
+        // point ≈ 0.42, 0.70) and the meadow fades into the dark stage, where the
+        // studio piece emerges in the next chapter. No flare: one calm background.
         desktop: [
           { at: 0, x: 0, y: 0, scale: 1.06, feather: 0 },
           { at: 0.78, x: 0, y: 0, scale: 1, feather: 0 },
@@ -65,13 +65,10 @@ export const yarsaGhumba = {
           [0.3, 0.15],
           [0.62, 0.15],
           [0.74, 0.3],
-          [0.86, 0.12],
-          [1, 0],
-        ],
-        bloom: [
-          [0, 0],
-          [0.8, 0],
-          [0.93, 0.5],
+          [0.82, 0.22],
+          // The dive passes through a bright sky: dim it steadily into the stage colour,
+          // so the page never flashes light on its way into the dark hero.
+          [0.93, 0.62],
           [1, 0.92],
         ],
       },
@@ -84,7 +81,7 @@ export const yarsaGhumba = {
       side: "left",
       theme: "dark",
       wipeIn: "gold-bar",
-      atmosphere: { dust: 1, rays: 1 },
+      atmosphere: { dust: 1 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -92,13 +89,9 @@ export const yarsaGhumba = {
           [0, 0],
           [1, 24],
         ],
-        bloom: [
-          [0, 0.85],
-          [0.16, 0],
-        ],
         halo: [
-          [0, 0.9],
-          [0.2, 0.55],
+          [0, 0],
+          [0.16, 0.4],
           [1, 0.4],
         ],
         desktop: [
@@ -123,7 +116,7 @@ export const yarsaGhumba = {
       side: "left",
       theme: "dark",
       wipeIn: "none",
-      atmosphere: { dust: 0.6, rays: 0.45 },
+      atmosphere: { dust: 0.6 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -226,7 +219,7 @@ export const yarsaGhumba = {
       side: "left",
       theme: "dark",
       wipeIn: "none",
-      atmosphere: { dust: 0.5, rays: 0.2 },
+      atmosphere: { dust: 0.5 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -259,7 +252,7 @@ export const yarsaGhumba = {
       side: "right",
       theme: "dark",
       wipeIn: "none",
-      atmosphere: { dust: 0.6, rays: 0.35 },
+      atmosphere: { dust: 0.6 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -279,37 +272,51 @@ export const yarsaGhumba = {
       },
     },
     {
-      // 8. Anatomy: the white light-box; the piece splits; translated hotspots ride the leader lines.
+      // 8. Anatomy: the piece splits on the same dark stage (frames are matted off their white
+      // studio backdrop); translated labels draw on, and each part opens as a close-up.
       id: "anatomy",
       kind: "lightbox",
-      length: 3,
-      mobileLength: 2.4,
+      length: 3.2,
+      mobileLength: 2.6,
       side: "left",
-      theme: "light",
-      wipeIn: "white-glow",
+      theme: "dark",
+      wipeIn: "none",
       atmosphere: { dust: 0, sound: 0.7 },
+      // The film splits by frame 90 and the three pieces hold still until ~165: the labels
+      // live in that stretch. Points are measured on the held frames (1920 x 1080, 0..1).
+      scene: {
+        type: "anatomy",
+        window: [0.28, 0.74],
+        parts: [
+          { id: "host", at: [0.27, 0.52], label: [0.25, 0.3], place: "n", box: [0.116, 0.439, 0.421, 0.77], photo: "macro-segments" },
+          { id: "section", at: [0.515, 0.545], label: [0.47, 0.3], place: "n", box: [0.464, 0.419, 0.606, 0.667], photo: "macro-section" },
+          { id: "junction", at: [0.715, 0.575], label: [0.7, 0.86], place: "s", box: [0.618, 0.45, 0.76, 0.66], photo: "macro-junction" },
+          { id: "stroma", at: [0.835, 0.4], label: [0.9, 0.72], place: "sw", box: [0.74, 0.14, 0.87, 0.6], photo: "macro-ventral" },
+          { id: "apex", at: [0.765, 0.115], label: [0.63, 0.1], place: "w", box: [0.74, 0.095, 0.83, 0.17], photo: "macro-apex" },
+        ],
+      },
       layer: {
         sequence: "hero-anatomy",
         fit: "contain",
         travel: [
           [0, 0],
-          [0.14, 36],
-          [0.3, 70],
-          [0.72, 160],
+          [0.12, 36],
+          [0.26, 90],
+          [0.74, 160],
           [0.86, 196],
           [1, 240],
         ],
         desktop: [
-          { at: 0, x: 0.17, y: 0.02, scale: 0.9, feather: 0.35, opacity: 0 },
-          { at: 0.08, x: 0.17, y: 0.02, scale: 0.9, feather: 0.35, opacity: 1 },
-          { at: 0.92, x: 0.17, y: 0.02, scale: 0.9, feather: 0.35, opacity: 1 },
-          { at: 1, x: 0.17, y: 0.02, scale: 0.9, feather: 0.35, opacity: 0 },
+          { at: 0, x: 0.17, y: 0.02, scale: 0.7, feather: 0.2, opacity: 0 },
+          { at: 0.08, x: 0.17, y: 0.02, scale: 0.7, feather: 0.2, opacity: 1 },
+          { at: 0.92, x: 0.17, y: 0.02, scale: 0.7, feather: 0.2, opacity: 1 },
+          { at: 1, x: 0.17, y: 0.02, scale: 0.7, feather: 0.2, opacity: 0 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.24, scale: 1.45, feather: 0.3, opacity: 0 },
-          { at: 0.08, x: 0, y: -0.24, scale: 1.45, feather: 0.3, opacity: 1 },
-          { at: 0.92, x: 0, y: -0.24, scale: 1.45, feather: 0.3, opacity: 1 },
-          { at: 1, x: 0, y: -0.24, scale: 1.45, feather: 0.3, opacity: 0 },
+          { at: 0, x: 0, y: -0.265, scale: 1.05, feather: 0.15, opacity: 0 },
+          { at: 0.08, x: 0, y: -0.265, scale: 1.05, feather: 0.15, opacity: 1 },
+          { at: 0.92, x: 0, y: -0.265, scale: 1.05, feather: 0.15, opacity: 1 },
+          { at: 1, x: 0, y: -0.265, scale: 1.05, feather: 0.15, opacity: 0 },
         ],
       },
     },
@@ -320,7 +327,7 @@ export const yarsaGhumba = {
       length: 2,
       side: "left",
       theme: "dark",
-      wipeIn: "dark",
+      wipeIn: "none",
       atmosphere: { dust: 0.35, sound: 0.55 },
       layer: {
         sequence: "hero-rotate",
@@ -370,7 +377,7 @@ export const yarsaGhumba = {
       },
     },
     { id: "supply", kind: "panel", length: 1.4, side: "center", theme: "dark", wipeIn: "none", atmosphere: { dust: 0.3, sound: 0.6 } },
-    { id: "next", kind: "registry", length: 1.6, side: "center", theme: "dark", wipeIn: "dark", atmosphere: { dust: 0.4 } },
+    { id: "next", kind: "registry", length: 1.6, side: "center", theme: "dark", wipeIn: "none", atmosphere: { dust: 0.4 } },
     {
       // 13. The object returns for the quote; a slow full orbit while the form is filled.
       id: "quote",
@@ -379,7 +386,7 @@ export const yarsaGhumba = {
       side: "left",
       theme: "dark",
       wipeIn: "gold-bar",
-      atmosphere: { dust: 0.7, rays: 0.5, sound: 0.45 },
+      atmosphere: { dust: 0.7, sound: 0.45 },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
