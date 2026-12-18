@@ -188,8 +188,22 @@
             "prev": "Phần trước",
             "next": "Phần tiếp theo",
             "of": "{n}/{total}",
-            "open": "Xem cận cảnh: {part}"
-          }
+            "open": "Xem cận cảnh: {part}",
+            "zoom": "Nhấn giữ để xem gần hơn"
+          },
+          "extras": {
+            "whole": {
+              "term": "Nguyên con",
+              "note": "Thân ký chủ và cuống nấm liền một, nhìn nghiêng",
+              "alt": "Một con khô nguyên vẹn: cuống nấm mọc ra từ đầu thân ký chủ"
+            },
+            "sides": {
+              "term": "Bốn mặt",
+              "note": "Cùng một con, xoay mỗi lần một phần tư",
+              "alt": "Cùng một con nhìn từ bốn phía"
+            }
+          },
+          "views": "Thêm góc nhìn"
         },
         "grades": {
           "nav": "Phân loại",
@@ -200,16 +214,53 @@
         },
         "sourcing": {
           "nav": "Thu mua",
-          "label": "Thu mua & chất lượng",
+          "label": "Nguồn gốc",
+          "title": "Bốn vùng, một tiêu chuẩn.",
+          "body": "Mỗi lô hàng đều bắt đầu từ một trong bốn huyện ở vùng viễn tây Nepal. Hàng từ mọi vùng đều được phân loại theo cùng một bộ tiêu chuẩn.",
+          "map": "Bản đồ vùng viễn tây Nepal với bốn vùng thu hái"
+        },
+        "process": {
+          "nav": "Quy trình",
+          "label": "Quy trình",
           "title": "Từ đồng cỏ đến lô hàng niêm phong.",
-          "body": "Do các gia đình vùng cao thu hái, sau đó được làm sạch, sấy khô và phân loại thủ công trước khi đóng gói.",
+          "body": "Sáu bước, từ đồng cỏ trên cao đến kho của bạn.",
           "steps": {
-            "harvest": "Thu hái",
-            "clean": "Làm sạch",
-            "dry": "Sấy khô",
-            "grade": "Phân loại",
-            "pack": "Đóng gói",
-            "dispatch": "Giao hàng"
+            "harvest": {
+              "title": "Thu hái",
+              "chip": "Tháng 5–6 · 4.000–6.000 m",
+              "text": "Người thu hái quỳ tìm trên đồng cỏ núi cao và nhổ từng con bằng tay, giữ nguyên cả thân ký chủ lẫn cuống nấm.",
+              "alt": "Người thu hái tìm kiếm trên đồng cỏ núi cao trong sương mù"
+            },
+            "clean": {
+              "title": "Làm sạch",
+              "chip": "Bằng tay",
+              "text": "Đất được phủi khỏi từng con còn tươi, cuống nấm vẫn được giữ nguyên.",
+              "alt": "Những con vừa thu hái, còn dính đất"
+            },
+            "dry": {
+              "title": "Sấy khô",
+              "chip": "Độ ẩm ≤ 10% · A+, tham khảo",
+              "text": "Được làm khô đến khi chắc và nhẹ, sẵn sàng để phân loại.",
+              "alt": "Cận cảnh những con đã khô"
+            },
+            "grade": {
+              "title": "Phân loại",
+              "chip": "Khoảng 1.800–2.200 con/kg · A+",
+              "text": "Phân loại theo kích cỡ, số con mỗi kilôgam và độ nguyên vẹn. Hàng A+ có tối đa khoảng 3% con gãy.",
+              "alt": "Những con đã phân loại xếp thành hàng"
+            },
+            "pack": {
+              "title": "Đóng gói",
+              "chip": "Mỗi loại một lô",
+              "text": "Mỗi loại được đóng thành một lô riêng; quy cách đóng gói được thống nhất với bạn khi báo giá.",
+              "alt": "Hàng khô cùng một lô trong bát gỗ"
+            },
+            "dispatch": {
+              "title": "Giao hàng",
+              "chip": "Từ mẫu 5 g",
+              "text": "Gửi mẫu có trả phí trước, sau đó là lô thương mại, kèm chứng từ đã thống nhất trong báo giá.",
+              "alt": "Hàng khô trên khay gỗ"
+            }
           }
         },
         "supply": {

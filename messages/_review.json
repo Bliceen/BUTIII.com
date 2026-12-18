@@ -10,7 +10,9 @@
       "info.disclaimer",
       "footer.disclaimer",
       "meta",
-      "products.yarsa.chapters.highlands.body"
+      "products.yarsa.chapters.highlands.body",
+      "products.yarsa.chapters.process.steps",
+      "products.yarsa.chapters.sourcing.body"
     ],
     "legal": [
       "products.yarsa.chapters.tradition.body",
@@ -81,5 +83,9 @@
       "status": "ai-draft",
       "reviewer": null
     }
+  },
+  "confirmWithOwner": {
+    "products.yarsa.chapters.process.steps": "Process steps describe the usual chain (hand collection, brushing, drying, grading, packing by grade). Confirm each step, especially 'By hand' cleaning and drying to firm/light, before launch.",
+    "hubPhotos": "The chorten valley photo is Dolpa (owner). The other photos are assigned to hubs for illustration only."
   }
 }

@@ -198,14 +198,15 @@ export const yarsaGhumba = {
       atmosphere: { dust: 0.25, sound: 1 },
       scene: {
         type: "flythrough",
-        // Hub per photo is ILLUSTRATIVE for now (owner's direction) [CONFIRM WITH OWNER]: once each
-        // photo's district is confirmed, set it here and the inset map follows.
+        // Hub per photo: the chorten valley is Dolpa (owner). The others are illustrative,
+        // spread over the other hubs [CONFIRM WITH OWNER]; the inset map and the sourcing
+        // arc follow these. Keep each photo on one hub everywhere.
         plates: [
           { photo: "prayer-flags-pass", caption: "flags", desktop: [0.16, -0.02], mobile: [0, -0.21], hub: "darchula" },
-          { photo: "chorten-valley", caption: "chorten", desktop: [0.24, 0.04], mobile: [0.04, -0.21], hub: "bajhang" },
+          { photo: "chorten-valley", caption: "chorten", desktop: [0.24, 0.04], mobile: [0.04, -0.21], hub: "dolpa" },
           { photo: "high-camp", caption: "camp", desktop: [0.12, -0.05], mobile: [-0.03, -0.21], hub: "jumla" },
-          { photo: "harvesters-mist", caption: "mist", desktop: [0.25, 0.02], mobile: [0.03, -0.21], hub: "dolpa" },
-          { photo: "harvest-camp", caption: "tents", desktop: [0.15, -0.01], mobile: [0, -0.21], hub: "dolpa" },
+          { photo: "harvesters-mist", caption: "mist", desktop: [0.25, 0.02], mobile: [0.03, -0.21], hub: "jumla" },
+          { photo: "harvest-camp", caption: "tents", desktop: [0.15, -0.01], mobile: [0, -0.21], hub: "bajhang" },
         ],
       },
     },
@@ -294,6 +295,11 @@ export const yarsaGhumba = {
           { id: "stroma", at: [0.835, 0.4], label: [0.9, 0.72], place: "sw", box: [0.74, 0.14, 0.87, 0.6], photo: "macro-ventral" },
           { id: "apex", at: [0.765, 0.115], label: [0.63, 0.1], place: "w", box: [0.74, 0.095, 0.83, 0.17], photo: "macro-apex" },
         ],
+        // Two more plates, reached from the copy and by stepping on in the light-box.
+        extras: [
+          { id: "whole", photo: "macro-whole", box: [0.116, 0.095, 0.87, 0.77] },
+          { id: "sides", photo: "macro-sides", box: [0.116, 0.095, 0.87, 0.77] },
+        ],
       },
       layer: {
         sequence: "hero-anatomy",
@@ -349,14 +355,25 @@ export const yarsaGhumba = {
       },
     },
     {
-      // 10. Sourcing and quality: process timeline over parallax (process photos in Phase 5).
+      // 10. Sourcing: the four hubs on a turning arc, each pinned to its district by a thread.
       id: "sourcing",
       kind: "parallax",
-      length: 1.8,
+      length: 2.6,
+      mobileLength: 2.3,
       side: "right",
       theme: "dark",
       wipeIn: "gold-bar",
       atmosphere: { dust: 0.2 },
+      scene: {
+        type: "arc",
+        // The chorten valley is Dolpa (owner); the others are illustrative [CONFIRM WITH OWNER].
+        hubs: [
+          { hub: "dolpa", photo: "chorten-valley" },
+          { hub: "jumla", photo: "high-camp" },
+          { hub: "bajhang", photo: "harvest-camp" },
+          { hub: "darchula", photo: "prayer-flags-pass" },
+        ],
+      },
       layer: {
         sequence: "hero-rotate",
         fit: "contain",
@@ -366,15 +383,34 @@ export const yarsaGhumba = {
         ],
         desktop: [
           { at: 0, x: 0.2, y: 0.02, scale: 1.15, feather: 0.6 },
-          { at: 0.25, x: 0.2, y: 0.02, scale: 1.2, feather: 0.7, opacity: 0 },
+          { at: 0.1, x: 0.2, y: 0.02, scale: 1.2, feather: 0.7, opacity: 0 },
           { at: 1, x: 0.2, y: 0.02, scale: 1.2, feather: 0.7, opacity: 0 },
         ],
         mobile: [
           { at: 0, x: 0, y: -0.24, scale: 1.35, feather: 0.55 },
-          { at: 0.25, x: 0, y: -0.24, scale: 1.35, feather: 0.55, opacity: 0 },
+          { at: 0.1, x: 0, y: -0.24, scale: 1.35, feather: 0.55, opacity: 0 },
           { at: 1, x: 0, y: -0.24, scale: 1.35, feather: 0.55, opacity: 0 },
         ],
       },
+    },
+    {
+      // 11. Process: the owner's timeline reference, as a line drawn by the scroll through six
+      // steps from meadow to dispatch. Not pinned: the section is as tall as its steps.
+      id: "process",
+      kind: "timeline",
+      length: 1,
+      side: "center",
+      theme: "dark",
+      wipeIn: "gold-bar",
+      atmosphere: { dust: 0.15, sound: 0.7 },
+      steps: [
+        { id: "harvest", photo: "harvesters-mist" },
+        { id: "clean", photo: "fresh-heap" },
+        { id: "dry", photo: "dried-closeup" },
+        { id: "grade", photo: "dried-slate" },
+        { id: "pack", photo: "dried-bowl" },
+        { id: "dispatch", photo: "dried-wooden-tray" },
+      ],
     },
     { id: "supply", kind: "panel", length: 1.4, side: "center", theme: "dark", wipeIn: "none", atmosphere: { dust: 0.3, sound: 0.6 } },
     { id: "next", kind: "registry", length: 1.6, side: "center", theme: "dark", wipeIn: "none", atmosphere: { dust: 0.4 } },

@@ -10,6 +10,15 @@ import "../globals.css";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://butiii.com";
 
 /** Every locale is prerendered; unknown segments 404 in the layout. */
+/** Share card (scripts/build-brand.mjs). /brand is cached for a day, so a new card shows up without a rename. */
+const OG_IMAGE = {
+  url: "/brand/og.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "A whole wild Yarsagumba piece on a dark stage, beside the BUTIII lockup",
+};
+
 export function generateStaticParams() {
   return LOCALE_CODES.map((locale) => ({ locale }));
 }
@@ -43,8 +52,9 @@ export async function generateMetadata(): Promise<Metadata> {
       url: `/${locale}`,
       locale: def.og,
       alternateLocale: LOCALES.filter((l) => l.code !== locale).map((l) => l.og),
+      images: [OG_IMAGE],
     },
-    twitter: { card: "summary_large_image", title: t("title"), description: t("description") },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: [OG_IMAGE] },
     formatDetection: { telephone: false, email: false, address: false },
   };
 }

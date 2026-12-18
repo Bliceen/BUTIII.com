@@ -6,6 +6,7 @@ import { ChapterDots } from "@/components/chrome/ChapterDots";
 import { MobileQuoteBar } from "@/components/chrome/MobileQuoteBar";
 import { Journey } from "@/components/journey/Journey";
 import { Stage } from "@/motion/Stage";
+import { sequenceVersion } from "@/motion/FrameSequence";
 import { SmoothScroll } from "@/motion/SmoothScroll";
 import { CopyReveal } from "@/motion/CopyReveal";
 import { Atmosphere } from "@/motion/Atmosphere";
@@ -16,6 +17,7 @@ export default async function Home() {
   const product = FEATURED;
   const t = await getTranslations(product.messages);
   const root = await getTranslations();
+  const poster = product.sequences.intro ?? product.sequences.hero;
   const nav = product.chapters
     .filter((c) => !c.hideInNav)
     .map((c) => ({ id: c.id, label: t(`chapters.${c.id}.nav`) }));
@@ -25,7 +27,7 @@ export default async function Home() {
       <SmoothScroll />
       {/* LCP: the first frame of the film as a real <img>, painted before any JS. */}
       <img
-        src={`/sequences/${product.sequences.intro ?? product.sequences.hero}/poster.webp`}
+        src={`/sequences/${poster}/poster.webp?v=${sequenceVersion(poster)}`}
         alt=""
         aria-hidden
         fetchPriority="high"

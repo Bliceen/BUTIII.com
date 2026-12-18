@@ -11,7 +11,7 @@
  *   public/brand/seal-gold.webp, lockup-gold.webp         footer
  *   public/brand/loader/{but,i1,i2,i3}.webp               preloader layers
  *   src/content/brand.generated.ts                        layer boxes + pixel masks
- *   src/app/icon.png, apple-icon.png, opengraph-image.jpg
+ *   src/app/icon.png, apple-icon.png; public/brand/og.jpg (share image, set in the layout metadata)
  *
  * Boxes are in the 2048 px render. Re-run: node scripts/build-brand.mjs
  */
@@ -142,6 +142,6 @@ const bgImg = await sharp(P("public/sequences/hero-rotate/poster-end.webp")).res
 await sharp(bgImg)
   .composite([{ input: await sharp(await cut(darkPng, [360, 440, 1410, 1210])).resize({ height: 500 }).png().toBuffer(), gravity: "center" }])
   .jpeg({ quality: 84 })
-  .toFile(P("src/app/opengraph-image.jpg"));
+  .toFile(P("public/brand/og.jpg"));
 
 console.log("brand assets written; pixel cells:", Object.fromEntries(Object.entries(masks).map(([k, v]) => [k, v.cells.length])));

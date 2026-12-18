@@ -13,6 +13,7 @@ usage:
   python3 scripts/matte-backdrop.py SRC DST [CROP_BOTTOM_PX] [--warm=SAT]
     --warm also removes cast shadows tinted by the piece (saturation below SAT) and
     light floor trapped under it; used for the cross-section close-up (--warm=52).
+    --warm-box=x0,y0,x1,y1 limits that to one region (the whole piece: under the host only).
   python3 scripts/matte-backdrop.py --dir SRC_DIR DST_DIR      (all jpgs, in parallel)
 Needs numpy, scipy, pillow.
 """
@@ -23,7 +24,7 @@ from scipy import ndimage as ndi
 
 STAGE = np.array([0x1e, 0x21, 0x23], float)
 
-def matte(img, warm_shadow=0):
+def matte(img, warm_shadow=0, warm_box=None):
     I = np.asarray(img.convert("RGB")).astype(float)
     h, w, _ = I.shape
     s = max(h, w) / 1920
@@ -41,7 +42,14 @@ def matte(img, warm_shadow=0):
     if warm_shadow:
         # Cast shadows that picked up the piece's own colour: smooth, mid-light, moderately
         # saturated (the piece itself is either more saturated or textured).
-        cand |= (sat < warm_shadow) & (lum > 100) & (sd < 4.5)
+        warm = (sat < warm_shadow) & (lum > 100) & (sd < 4.5)
+        if warm_box:
+            # Only inside this box (x0, y0, x1, y1): keeps pale parts of the piece elsewhere.
+            region = np.zeros_like(warm)
+            x0, y0, x1, y1 = warm_box
+            region[y0:y1, x0:x1] = True
+            warm &= region
+        cand |= warm
     k = max(3, int(round(7 * s)))
     closed = ndi.binary_closing(cand, structure=np.ones((k, k)), iterations=1, border_value=1)
     lab, _ = ndi.label(closed)
@@ -51,7 +59,25 @@ def matte(img, warm_shadow=0):
     if warm_shadow:
         # Light, neutral floor trapped between the piece and its contact shadow.
         trapped = (sat < 24) & (lum > 165) & ~ndi.binary_erosion(obj, iterations=max(4, int(round(14 * s))))
+        if warm_box:
+            # Inside the box the floor is warmer (bounce light from the piece).
+            trapped = ((sat < 38) & (lum > 150) & ~ndi.binary_erosion(obj, iterations=max(4, int(round(14 * s))))) & region
         obj &= ~trapped
+    if warm_box:
+        # Below the piece inside the box: per column, cut everything under the lowest
+        # clearly golden pixel (the shadow is greyer than any part of the body).
+        x0, y0, x1, y1 = warm_box
+        gold = (sat > 50) & obj
+        sub = gold[y0:y1, x0:x1]
+        has = sub.any(0)
+        low = np.where(has, y1 - 1 - np.argmax(sub[::-1], 0), y0)
+        low = ndi.maximum_filter1d(low, 7) + 3
+        rows = np.arange(h)[:, None]
+        cut = np.zeros_like(obj)
+        cut[:, x0:x1] = rows > low[None, :]
+        cut[:y0] = False
+        cut[y1:, x0:x1] = True
+        obj &= ~cut
     # Drop small islands (guide-line dots, specks) that are not part of the object.
     lab2, n2 = ndi.label(obj)
     if n2:
@@ -85,10 +111,11 @@ if __name__ == "__main__":
         with Pool() as p:
             p.map(_one, jobs)
         sys.exit(0)
-    args = [a for a in sys.argv[1:] if not a.startswith("--warm=")]
+    args = [a for a in sys.argv[1:] if not a.startswith("--warm")]
     warm = next((int(a[7:]) for a in sys.argv[1:] if a.startswith("--warm=")), 0)
+    box = next((tuple(int(v) for v in a[11:].split(",")) for a in sys.argv[1:] if a.startswith("--warm-box=")), None)
     src, dst = args[0], args[1]
     im = Image.open(src)
     if len(args) > 2:
         im = im.crop((0, 0, im.width, int(args[2])))
-    matte(im, warm).save(dst, quality=93)
+    matte(im, warm, box).save(dst, quality=93)

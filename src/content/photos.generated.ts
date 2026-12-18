@@ -24,6 +24,17 @@ export const PHOTOS = {
     "color": "#281818",
     "blurDataURL": "data:image/webp;base64,UklGRiABAABXRUJQVlA4IBQBAACQBQCdASoYABkAPu1sqlEppaOiqAqpMB2JaACdMoAlsQlovREFxnBLP/YVzXAtooFAv0/WAAD+6+e6Z8dbD70wcvE5NEwFqKMuM2AxSUrwSvyhz/i3oTl2vuXyY2NFO94h+f30+jP8OFUuh/N7a/wTFr+1ENqwcttVwV12KBQrjXegAwdZFoPrCodXprEfOUQpfRvzXYwwStIrBmnLIkhDjWuYLanP7tgYKZgZViqkRIW3msmhxuxeaYynpfaPmlcG7+5xKZv+PY4RelRygw20Zd3No2ZDxMNerBv9TZ3ngZtPWLEGF2BkkS4+D9YwK0RZCIXtTf+YIcJ8eKK1uA0azDjO10rVbwMvYWFzAbNVwD78mAA="
   },
+  "dried-closeup": {
+    "width": 990,
+    "height": 690,
+    "aspect": 1.4348,
+    "widths": [
+      640,
+      990
+    ],
+    "color": "#683808",
+    "blurDataURL": "data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAADQBACdASoYABEAPu1sq1EppaOiqAqpMB2JYgCsEf/ngBjJ4mkjkQLC5J8oTZbvRAD+lKaTDt+gdkOGQaDA10bGEBspZd+gI1ehp6NNxfQ0Rba7jdou1gKN8tSxZICz2he1xvqzkrwr0CszVY/Rwkim6MNcKZ3pTGTakdbmTNI2QcQQIOBus3/dDIDYMFA4sm5hO3ksvDhG0bybbLpI8zpHwlMnm5Xn5aUioNJALkwXaWamQEiALAlV96XrDuFNeWjJ9yIAaNUZH2ROG0TZ4wLNTbAAAA=="
+  },
   "dried-slate": {
     "width": 2000,
     "height": 1500,
@@ -47,6 +58,18 @@ export const PHOTOS = {
     ],
     "color": "#080808",
     "blurDataURL": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBQCdASoYABEAPu1qrVCppaQiqAqpMB2JZACdMt60Yc90hOuPaUPPHAWVC9HhWaC0J5lxgwAA/uMQ0O8n5UOv174cDO6aYaieSoYIEB/e5UUgcFSG4Sz1k5wxh6F3M3J7dEAHn6b9tWynVNgy054k6XGsyHxJHrwSmZmcAnwcucizdLltksi7dtVkNBx+umqG5bT+DNRMdsUKKDR+2dhw/Wz3tZQAAAA="
+  },
+  "fresh-heap": {
+    "width": 2000,
+    "height": 922,
+    "aspect": 2.1692,
+    "widths": [
+      640,
+      1280,
+      1920
+    ],
+    "color": "#080808",
+    "blurDataURL": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAADwAwCdASoYAAsAPu1iqU2ppaOiMAgBMB2JQBOmUAS04X5KKJCDKgckAMo7bu4j5QG86ZmO7fK/NDEWyEiAtHhL+qNwWW5kLD8c9OFLSVz21aCm1Lj4iRqL7MvUm1Neq8HfcS4c9guav/TZ19RPr7L+tHFXOsTAr8ohMnwg1Xzy1newA152fmVIX2j5NiivZBnVMNCJnaiLgJrJi8OXciAUXQ+4AA=="
   },
   "harvest-camp": {
     "width": 2000,
@@ -131,6 +154,17 @@ export const PHOTOS = {
     "color": "#182828",
     "blurDataURL": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBQCdASoYAA8APu1iqU2ppaOiMAgBMB2JaACdMoMYPYE//7WFv/i2GG+cpJREAKqPdgAA/ulcAFKj0O2t/jISsi7bX9jZCKasB9pshijrfH3BHx8VIK7mH1hIjTqL/rDccEQENEZcV7xloE5j/1EL+rnEvtJwR8Zg1G9J1YKDz6VQQOeswKBN/iwTGudBJzizUE1Qv2paHYYAAAA="
   },
+  "macro-sides": {
+    "width": 1220,
+    "height": 655,
+    "aspect": 1.8626,
+    "widths": [
+      640,
+      1220
+    ],
+    "color": "#182828",
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JYwC/OB6QnobLYWKkAAD+7MRB3q/L7LCwekaGn1Nz3AjYK86hYQlBSAC1kBuY7EXVqVzAoA7TG83QFN9LeBjoQAA="
+  },
   "macro-ventral": {
     "width": 2000,
     "height": 1270,
@@ -142,6 +176,18 @@ export const PHOTOS = {
     ],
     "color": "#182828",
     "blurDataURL": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAgCdASoYAA8AA4BaJQBhQCHfvu3V34bBAAD+9Bnv9trg1er8xHLCBqK3Vgz0XJQjNLV5fsYKND3EIYRLHzuMrDum+LO/q7dMAAAA"
+  },
+  "macro-whole": {
+    "width": 1563,
+    "height": 993,
+    "aspect": 1.574,
+    "widths": [
+      640,
+      1280,
+      1563
+    ],
+    "color": "#182828",
+    "blurDataURL": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JYwDA3CHfyF/uCeLGcAD+681ELPtGJa9vXNyeFxR5eFO0D8ozex9NHgFhREvvgneu6fDS6elvLU7D+sByqXeYAAA="
   },
   "prayer-flags-pass": {
     "width": 2000,

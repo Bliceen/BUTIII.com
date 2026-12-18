@@ -10,7 +10,18 @@
  * - nearest(i) always returns something drawable: the closest decoded frame,
  *   while the exact frame decodes in the background.
  */
+import { SEQUENCES } from "@/content/sequences.generated";
+
 export type Tier = "h" | "d" | "m";
+
+/**
+ * Cache-busting token for a film's frames. /sequences is served immutable, so a
+ * re-encoded film must change its URLs: the tier's total bytes change with any re-encode.
+ */
+export function sequenceVersion(id: string, tier: Tier = "h") {
+  const bytes = (SEQUENCES as Record<string, { bytes: Record<Tier, number> }>)[id]?.bytes[tier];
+  return bytes ? bytes.toString(36) : "0";
+}
 
 type Options = {
   id: string;
@@ -35,6 +46,7 @@ export class FrameSequence {
   private started = false;
   private aborted = false;
   private cache: number;
+  private version: string;
   private onFrame?: () => void;
   loaded = 0;
   /** Frames of the first stride pass (every 8th) that have arrived. */
@@ -48,10 +60,11 @@ export class FrameSequence {
     this.cache = o.cache;
     this.onFrame = o.onFrame;
     this.blobs = new Array(o.frames);
+    this.version = sequenceVersion(o.id, o.tier);
   }
 
   url(i: number) {
-    return `/sequences/${this.id}/${this.tier}/${String(i + 1).padStart(4, "0")}.webp`;
+    return `/sequences/${this.id}/${this.tier}/${String(i + 1).padStart(4, "0")}.webp?v=${this.version}`;
   }
 
   get progress() {

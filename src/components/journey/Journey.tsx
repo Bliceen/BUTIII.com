@@ -6,6 +6,9 @@ import { ScrollLink } from "@/components/chrome/ScrollLink";
 import { MapScene } from "@/components/scenes/MapScene";
 import { FlyScene } from "@/components/scenes/FlyScene";
 import { AnatomyScene } from "@/components/scenes/AnatomyScene";
+import { ArcScene } from "@/components/scenes/ArcScene";
+import { ProcessTimeline } from "@/components/scenes/ProcessTimeline";
+import type { HubId } from "@/content/map.generated";
 import { NameRoll, type RollName } from "@/components/scenes/NameRoll";
 import { SeasonCalendar } from "@/components/scenes/SeasonCalendar";
 import NAMES from "@/content/names.json";
@@ -30,7 +33,10 @@ export async function Journey({ product }: { product: LiveProduct }) {
   const locale = await getLocale();
   const ctx: Ctx = { t, root, product, locale };
 
-  return product.chapters.map((c, i) => (
+  return product.chapters.map((c, i) =>
+    c.kind === "timeline" ? (
+      <TimelineChapter key={c.id} chapter={c} ctx={ctx} />
+    ) : (
     <section
       key={c.id}
       id={c.id}
@@ -54,7 +60,54 @@ export async function Journey({ product }: { product: LiveProduct }) {
         </div>
       </div>
     </section>
-  ));
+    ),
+  );
+}
+
+/** Province of each collection hub (fact: Nepal's administrative map). */
+const PROVINCE: Record<HubId, "karnali" | "sudurpashchim"> = {
+  dolpa: "karnali",
+  jumla: "karnali",
+  bajhang: "sudurpashchim",
+  darchula: "sudurpashchim",
+};
+
+/**
+ * A chapter that is not pinned: its heading, then a scroll-drawn line through its steps.
+ * The section is as tall as its content; the stage stays quiet behind it.
+ */
+function TimelineChapter({ chapter: c, ctx: { t } }: { chapter: Chapter; ctx: Ctx }) {
+  const k = (key: string) => `chapters.${c.id}.${key}`;
+  return (
+    <section
+      id={c.id}
+      data-chapter={c.id}
+      data-kind={c.kind}
+      data-theme={c.theme}
+      data-wipe={c.wipeIn}
+      data-side={c.side}
+      aria-labelledby={`${c.id}-title`}
+      className="chapter chapter-flow relative"
+    >
+      <div className="px-[max(1.25rem,4vw)] pt-32 pb-24 md:pt-40">
+        <div data-copy className="chapter-copy md:mx-auto md:items-center md:text-center">
+          <Head c={c} t={t} />
+          <Body>{t(k("body"))}</Body>
+        </div>
+        <ProcessTimeline
+          label={t(k("title"))}
+          steps={(c.steps ?? []).map((s) => ({
+            id: s.id,
+            photo: s.photo,
+            title: t(k(`steps.${s.id}.title`)),
+            chip: t(k(`steps.${s.id}.chip`)),
+            text: t(k(`steps.${s.id}.text`)),
+            alt: t(k(`steps.${s.id}.alt`)),
+          }))}
+        />
+      </div>
+    </section>
+  );
 }
 
 function Head({ c, t, as = "h2", size = "chapter" }: { c: Chapter; t: T; as?: "h1" | "h2"; size?: "chapter" | "hero" }) {
@@ -74,7 +127,7 @@ function Body({ children }: { children: ReactNode }) {
 }
 
 /** Full-viewport scene behind a chapter's copy (map, photo flight). */
-function SceneFor({ chapter: c, index, ctx: { t, locale } }: { chapter: Chapter; index: number; ctx: Ctx }) {
+function SceneFor({ chapter: c, index, ctx: { t, locale, product } }: { chapter: Chapter; index: number; ctx: Ctx }) {
   const k = (key: string) => `chapters.${c.id}.${key}`;
   const scene = c.scene!;
   if (scene.type === "anatomy") {
@@ -82,9 +135,13 @@ function SceneFor({ chapter: c, index, ctx: { t, locale } }: { chapter: Chapter;
       <AnatomyScene
         scene={scene}
         index={index}
-        parts={Object.fromEntries(
-          scene.parts.map((p) => [p.id, { term: t(k(`hotspots.${p.id}`)), note: t(k(`hotspots.${p.id}Note`)), alt: t(k(`closeups.${p.id}`)) }]),
-        )}
+        parts={Object.fromEntries([
+          ...scene.parts.map((p) => [p.id, { term: t(k(`hotspots.${p.id}`)), note: t(k(`hotspots.${p.id}Note`)), alt: t(k(`closeups.${p.id}`)) }]),
+          ...(scene.extras ?? []).map((x) => [
+            x.id,
+            { term: t(k(`extras.${x.id}.term`)), note: t(k(`extras.${x.id}.note`)), alt: t(k(`extras.${x.id}.alt`)) },
+          ]),
+        ])}
         ui={{
           close: t(k("ui.close")),
           prev: t(k("ui.prev")),
@@ -92,7 +149,26 @@ function SceneFor({ chapter: c, index, ctx: { t, locale } }: { chapter: Chapter;
           of: t.raw(k("ui.of")) as string,
           open: t.raw(k("ui.open")) as string,
           hint: t(k("hint")),
+          zoom: t(k("ui.zoom")),
         }}
+      />
+    );
+  }
+  if (scene.type === "arc") {
+    // Alt text: the same descriptive caption the photo carries in the high-pastures flight.
+    const flight = product.chapters.find((x) => x.scene?.type === "flythrough");
+    const plates = flight?.scene?.type === "flythrough" ? flight.scene.plates : [];
+    const alt = (photo: string) => {
+      const plate = plates.find((pl) => pl.photo === photo);
+      return plate && flight ? t(`chapters.${flight.id}.plates.${plate.caption}`) : "";
+    };
+    return (
+      <ArcScene
+        scene={scene}
+        label={t(k("map"))}
+        names={Object.fromEntries(scene.hubs.map(({ hub }) => [hub, t(`chapters.hubs.places.${hub}`)])) as Record<HubId, string>}
+        provinces={Object.fromEntries(scene.hubs.map(({ hub }) => [hub, t(`chapters.hubs.provinces.${PROVINCE[hub]}`)])) as Record<HubId, string>}
+        alts={Object.fromEntries(scene.hubs.map(({ hub, photo }) => [hub, alt(photo)]))}
       />
     );
   }
@@ -200,6 +276,7 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
 
     case "lightbox": {
       const ids = c.scene?.type === "anatomy" ? c.scene.parts.map((p) => p.id) : [];
+      const extras = c.scene?.type === "anatomy" ? (c.scene.extras ?? []).map((x) => x.id) : [];
       return (
         <>
           <Head c={c} t={t} />
@@ -221,6 +298,16 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
               </li>
             ))}
           </ol>
+          {extras.length > 0 && (
+            <p className="anat-views">
+              <span className="eyebrow">{t(k("views"))}</span>
+              {extras.map((x) => (
+                <a key={x} href={`#closeup-${x}`} data-closeup={x} className="anat-view">
+                  {t(k(`extras.${x}.term`))}
+                </a>
+              ))}
+            </p>
+          )}
         </>
       );
     }
@@ -245,12 +332,15 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
               </p>
             </>
           )}
-          {c.id === "sourcing" && (
-            <ol className="steps mt-4">
-              {["harvest", "clean", "dry", "grade", "pack", "dispatch"].map((s) => (
-                <li key={s}>{t(k(`steps.${s}`))}</li>
+          {c.scene?.type === "arc" && (
+            <ul className="places mt-4">
+              {c.scene.hubs.map(({ hub }) => (
+                <li key={hub}>
+                  {t(`chapters.hubs.places.${hub}`)}
+                  <span className="places-sub">{t(`chapters.hubs.provinces.${PROVINCE[hub]}`)}</span>
+                </li>
               ))}
-            </ol>
+            </ul>
           )}
         </>
       );

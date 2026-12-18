@@ -188,8 +188,22 @@
             "prev": "Vorheriges Teil",
             "next": "Nächstes Teil",
             "of": "{n} von {total}",
-            "open": "Nahaufnahme öffnen: {part}"
-          }
+            "open": "Nahaufnahme öffnen: {part}",
+            "zoom": "Gedrückt halten, um näher hinzusehen"
+          },
+          "extras": {
+            "whole": {
+              "term": "Das ganze Stück",
+              "note": "Wirt und Stroma als Einheit, schräg gesehen",
+              "alt": "Ein ganzes getrocknetes Stück: das Stroma wächst aus dem Kopf des Wirts"
+            },
+            "sides": {
+              "term": "Vier Seiten",
+              "note": "Ein Stück, jeweils um ein Viertel gedreht",
+              "alt": "Dasselbe Stück von vier Seiten"
+            }
+          },
+          "views": "Weitere Ansichten"
         },
         "grades": {
           "nav": "Qualitäten",
@@ -200,16 +214,53 @@
         },
         "sourcing": {
           "nav": "Beschaffung",
-          "label": "Beschaffung & Qualität",
-          "title": "Von der Wiese zur versiegelten Partie.",
-          "body": "Von Familien im Hochland gesammelt, dann gereinigt, getrocknet und vor dem Verpacken von Hand nach Qualität sortiert.",
+          "label": "Herkunft",
+          "title": "Vier Regionen, ein Standard.",
+          "body": "Jedes Lot beginnt in einem von vier Distrikten im äußersten Westen Nepals. Ware aus allen Regionen wird nach denselben Qualitätsstufen sortiert.",
+          "map": "Karte des äußersten Westens Nepals mit den vier Sammelregionen"
+        },
+        "process": {
+          "nav": "Ablauf",
+          "label": "Ablauf",
+          "title": "Von der Bergwiese zum versiegelten Lot.",
+          "body": "Sechs Schritte zwischen der Hochweide und Ihrem Lager.",
           "steps": {
-            "harvest": "Ernte",
-            "clean": "Reinigung",
-            "dry": "Trocknung",
-            "grade": "Sortierung",
-            "pack": "Verpackung",
-            "dispatch": "Versand"
+            "harvest": {
+              "title": "Ernte",
+              "chip": "Mai–Juni · 4.000–6.000 m",
+              "text": "Sammler suchen kniend die alpine Grasnarbe ab und heben jedes Stück von Hand heraus, Wirt und Stroma zusammen.",
+              "alt": "Sammler suchen im Nebel eine Alpwiese ab"
+            },
+            "clean": {
+              "title": "Reinigung",
+              "chip": "Von Hand",
+              "text": "Von jedem frischen Stück wird die Erde abgebürstet; das Stroma bleibt daran.",
+              "alt": "Frisch gesammelte Stücke, noch mit Erde"
+            },
+            "dry": {
+              "title": "Trocknung",
+              "chip": "≤ 10 % Feuchte · A+, Richtwert",
+              "text": "Die Stücke werden getrocknet, bis sie fest und leicht sind und sortiert werden können.",
+              "alt": "Getrocknete Stücke in Nahaufnahme"
+            },
+            "grade": {
+              "title": "Sortierung",
+              "chip": "≈ 1.800–2.200 Stück/kg · A+",
+              "text": "Sortiert nach Größe, Stückzahl pro Kilogramm und Unversehrtheit. A+ erlaubt höchstens etwa 3 % Bruch.",
+              "alt": "Sortierte Stücke, in Reihen ausgelegt"
+            },
+            "pack": {
+              "title": "Verpackung",
+              "chip": "Eine Qualität pro Lot",
+              "text": "Jede Qualitätsstufe wird als eigenes Lot verpackt; die Verpackung vereinbaren wir mit Ihnen im Angebot.",
+              "alt": "Getrocknete Stücke eines Lots in einer Holzschale"
+            },
+            "dispatch": {
+              "title": "Versand",
+              "chip": "Ab einer 5-g-Probe",
+              "text": "Zuerst eine bezahlte Probe, dann Handelslose, versandt mit den im Angebot vereinbarten Dokumenten.",
+              "alt": "Getrocknete Stücke auf einem Holztablett"
+            }
           }
         },
         "supply": {

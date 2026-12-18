@@ -78,10 +78,23 @@ export type Scene =
       plates: readonly { photo: PhotoId; caption: string; desktop: ViewPoint; mobile: ViewPoint; hub?: HubId }[];
     }
   | {
+      type: "arc";
+      /**
+       * Collection hubs as photo cards on a slowly turning arc. As each card reaches the
+       * top, a gold thread pins it to its district on the map. One card per hub.
+       */
+      hubs: readonly { hub: HubId; photo: PhotoId }[];
+    }
+  | {
       type: "anatomy";
       /** Chapter progress range in which the split pieces hold still and the labels show. */
       window: readonly [number, number];
       parts: readonly AnatomyPart[];
+      /**
+       * Extra plates after the parts (whole piece, four sides). Text under chapters.<id>.extras.<id>.
+       * They grow out of the whole held piece (`box`, frame coordinates) or out of their tile.
+       */
+      extras?: readonly { id: string; photo: PhotoId; box: readonly [number, number, number, number] }[];
     };
 
 /** A labelled part of the held, split piece in the anatomy chapter. */
@@ -111,6 +124,7 @@ export type ChapterKind =
   | "lightbox" // specimen stage with close-ups (anatomy)
   | "specs" // tables, grades
   | "panel" // calm content (supply terms)
+  | "timeline" // a scroll-drawn line through process steps (not pinned; as tall as its steps)
   | "registry" // Next from BUTIII
   | "quote"; // RFQ + return of the object
 
@@ -135,6 +149,8 @@ export type Chapter = {
   atmosphere?: Atmosphere;
   scene?: Scene;
   feature?: Feature;
+  /** Timeline chapters: the steps, in order. Text under chapters.<id>.steps.<id>. */
+  steps?: readonly { id: string; photo: PhotoId }[];
 };
 
 export type Confirmation = "confirmed" | "draft";

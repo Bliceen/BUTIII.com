@@ -188,8 +188,22 @@
             "prev": "Parte precedente",
             "next": "Parte successiva",
             "of": "{n} di {total}",
-            "open": "Apri il primo piano: {part}"
-          }
+            "open": "Apri il primo piano: {part}",
+            "zoom": "Tieni premuto per guardare da vicino"
+          },
+          "extras": {
+            "whole": {
+              "term": "Il pezzo intero",
+              "note": "Ospite e stroma come un tutt'uno, visti di sbieco",
+              "alt": "Un pezzo essiccato intero: lo stroma nasce dalla testa dell'ospite"
+            },
+            "sides": {
+              "term": "Quattro lati",
+              "note": "Lo stesso pezzo, ruotato ogni volta di un quarto",
+              "alt": "Lo stesso pezzo visto da quattro lati"
+            }
+          },
+          "views": "Altre viste"
         },
         "grades": {
           "nav": "Qualità",
@@ -200,16 +214,53 @@
         },
         "sourcing": {
           "nav": "Approvvigionamento",
-          "label": "Approvvigionamento e qualità",
-          "title": "Dal prato al lotto sigillato.",
-          "body": "Raccolto da famiglie degli altipiani, poi pulito, essiccato e selezionato a mano per qualità prima del confezionamento.",
+          "label": "Provenienza",
+          "title": "Quattro aree, un solo standard.",
+          "body": "Ogni lotto nasce in uno dei quattro distretti dell'estremo ovest del Nepal. I pezzi di tutte le aree vengono selezionati secondo gli stessi gradi.",
+          "map": "Mappa dell'estremo ovest del Nepal con le quattro aree di raccolta"
+        },
+        "process": {
+          "nav": "Processo",
+          "label": "Processo",
+          "title": "Dal pascolo al lotto sigillato.",
+          "body": "Sei passaggi tra i pascoli d'alta quota e il vostro magazzino.",
           "steps": {
-            "harvest": "Raccolta",
-            "clean": "Pulizia",
-            "dry": "Essiccazione",
-            "grade": "Selezione",
-            "pack": "Confezionamento",
-            "dispatch": "Spedizione"
+            "harvest": {
+              "title": "Raccolta",
+              "chip": "Maggio–giugno · 4.000–6.000 m",
+              "text": "In ginocchio, i raccoglitori setacciano il prato alpino ed estraggono a mano ogni pezzo, ospite e stroma insieme.",
+              "alt": "Raccoglitori che cercano in un prato alpino nella nebbia"
+            },
+            "clean": {
+              "title": "Pulizia",
+              "chip": "A mano",
+              "text": "La terra viene spazzolata via da ogni pezzo fresco, lasciando lo stroma attaccato.",
+              "alt": "Pezzi appena raccolti, ancora con la terra"
+            },
+            "dry": {
+              "title": "Essiccazione",
+              "chip": "Umidità ≤ 10% · A+, indicativa",
+              "text": "I pezzi vengono essiccati fino a diventare sodi e leggeri, pronti per la selezione.",
+              "alt": "Pezzi essiccati in primo piano"
+            },
+            "grade": {
+              "title": "Selezione",
+              "chip": "≈ 1.800–2.200 pezzi/kg · A+",
+              "text": "Selezionati per dimensione, numero di pezzi per chilo e integrità. Il grado A+ ammette al massimo circa il 3% di pezzi rotti.",
+              "alt": "Pezzi selezionati disposti in file"
+            },
+            "pack": {
+              "title": "Confezionamento",
+              "chip": "Un grado per lotto",
+              "text": "Ogni grado è confezionato come lotto a sé; l'imballaggio si concorda con voi in fase di preventivo.",
+              "alt": "Pezzi essiccati di un lotto in una ciotola di legno"
+            },
+            "dispatch": {
+              "title": "Spedizione",
+              "chip": "Da un campione di 5 g",
+              "text": "Prima un campione a pagamento, poi i lotti commerciali, spediti con i documenti concordati nel preventivo.",
+              "alt": "Pezzi essiccati su un vassoio di legno"
+            }
           }
         },
         "supply": {

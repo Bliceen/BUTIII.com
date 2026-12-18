@@ -478,24 +478,6 @@ html[data-theme="light"] .chrome .chrome-btn {
   border: 1px solid color-mix(in oklab, var(--color-gold) 50%, transparent);
   font-size: 0.9rem;
 }
-.steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-  gap: 0.5rem;
-  counter-reset: step;
-}
-.steps li {
-  counter-increment: step;
-  padding: 0.75rem;
-  border-top: 1px solid color-mix(in oklab, var(--color-gold) 45%, transparent);
-  font-size: 0.9rem;
-}
-.steps li::before {
-  content: counter(step, decimal-leading-zero);
-  display: block;
-  font-size: 0.7rem;
-  color: var(--color-gold-soft);
-}
 .grade-card {
   display: flex;
   flex-direction: column;
@@ -1556,13 +1538,14 @@ html[data-theme="light"] .chrome .chrome-btn {
     translate: 0 -50%;
     width: min(50vw, 860px);
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 1.25rem 1rem;
   }
   .closeups li {
     grid-column: span 2;
   }
-  .closeups li:nth-child(4) {
+  /* Seven plates: four, then three centred under them. */
+  .closeups li:nth-child(5) {
     grid-column: 2 / span 2;
   }
   .closeups a {
@@ -1796,7 +1779,11 @@ html[data-theme="light"] .chrome .chrome-btn {
     inset: 0;
     z-index: 95;
     color: var(--color-parchment);
-    touch-action: pan-y;
+    /* The light-box owns every gesture: swipe to step, press and hold to look closer. */
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
   /* The picture is drawn here, above the dialog; it never covers the caption or buttons. */
   .lb-canvas {
@@ -1828,7 +1815,8 @@ html[data-theme="light"] .chrome .chrome-btn {
     align-items: flex-end;
     justify-content: space-between;
     gap: 1.5rem;
-    opacity: var(--fade, 1);
+    /* Steps aside while the picture is held up close. */
+    opacity: calc(var(--fade, 1) * (1 - var(--zoom, 0)));
   }
   .lb-caption {
     transition: opacity 0.5s ease, translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1885,7 +1873,7 @@ html[data-theme="light"] .chrome .chrome-btn {
     font-size: 0.72rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    opacity: var(--fade, 1);
+    opacity: calc(var(--fade, 1) * (1 - var(--zoom, 0)));
   }
   .lb-btn:hover,
   .lb-close:hover,
@@ -1929,5 +1917,366 @@ html:not(.js) .lcp-poster {
 @media (max-width: 767px) and (max-height: 700px) {
   html.js .chapter[data-kind="lightbox"] .parts {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   Phase 5: sourcing (hub wheel pinned to the map) and the process timeline.
+   ========================================================================== */
+/* East Asian line breaking: no orphaned punctuation, Korean breaks between words. */
+html[data-script="sc"],
+html[data-script="tc"],
+html[data-script="jp"] {
+  line-break: strict;
+}
+html[data-script="kr"] {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@layer components {
+  /* ---- Hub cards ------------------------------------------------------------ */
+  .arc-card {
+    list-style: none;
+  }
+  .arc-card figure {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: 6px;
+    background: var(--color-stage);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-gold) calc(var(--on, 1) * 65%), rgb(237 228 211 / 0.1)),
+      0 24px 60px -30px rgb(0 0 0 / 0.7);
+  }
+  .arc-card picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--photo-bg);
+  }
+  .arc-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(calc(0.55 + 0.35 * var(--on, 1)));
+  }
+  .arc-card figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: 0.3rem;
+    padding: 2.5rem 1rem 0.95rem;
+    background: linear-gradient(to top, rgb(30 33 35 / 0.88), transparent);
+    opacity: calc(0.35 + 0.65 * var(--on, 1));
+  }
+  .arc-name {
+    font-size: clamp(1.2rem, 1.7vw, 1.6rem);
+    line-height: 1.05;
+  }
+  .arc-province {
+    font-size: 0.62rem;
+    color: var(--color-gold-soft);
+  }
+
+  /* Live: cards on the wheel, placed by the scroll. */
+  .scene-arc[data-live] .arc-cards {
+    position: absolute;
+    inset: 0;
+  }
+  .scene-arc[data-live] .arc-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--arc-w, 240px);
+    will-change: transform, opacity;
+  }
+
+  /* Static (no JS / reduced motion): a row of captioned cards, the map beneath. */
+  .scene-arc:not([data-live]) .arc-cards {
+    position: absolute;
+    inset-inline-start: 4vw;
+    top: 16vh;
+    width: min(48vw, 860px);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  /* ---- Map of the far west ------------------------------------------------ */
+  .arc-map {
+    position: absolute;
+    inset-inline-start: 4vw;
+    bottom: 7vh;
+    width: min(22vw, 340px);
+    aspect-ratio: 450 / 326;
+  }
+  .scene-arc:not([data-live]) .arc-map {
+    bottom: auto;
+    top: calc(16vh + min(48vw, 860px) * 0.3125 + 2.5rem);
+  }
+  .arc-map svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .arc-land {
+    fill: rgb(237 228 211 / 0.04);
+    stroke: rgb(228 189 132 / 0.35);
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+  }
+  .arc-lines {
+    fill: none;
+    stroke: rgb(237 228 211 / 0.1);
+    stroke-width: 0.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .arc-map [data-hub] {
+    fill: color-mix(in oklab, var(--color-gold) calc(var(--on, 0) * 75%), rgb(237 228 211 / 0.06));
+    stroke: color-mix(in oklab, var(--color-gold-soft) calc(var(--on, 0) * 100%), rgb(237 228 211 / 0.2));
+    stroke-width: 0.8;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* ---- Gold thread from the card at the top to its district ---------------- */
+  .arc-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .scene-arc:not([data-live]) .arc-overlay {
+    display: none;
+  }
+  .arc-thread {
+    fill: none;
+    stroke: var(--color-gold-soft);
+    stroke-width: 1;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .arc-pin {
+    fill: var(--color-gold-soft);
+    stroke: rgb(30 33 35 / 0.9);
+    stroke-width: 2;
+    opacity: 0;
+  }
+
+  @media (max-width: 767px) {
+    /* Phones: the wheel rides the top; the copy names the hubs. */
+    .scene-arc .arc-map,
+    .scene-arc .arc-overlay {
+      display: none;
+    }
+    .scene-arc:not([data-live]) .arc-cards {
+      inset-inline: 0;
+      top: 7svh;
+      width: auto;
+      display: flex;
+      gap: 0.75rem;
+      padding-inline: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      pointer-events: auto;
+    }
+    .scene-arc:not([data-live]) .arc-card {
+      flex: 0 0 42vw;
+      scroll-snap-align: start;
+    }
+  }
+
+  /* Hub pills in the copy carry their province. */
+  .places-sub {
+    margin-inline-start: 0.45rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    opacity: 0.6;
+  }
+
+  /* ---- Anatomy: the extra views, and the light-box hint -------------------- */
+  .anat-views {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.5rem;
+  }
+  .anat-views .eyebrow {
+    margin-inline-end: 0.35rem;
+    font-size: 0.62rem;
+    color: var(--color-gold-soft);
+  }
+  .anat-view {
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgb(237 228 211 / 0.18);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    cursor: zoom-in;
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .anat-view:hover,
+  .anat-view:focus-visible {
+    border-color: var(--color-gold-soft);
+    color: var(--color-gold-soft);
+  }
+  .lb-hint {
+    margin-top: 0.55rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gold-soft);
+    opacity: 0.7;
+  }
+
+  /* ---- Process timeline ----------------------------------------------------- */
+  .chapter.chapter-flow {
+    height: auto;
+  }
+  .tl {
+    position: relative;
+    max-width: 72rem;
+    margin: clamp(3rem, 9vh, 5.5rem) auto 0;
+    display: grid;
+    gap: clamp(3.5rem, 11vh, 7rem);
+  }
+  .tl-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    translate: -50% 0;
+    background: rgb(237 228 211 / 0.12);
+    mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  }
+  .tl-fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, var(--color-gold-soft), var(--color-gold));
+    transform-origin: 50% 0;
+  }
+  .tl[data-live] .tl-fill {
+    transform: scaleY(0);
+  }
+  .tl-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "text photo";
+    column-gap: clamp(3rem, 8vw, 7rem);
+    align-items: center;
+  }
+  .tl-step[data-side="right"] {
+    grid-template-areas: "photo text";
+  }
+  .tl-dot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.75rem;
+    height: 0.75rem;
+    translate: -50% -50%;
+    border-radius: 999px;
+    border: 1px solid var(--color-gold-soft);
+    background: color-mix(in oklab, var(--color-gold) calc(var(--k, 1) * 100%), var(--color-stage));
+    box-shadow: 0 0 0 0.4rem var(--color-stage);
+    scale: calc(0.75 + 0.25 * var(--k, 1));
+  }
+  .tl-photo {
+    grid-area: photo;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px rgb(237 228 211 / 0.1);
+    opacity: calc(0.4 + 0.6 * var(--k, 1));
+  }
+  .tl-photo picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--photo-bg);
+  }
+  .tl-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scale: calc(1.06 - 0.06 * var(--k, 1));
+  }
+  .tl-text {
+    grid-area: text;
+    max-width: 27rem;
+    opacity: calc(0.28 + 0.72 * var(--k, 1));
+    translate: 0 calc((1 - var(--k, 1)) * 1.25rem);
+  }
+  .tl-step[data-side="left"] .tl-text {
+    justify-self: end;
+    text-align: end;
+  }
+  .tl-chip {
+    display: inline-block;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgb(228 189 132 / 0.4);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-gold-soft);
+  }
+  .tl-title {
+    margin-top: 0.9rem;
+    font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+    line-height: 1.12;
+  }
+  .tl-no {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-gold-soft);
+  }
+  .tl-body {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    opacity: 0.8;
+  }
+  @media (max-width: 767px) {
+    .tl {
+      padding-inline-start: 1.75rem;
+      gap: 3rem;
+    }
+    .tl-line {
+      left: 0.35rem;
+    }
+    .tl-step,
+    .tl-step[data-side="right"] {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "photo" "text";
+      row-gap: 1.1rem;
+    }
+    .tl-dot {
+      left: -1.4rem;
+      top: 0.9rem;
+    }
+    .tl-step[data-side="left"] .tl-text {
+      justify-self: start;
+      text-align: start;
+    }
+  }
+}
+@layer components {
+  /* Static cards are small: the name alone (the copy's pills carry the provinces). */
+  .scene-arc:not([data-live]) .arc-province {
+    display: none;
+  }
+  .scene-arc:not([data-live]) figcaption {
+    padding: 2rem 0.75rem 0.7rem;
   }
 }

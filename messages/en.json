@@ -188,8 +188,22 @@
             "prev": "Previous part",
             "next": "Next part",
             "of": "{n} of {total}",
-            "open": "Open close-up: {part}"
-          }
+            "open": "Open close-up: {part}",
+            "zoom": "Press and hold to look closer"
+          },
+          "extras": {
+            "whole": {
+              "term": "The whole piece",
+              "note": "Host and stroma as one, seen at an angle",
+              "alt": "A whole dried piece: the host body with the stroma rising from its head"
+            },
+            "sides": {
+              "term": "Four sides",
+              "note": "One piece, turned a quarter at a time",
+              "alt": "The same piece seen from four sides"
+            }
+          },
+          "views": "More views"
         },
         "grades": {
           "nav": "Grades",
@@ -200,16 +214,53 @@
         },
         "sourcing": {
           "nav": "Sourcing",
-          "label": "Sourcing & quality",
+          "label": "Sourcing",
+          "title": "Four hubs, one standard.",
+          "body": "Every lot starts in one of four districts in Nepal's far west. Pieces from every hub are sorted to the same grades.",
+          "map": "Map of Nepal's far west with the four collection hubs"
+        },
+        "process": {
+          "nav": "Process",
+          "label": "Process",
           "title": "From meadow to sealed lot.",
-          "body": "Collected by highland families, then cleaned, dried and hand-sorted by grade before packing.",
+          "body": "Six steps between the high turf and your warehouse.",
           "steps": {
-            "harvest": "Harvest",
-            "clean": "Cleaning",
-            "dry": "Drying",
-            "grade": "Grading",
-            "pack": "Packing",
-            "dispatch": "Dispatch"
+            "harvest": {
+              "title": "Harvest",
+              "chip": "May–June · 4,000–6,000 m",
+              "text": "Collectors search the alpine turf on their knees and lift each piece by hand, host and stroma together.",
+              "alt": "Collectors searching an alpine meadow in the mist"
+            },
+            "clean": {
+              "title": "Cleaning",
+              "chip": "By hand",
+              "text": "Soil is brushed from each fresh piece, leaving the stroma attached.",
+              "alt": "Freshly collected pieces, still carrying soil"
+            },
+            "dry": {
+              "title": "Drying",
+              "chip": "≤ 10% moisture · A+, indicative",
+              "text": "The pieces are dried until firm and light, ready to be sorted.",
+              "alt": "Dried pieces, close up"
+            },
+            "grade": {
+              "title": "Grading",
+              "chip": "≈ 1,800–2,200 pcs/kg · A+",
+              "text": "Sorted by size, count per kilogram and wholeness. A+ allows about 3% broken pieces at most.",
+              "alt": "Graded pieces laid out in rows"
+            },
+            "pack": {
+              "title": "Packing",
+              "chip": "One grade per lot",
+              "text": "Each grade is packed as its own lot; the packaging is agreed with you on quotation.",
+              "alt": "Dried pieces of one lot in a wooden bowl"
+            },
+            "dispatch": {
+              "title": "Dispatch",
+              "chip": "From a 5 g sample",
+              "text": "A paid sample first, then trade lots, shipped with the documents agreed on your quotation.",
+              "alt": "Dried pieces on a wooden tray"
+            }
           }
         },
         "supply": {

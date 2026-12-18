@@ -40,16 +40,19 @@ export function AnatomyScene({
   scene: AnatomySpec;
   /** This chapter's position in the product's chapter list (the stage reports it). */
   index: number;
+  /** Text for every part and extra, by id. */
   parts: Record<string, PartText>;
-  ui: { close: string; prev: string; next: string; of: string; open: string; hint: string };
+  ui: { close: string; prev: string; next: string; of: string; open: string; hint: string; zoom: string };
 }) {
   const root = useRef<HTMLDivElement>(null);
   const lightbox = useRef<LightboxHandle>(null);
   const live = useRef(false);
 
+  // Everything the light-box steps through: the five parts, then the extra plates.
+  const plates = useMemo(() => [...scene.parts, ...(scene.extras ?? [])], [scene]);
   const items = useMemo<LightboxItem[]>(
     () =>
-      scene.parts.map((p) => {
+      plates.map((p) => {
         const ph = PHOTOS[p.photo];
         const w = ph.widths.filter((x) => x <= 1280).at(-1) ?? ph.widths[0];
         return {
@@ -62,7 +65,7 @@ export function AnatomyScene({
           caption: parts[p.id].note,
         };
       }),
-    [scene, parts],
+    [plates, parts],
   );
 
   /** Where part i is on screen now: its box on the stage (live) or its tile (static). */
@@ -70,12 +73,12 @@ export function AnatomyScene({
     const el = root.current;
     if (!el) return null;
     if (live.current && frame.chapter === index && frame.opacity > 0.5) {
-      const [u0, v0, u1, v1] = scene.parts[i].box;
+      const [u0, v0, u1, v1] = plates[i].box;
       const x0 = frame.cx - frame.w / 2;
       const y0 = frame.cy - frame.h / 2;
       return { x: x0 + u0 * frame.w, y: y0 + v0 * frame.h, w: (u1 - u0) * frame.w, h: (v1 - v0) * frame.h };
     }
-    const tile = el.querySelector<HTMLElement>(`[data-tile="${scene.parts[i].id}"] picture`);
+    const tile = el.querySelector<HTMLElement>(`[data-tile="${plates[i].id}"] picture`);
     const r = tile?.getBoundingClientRect();
     return r && r.width > 0 && r.bottom > 0 && r.top < window.innerHeight ? { x: r.left, y: r.top, w: r.width, h: r.height } : null;
   };
@@ -85,14 +88,14 @@ export function AnatomyScene({
     const onClick = (e: MouseEvent) => {
       const t = (e.target as HTMLElement).closest<HTMLElement>("[data-closeup]");
       if (!t) return;
-      const i = scene.parts.findIndex((p) => p.id === t.dataset.closeup);
+      const i = plates.findIndex((p) => p.id === t.dataset.closeup);
       if (i < 0) return;
       e.preventDefault();
       lightbox.current?.show(i, t);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [scene]);
+  }, [plates]);
 
   // Live labels on the stage.
   useEffect(() => {
@@ -185,7 +188,7 @@ export function AnatomyScene({
     <div ref={root} className="scene scene-anatomy" data-scene="anatomy">
       {/* Static: the close-ups as a captioned grid. Each tile opens the light-box when JS runs. */}
       <ul className="closeups">
-        {scene.parts.map((p, i) => (
+        {plates.map((p, i) => (
           <li key={p.id} id={`closeup-${p.id}`} data-tile={p.id}>
             <a href={`#closeup-${p.id}`} data-closeup={p.id} aria-label={ui.open.replace("{part}", parts[p.id].term)}>
               <Photo id={p.photo} alt={parts[p.id].alt} sizes="(max-width: 767px) 70vw, 18vw" />

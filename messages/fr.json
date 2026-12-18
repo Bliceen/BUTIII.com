@@ -188,8 +188,22 @@
             "prev": "Partie précédente",
             "next": "Partie suivante",
             "of": "{n} sur {total}",
-            "open": "Voir de près : {part}"
-          }
+            "open": "Voir de près : {part}",
+            "zoom": "Maintenez appuyé pour voir de plus près"
+          },
+          "extras": {
+            "whole": {
+              "term": "La pièce entière",
+              "note": "Hôte et stroma d'un seul tenant, vus de biais",
+              "alt": "Une pièce séchée entière : le stroma sort de la tête de l'hôte"
+            },
+            "sides": {
+              "term": "Quatre faces",
+              "note": "Une même pièce, tournée d'un quart à chaque fois",
+              "alt": "La même pièce vue de quatre côtés"
+            }
+          },
+          "views": "Autres vues"
         },
         "grades": {
           "nav": "Qualités",
@@ -200,16 +214,53 @@
         },
         "sourcing": {
           "nav": "Approvisionnement",
-          "label": "Approvisionnement & qualité",
-          "title": "De la prairie au lot scellé.",
-          "body": "Récolté par des familles des hauts plateaux, puis nettoyé, séché et trié à la main par qualité avant conditionnement.",
+          "label": "Provenance",
+          "title": "Quatre régions, une seule exigence.",
+          "body": "Chaque lot commence dans l'un des quatre districts de l'extrême ouest du Népal. Les pièces de toutes les régions sont triées selon les mêmes grades.",
+          "map": "Carte de l'extrême ouest du Népal avec les quatre régions de collecte"
+        },
+        "process": {
+          "nav": "Étapes",
+          "label": "Étapes",
+          "title": "De l'alpage au lot scellé.",
+          "body": "Six étapes entre les hauts pâturages et votre entrepôt.",
           "steps": {
-            "harvest": "Récolte",
-            "clean": "Nettoyage",
-            "dry": "Séchage",
-            "grade": "Tri",
-            "pack": "Conditionnement",
-            "dispatch": "Expédition"
+            "harvest": {
+              "title": "Récolte",
+              "chip": "Mai–juin · 4 000–6 000 m",
+              "text": "À genoux, les cueilleurs fouillent le gazon alpin et extraient chaque pièce à la main, hôte et stroma ensemble.",
+              "alt": "Cueilleurs fouillant un alpage dans la brume"
+            },
+            "clean": {
+              "title": "Nettoyage",
+              "chip": "À la main",
+              "text": "La terre est brossée de chaque pièce fraîche, le stroma restant attaché.",
+              "alt": "Pièces fraîchement récoltées, encore couvertes de terre"
+            },
+            "dry": {
+              "title": "Séchage",
+              "chip": "Humidité ≤ 10 % · A+, indicatif",
+              "text": "Les pièces sont séchées jusqu'à devenir fermes et légères, prêtes pour le tri.",
+              "alt": "Pièces séchées en gros plan"
+            },
+            "grade": {
+              "title": "Tri",
+              "chip": "≈ 1 800–2 200 pièces/kg · A+",
+              "text": "Triées selon la taille, le nombre de pièces au kilo et l'intégrité. Le grade A+ admet au plus environ 3 % de pièces cassées.",
+              "alt": "Pièces triées disposées en rangées"
+            },
+            "pack": {
+              "title": "Conditionnement",
+              "chip": "Un grade par lot",
+              "text": "Chaque grade est conditionné en lot distinct ; l'emballage est convenu avec vous lors du devis.",
+              "alt": "Pièces séchées d'un même lot dans un bol en bois"
+            },
+            "dispatch": {
+              "title": "Expédition",
+              "chip": "Dès un échantillon de 5 g",
+              "text": "D'abord un échantillon payant, puis des lots commerciaux, expédiés avec les documents convenus dans votre devis.",
+              "alt": "Pièces séchées sur un plateau en bois"
+            }
           }
         },
         "supply": {

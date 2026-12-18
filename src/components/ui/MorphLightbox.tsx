@@ -17,12 +17,15 @@ import { lockScroll } from "@/motion/store";
  *  - dark stage backdrop with no blur (the background never changes colour or focus);
  *  - translated labels, focus trap, focus returned to the opener, scroll lock that
  *    pauses Lenis and keeps the scrollbar's room so nothing shifts;
- *  - reduced motion: every move is instant; no WebGL2: a plain image fades in.
+ *  - reduced motion: every move is instant; no WebGL2: a plain image fades in;
+ *  - press and hold on the photo to look closer: it magnifies around the finger or
+ *    pointer (up to the photo's own resolution, never upscaled) and follows it; letting
+ *    go settles it back. The caption steps aside meanwhile.
  */
 
 export type LightboxItem = { src: string; srcLarge: string; width: number; height: number; alt: string; title: string; caption: string };
 export type LightboxHandle = { show: (index: number, opener?: HTMLElement | null) => void };
-type Labels = { close: string; prev: string; next: string; of: string };
+type Labels = { close: string; prev: string; next: string; of: string; zoom?: string };
 
 type Mode = "closed" | "opening" | "open" | "sliding" | "closing";
 
@@ -37,6 +40,8 @@ const SPREAD = 0.55;
 const TINT = "#b88446";
 /** Soft edge, CSS px: close-ups that run to their border fade into the page. */
 const FEATHER = 18;
+/** Press this long (ms) before the photo starts to magnify. */
+const HOLD = 220;
 
 export function MorphLightbox({
   items,
@@ -56,6 +61,9 @@ export function MorphLightbox({
   const dialog = useRef<HTMLDivElement>(null);
   const morph = useRef<Morph | null>(null);
   const pictures = useRef(new Map<number, HTMLImageElement>());
+  const largest = useRef(new Map<number, HTMLImageElement>());
+  // Hold-to-zoom: target 0/1, eased amount z, and the pointer it magnifies around.
+  const zoom = useRef({ target: 0, z: 0, x: 0, y: 0, fx: 0.5, fy: 0.5, timer: 0, on: false });
   const opener = useRef<HTMLElement | null>(null);
   const view = useRef({ mode: "closed" as Mode, index: 0, next: 0, dir: 1, queued: 0, p: 0, from: 0, target: 0, start: -1 });
   const [open, setOpen] = useState(false);
@@ -80,6 +88,19 @@ export function MorphLightbox({
       return img;
     },
     [items],
+  );
+
+  /** The sharpest copy for looking closer: the large file once it has arrived, else the shown one. */
+  const sharpest = useCallback(
+    (i: number) => {
+      let img = largest.current.get(i);
+      if (!img) {
+        img = loadImage(items[i].srcLarge);
+        largest.current.set(i, img);
+      }
+      return img.complete && img.naturalWidth ? img : picture(i);
+    },
+    [items, picture],
   );
 
   // Where photo i sits when open: as big as fits the screen with room for the caption, keeping its shape.
@@ -125,6 +146,8 @@ export function MorphLightbox({
       const v = view.current;
       if (v.mode === "sliding" || v.mode === "opening") v.queued = dir;
       if (v.mode !== "open") return;
+      Object.assign(zoom.current, { target: 0, z: 0, on: false });
+      dialog.current?.style.setProperty("--zoom", "0");
       const next = (v.index + dir + items.length) % items.length;
       picture(next);
       Object.assign(v, { mode: "sliding", next, dir, start: -1 });
@@ -137,6 +160,9 @@ export function MorphLightbox({
     const v = view.current;
     if (v.mode === "sliding") v.index = v.next;
     else if (v.mode !== "open" && v.mode !== "opening") return;
+    window.clearTimeout(zoom.current.timer);
+    Object.assign(zoom.current, { target: 0, z: 0, on: false });
+    dialog.current?.style.setProperty("--zoom", "0");
     Object.assign(v, { mode: "closing", queued: 0, from: v.p, target: 0, start: -1 });
     setSettled(false);
   }, []);
@@ -174,6 +200,7 @@ export function MorphLightbox({
     };
     let frame = 0;
     let still = "";
+    let last = 0;
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
       const s = morph.current;
@@ -227,22 +254,37 @@ export function MorphLightbox({
         return;
       }
 
-      // Open and still: drawn again only when something changes (or the photo finishes loading).
-      const img = picture(v.index);
-      const key = `${v.index}|${window.innerWidth}x${window.innerHeight}|${img.complete}`;
+      // Open: drawn again only when something changes (the photo loads, a hold magnifies it).
+      const zm = zoom.current;
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      zm.z += (zm.target - zm.z) * (reduced ? 1 : 1 - Math.exp(-dt / 0.14));
+      if (Math.abs(zm.target - zm.z) < 0.001) zm.z = zm.target;
+      const img = zm.z > 0 ? sharpest(v.index) : picture(v.index);
+      const key = `${v.index}|${window.innerWidth}x${window.innerHeight}|${img.complete}|${img.src}|${zm.z.toFixed(4)}|${zm.x}|${zm.y}`;
       if (s && key !== still) {
         const r = fit(v.index);
+        let at = r;
+        if (zm.z > 0) {
+          // Magnify around the pointer: the point under it stays under it.
+          const max = Math.min(2.6, Math.max(1.5, items[v.index].width / r.w));
+          const k = 1 + (max - 1) * easeInOut(zm.z);
+          const w = r.w * k;
+          const h = r.h * k;
+          at = { x: zm.x - zm.fx * w, y: zm.y - zm.fy * h, w, h };
+        }
         s.clear();
-        s.draw(img, r, r, 1, { tint: TINT, radius: 4, feather: FEATHER, tintAtStart: 0, tintAtEnd: 0 });
+        s.draw(img, at, at, 1, { tint: TINT, radius: 4, feather: FEATHER, tintAtStart: 0, tintAtEnd: 0 });
+        dialog.current?.style.setProperty("--zoom", zm.z.toFixed(3));
         still = key;
       }
+      last = now;
     };
     frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
       unlock();
     };
-  }, [open, fit, home, picture, step]);
+  }, [open, fit, home, picture, sharpest, step, items]);
 
   // Keys: Escape closes, arrows move, Tab stays inside the dialog.
   useEffect(() => {
@@ -265,8 +307,45 @@ export function MorphLightbox({
 
   // A sideways swipe moves through the set, and doesn't count as the click that closes.
   const swipe = useRef({ x: 0, y: 0, used: false });
-  const down = (e: PointerEvent) => Object.assign(swipe.current, { x: e.clientX, y: e.clientY, used: false });
+  const aim = (e: PointerEvent) => {
+    const zm = zoom.current;
+    const r = fit(view.current.index);
+    zm.x = e.clientX;
+    zm.y = e.clientY;
+    zm.fx = clamp01((e.clientX - r.x) / r.w);
+    zm.fy = clamp01((e.clientY - r.y) / r.h);
+  };
+  const down = (e: PointerEvent) => {
+    Object.assign(swipe.current, { x: e.clientX, y: e.clientY, used: false });
+    const zm = zoom.current;
+    const r = fit(view.current.index);
+    const inside = e.clientX >= r.x && e.clientX <= r.x + r.w && e.clientY >= r.y && e.clientY <= r.y + r.h;
+    if (!inside || view.current.mode !== "open" || !morph.current) return;
+    aim(e);
+    sharpest(view.current.index);
+    window.clearTimeout(zm.timer);
+    zm.timer = window.setTimeout(() => {
+      zm.on = true;
+      zm.target = 1;
+    }, HOLD);
+  };
+  const move = (e: PointerEvent) => {
+    const zm = zoom.current;
+    if (zm.on) aim(e);
+    // A real drag before the hold kicks in is a swipe, not a look.
+    else if (Math.hypot(e.clientX - swipe.current.x, e.clientY - swipe.current.y) > 12) window.clearTimeout(zm.timer);
+  };
+  const release = () => {
+    const zm = zoom.current;
+    window.clearTimeout(zm.timer);
+    if (!zm.on) return false;
+    zm.on = false;
+    zm.target = 0;
+    swipe.current.used = true; // letting go after a look is not the click that closes
+    return true;
+  };
   const up = (e: PointerEvent) => {
+    if (release()) return;
     const dx = e.clientX - swipe.current.x;
     const dy = e.clientY - swipe.current.y;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
@@ -286,7 +365,7 @@ export function MorphLightbox({
     <>
       <canvas ref={canvas} aria-hidden className={`lb-canvas ${open ? "" : "invisible"}`} />
       {open && (
-        <div ref={dialog} role="dialog" aria-modal="true" aria-label={current.title} className="lb" onPointerDown={down} onPointerUp={up}>
+        <div ref={dialog} role="dialog" aria-modal="true" aria-label={current.title} className="lb" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={release} onContextMenu={(e) => e.preventDefault()}>
           <button ref={backdrop} type="button" aria-label={labels.close} tabIndex={-1} onClick={dismiss} className="lb-backdrop" style={{ opacity: 0 }} />
           {!gl && (
             <img key={index} src={current.src} alt={current.alt} className="lb-fallback" style={box ? { left: box.x, top: box.y, width: box.w, height: box.h } : undefined} />
@@ -296,6 +375,7 @@ export function MorphLightbox({
             <div key={index} className="lb-caption">
               <p className="lb-title display">{current.title}</p>
               <p className="lb-note">{current.caption}</p>
+              {gl && labels.zoom && <p className="lb-hint">{labels.zoom}</p>}
             </div>
             {items.length > 1 && (
               <div className="lb-nav">
