@@ -14,6 +14,8 @@ const VIEW = [2, 2, 450, 326] as const;
 const TURN: readonly [number, number] = [0.14, 0.8];
 /** Share of each step spent holding still on a card (the rest is the turn between). */
 const HOLD = 0.46;
+/** Collection altitude, metres (fact: 4,000–6,000 m). Rounded to tens while it counts. */
+const ALT: readonly [number, number] = [4000, 6000];
 
 /** Eased step position: holds on each whole card, turns smoothly between them. */
 function stepped(s: number) {
@@ -37,6 +39,8 @@ export function ArcScene({
   provinces,
   alts,
   label,
+  locale,
+  altitude,
 }: {
   scene: ArcSpec;
   names: Record<HubId, string>;
@@ -45,6 +49,9 @@ export function ArcScene({
   /** Descriptive alt text per hub photo. */
   alts: Partial<Record<HubId, string>>;
   label: string;
+  locale: string;
+  /** Readout beside the pin: an eyebrow and a "{low}–{high} m" template. */
+  altitude: { label: string; value: string };
 }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -58,6 +65,17 @@ export function ArcScene({
     const hubs = new Map([...el.querySelectorAll<SVGPathElement>(".arc-map [data-hub]")].map((h) => [h.dataset.hub as HubId, h]));
     const thread = el.querySelector<SVGPathElement>(".arc-thread");
     const pin = el.querySelector<SVGCircleElement>(".arc-pin");
+    const readout = el.querySelector<HTMLElement>(".arc-alt");
+    const readoutValue = readout?.querySelector<HTMLElement>(".arc-alt-value");
+    const cardValues = cards.map((c) => c.querySelector<HTMLElement>(".arc-alt-in"));
+    const num = new Intl.NumberFormat(locale);
+    // Counts up from zero as a card settles: the climb to the meadows, in one beat.
+    const altText = (k: number) => {
+      const c = 1 - (1 - k) ** 3;
+      const f = (m: number) => num.format(Math.round((m * c) / 10) * 10);
+      return altitude.value.replace("{low}", f(ALT[0])).replace("{high}", f(ALT[1]));
+    };
+    let lastAlt = "";
     const n = cards.length;
 
     let W = 0;
@@ -95,8 +113,8 @@ export function ArcScene({
 
     const apply = (p: number) => {
       last = p;
-      // Comes in as the film piece leaves (it is gone by 0.1), so the two never overlap.
-      const vis = ease(p, 0.03, 0.14) * (1 - ease(p, 0.9, 1));
+      // Comes in as the film piece leaves (it is gone by 0.06), so the two never overlap.
+      const vis = ease(p, 0.02, 0.12) * (1 - ease(p, 0.9, 1));
       el.style.display = p > -0.3 && p < 1.3 ? "" : "none";
       el.style.opacity = vis.toFixed(3);
       el.style.visibility = vis > 0.001 ? "visible" : "hidden";
@@ -125,9 +143,19 @@ export function ArcScene({
       // The map lights the hub of the card at the top; the thread pins the card to it.
       const active = scene.hubs[nearest]?.hub;
       for (const [id, path] of hubs) path.style.setProperty("--on", id === active ? settle.toFixed(3) : "0");
-      if (!map || !thread || !pin || mobile || !active) {
+      // The altitude readout: beside the pin on desktop, in the active card on phones.
+      const count = ease(settle, 0.2, 1);
+      const text = altText(count);
+      if (text !== lastAlt) {
+        lastAlt = text;
+        if (readoutValue) readoutValue.textContent = text;
+        const inCard = cardValues[nearest];
+        if (inCard) inCard.textContent = text;
+      }
+      if (!map || !thread || !pin || !readout || mobile || !active) {
         thread?.style.setProperty("opacity", "0");
         pin?.style.setProperty("opacity", "0");
+        readout?.style.setProperty("opacity", "0");
         return;
       }
       const box = map.getBoundingClientRect();
@@ -148,6 +176,8 @@ export function ArcScene({
       pin.setAttribute("cx", tx.toFixed(1));
       pin.setAttribute("cy", ty.toFixed(1));
       pin.style.opacity = ease(settle, 0.7, 1).toFixed(3);
+      readout.style.transform = `translate3d(${(tx + 16).toFixed(1)}px,${(ty - 14).toFixed(1)}px,0)`;
+      readout.style.opacity = ease(settle, 0.45, 0.95).toFixed(3);
     };
     const off = onSectionProgress(section, apply);
 
@@ -158,18 +188,24 @@ export function ArcScene({
       el.removeAttribute("style");
       for (const c of cards) c.removeAttribute("style");
     };
-  }, [scene]);
+  }, [scene, locale, altitude.value]);
+
+  const num = new Intl.NumberFormat(locale);
+  const staticAlt = altitude.value.replace("{low}", num.format(ALT[0])).replace("{high}", num.format(ALT[1]));
 
   return (
     <div ref={root} className="scene scene-arc" data-scene="arc">
       <ul className="arc-cards">
-        {scene.hubs.map(({ hub, photo }) => (
+        {scene.hubs.map(({ hub, photo, focus }) => (
           <li key={hub} className="arc-card" data-hub={hub}>
             <figure>
-              <Photo id={photo} alt={alts[hub] ?? ""} sizes="(max-width: 767px) 50vw, 18vw" />
+              <Photo id={photo} alt={alts[hub] ?? ""} sizes="(max-width: 767px) 50vw, 18vw" focus={focus} />
               <figcaption>
                 <span className="display arc-name">{names[hub]}</span>
                 <span className="eyebrow arc-province">{provinces[hub]}</span>
+                <span className="arc-alt-in" aria-hidden>
+                  {staticAlt}
+                </span>
               </figcaption>
             </figure>
           </li>
@@ -189,6 +225,10 @@ export function ArcScene({
         <path className="arc-thread" pathLength={1} />
         <circle className="arc-pin" r="3.5" />
       </svg>
+      <p className="arc-alt" aria-hidden>
+        <span className="eyebrow arc-alt-label">{altitude.label}</span>
+        <span className="display arc-alt-value">{staticAlt}</span>
+      </p>
     </div>
   );
 }

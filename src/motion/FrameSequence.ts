@@ -49,6 +49,10 @@ export class FrameSequence {
   private version: string;
   private onFrame?: () => void;
   loaded = 0;
+  /** Last frame handed out: fallbacks never step back past it (no backwards flicker). */
+  private shown = -1;
+  /** Where the fetch queue was last centred. */
+  private queuedFrom = 0;
   /** Frames of the first stride pass (every 8th) that have arrived. */
   private coarseLoaded = 0;
   static readonly COARSE = 8;
@@ -83,6 +87,7 @@ export class FrameSequence {
   /** Start (or re-prioritise) loading. `from` puts nearby frames first. */
   load(from = 0) {
     if (this.aborted) return;
+    this.queuedFrom = from;
     const seen = new Set<number>();
     const order: number[] = [];
     const push = (i: number) => {
@@ -91,7 +96,9 @@ export class FrameSequence {
         order.push(i);
       }
     };
-    for (let k = 0; k < 6; k++) push(from + k);
+    // The frames around the playhead first (a little behind too, for scrubbing back).
+    for (let k = 0; k < 12; k++) push(from + k);
+    for (let k = 1; k < 4; k++) push(from - k);
     for (const stride of [8, 4, 2, 1]) for (let i = 0; i < this.frames; i += stride) push(i);
     push(this.frames - 1);
     this.queue = order;
@@ -151,28 +158,40 @@ export class FrameSequence {
   }
 
   /**
-   * Best drawable frame for index `i`, and queue decodes around it
-   * (ahead in the direction of travel).
+   * Best drawable frame for index `i`, and queue decodes around it: `ahead` frames in the
+   * direction of travel (the Stage widens this with scroll speed).
+   *
+   * While the exact frame is still decoding, the fallback is the closest decoded frame on
+   * the path from the last frame shown to `i`, never one behind it, so a fast scroll only
+   * ever moves forward, never flickers back.
    */
-  nearest(i: number, dir = 1): ImageBitmap | null {
+  nearest(i: number, dir = 1, ahead = 3): ImageBitmap | null {
     if (!this.started) this.load(i);
     const idx = Math.max(0, Math.min(this.frames - 1, Math.round(i)));
-    for (const k of [0, dir, 2 * dir, 3 * dir, -dir]) {
-      const j = idx + k;
+    // A far jump before the film has fully arrived: fetch around the new playhead first.
+    if (!this.blobs[idx] && this.loaded < this.frames && Math.abs(idx - this.queuedFrom) > 10) this.load(Math.max(0, idx - 2));
+    for (let k = 0; k <= ahead; k++) {
+      const j = idx + k * dir;
       if (j >= 0 && j < this.frames && !this.bitmaps.has(j)) void this.decode(j);
     }
+    if (idx - dir >= 0 && idx - dir < this.frames && !this.bitmaps.has(idx - dir)) void this.decode(idx - dir);
+
     const exact = this.bitmaps.get(idx);
-    if (exact) return exact;
-    let best: ImageBitmap | null = null;
-    let dist = Infinity;
-    for (const [k, b] of this.bitmaps) {
-      const d = Math.abs(k - idx);
-      if (d < dist) {
-        dist = d;
-        best = b;
-      }
+    if (exact) {
+      this.shown = idx;
+      return exact;
     }
-    return best;
+    const from = this.shown < 0 ? idx : this.shown;
+    const lo = Math.min(from, idx);
+    const hi = Math.max(from, idx);
+    let best = -1;
+    // On the path: closest to the target.
+    for (const k of this.bitmaps.keys()) if (k >= lo && k <= hi && (best < 0 || Math.abs(k - idx) < Math.abs(best - idx))) best = k;
+    // Nothing on the path (a jump, or the cache moved on): closest anywhere.
+    if (best < 0) for (const k of this.bitmaps.keys()) if (best < 0 || Math.abs(k - idx) < Math.abs(best - idx)) best = k;
+    if (best < 0) return null;
+    this.shown = best;
+    return this.bitmaps.get(best) ?? null;
   }
 
   dispose() {

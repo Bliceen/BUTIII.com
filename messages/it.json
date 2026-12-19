@@ -210,14 +210,51 @@
           "label": "Qualità e specifica",
           "title": "A+ al centro.",
           "body": "La nostra fornitura principale è in qualità A+: esemplari grandi, interi, di colore uniforme, con lo stroma integro. Nelle stagioni in cui la raccolta è più piccola offriamo anche la qualità A, indicata come tale in ogni preventivo.",
-          "note": "Valori indicativi. I valori definitivi sono indicati lotto per lotto nel preventivo."
+          "note": "Valori indicativi. I valori definitivi sono indicati lotto per lotto nel preventivo.",
+          "cards": {
+            "sample": {
+              "tag": "Campione a pagamento",
+              "text": "Valutate la qualità con le vostre mani prima di impegnarvi su un lotto commerciale."
+            },
+            "packing": {
+              "name": "Lotto",
+              "tag": "Imballaggio",
+              "text": "Una sola qualità per lotto. Imballaggio, etichettatura e documenti si concordano nel preventivo."
+            },
+            "aSpec": "Specifiche per lotto, nel preventivo",
+            "facts": {
+              "piecesPerKg": "Pezzi / kg",
+              "length": "Lunghezza",
+              "broken": "Rotture",
+              "moisture": "Umidità",
+              "moq": "Ordine minimo",
+              "packaging": "Imballaggio"
+            },
+            "index": {
+              "sample": "Campione",
+              "packing": "Imballaggio"
+            },
+            "label": "Qualità e condizioni",
+            "turn": "Scheda {n} di {total}"
+          },
+          "table": {
+            "caption": "A+ e A in sintesi",
+            "grade": "Qualità",
+            "onQuote": "Da preventivo",
+            "availability": "Disponibilità",
+            "full": "Specifica completa"
+          }
         },
         "sourcing": {
           "nav": "Approvvigionamento",
           "label": "Provenienza",
           "title": "Quattro aree, un solo standard.",
           "body": "Ogni lotto nasce in uno dei quattro distretti dell'estremo ovest del Nepal. I pezzi di tutte le aree vengono selezionati secondo gli stessi gradi.",
-          "map": "Mappa dell'estremo ovest del Nepal con le quattro aree di raccolta"
+          "map": "Mappa dell'estremo ovest del Nepal con le quattro aree di raccolta",
+          "altitude": {
+            "label": "Quota di raccolta",
+            "value": "{low}–{high} m"
+          }
         },
         "process": {
           "nav": "Processo",
@@ -334,7 +371,7 @@
         },
         "packaging": {
           "label": "Imballaggio",
-          "value": "Busta interna sigillata antiumidità, astuccio esterno rigido"
+          "value": "Concordato nel preventivo"
         },
         "moq": {
           "label": "Ordine minimo",

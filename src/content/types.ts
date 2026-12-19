@@ -83,7 +83,7 @@ export type Scene =
        * Collection hubs as photo cards on a slowly turning arc. As each card reaches the
        * top, a gold thread pins it to its district on the map. One card per hub.
        */
-      hubs: readonly { hub: HubId; photo: PhotoId }[];
+      hubs: readonly { hub: HubId; photo: PhotoId; /** object-position for the portrait crop. */ focus?: string }[];
     }
   | {
       type: "anatomy";

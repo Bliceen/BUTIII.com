@@ -110,6 +110,17 @@ export function AnatomyScene({
     const dots = [...el.querySelectorAll<HTMLElement>(".anat-dot")];
     const lines = [...el.querySelectorAll<SVGLineElement>(".anat-line")];
     const ends = [...el.querySelectorAll<SVGCircleElement>(".anat-end")];
+    const hits = [...el.querySelectorAll<HTMLElement>(".anat-hit")];
+    // Pointing at a piece lights its label, as if the label itself were hovered.
+    const hot = (e: Event) => {
+      const id = (e.currentTarget as HTMLElement).dataset.closeup;
+      const on = e.type === "pointerenter";
+      for (const l of labels) if (l.dataset.closeup === id) l.toggleAttribute("data-hot", on);
+    };
+    for (const h of hits) {
+      h.addEventListener("pointerenter", hot);
+      h.addEventListener("pointerleave", hot);
+    }
     const [w0, w1] = scene.window;
     let mobile = matchMedia("(max-width: 767px)").matches;
     let last = Number.NaN;
@@ -154,6 +165,13 @@ export function AnatomyScene({
         // Phones: a point near the top edge would sit under the header's buttons.
         dots[i].style.transform = `translate3d(${ax.toFixed(1)}px,${Math.max(ay, HEADER_CLEAR).toFixed(1)}px,0)`;
         dots[i].style.opacity = String(still ? 1 : ease(p, s, s + 0.04));
+        // The piece itself is a target too: its box on the held frame.
+        const [u0, v0, u1, v1] = part.box;
+        const hit = hits[i];
+        hit.style.transform = `translate3d(${X(u0).toFixed(1)}px,${Y(v0).toFixed(1)}px,0)`;
+        hit.style.width = `${((u1 - u0) * frame.w).toFixed(1)}px`;
+        hit.style.height = `${((v1 - v0) * frame.h).toFixed(1)}px`;
+        hit.style.visibility = lit > 0.5 ? "visible" : "hidden";
       });
     };
     const settle = () => {
@@ -178,6 +196,10 @@ export function AnatomyScene({
       off();
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
+      for (const h of hits) {
+        h.removeEventListener("pointerenter", hot);
+        h.removeEventListener("pointerleave", hot);
+      }
       live.current = false;
       delete el.dataset.live;
       el.removeAttribute("style");
@@ -210,6 +232,10 @@ export function AnatomyScene({
         ))}
       </svg>
       <div className="anat-labels">
+        {/* The pieces themselves, clickable (labels and dots carry the keyboard and screen readers). */}
+        {scene.parts.map((p) => (
+          <span key={`hit-${p.id}`} className="anat-hit" data-closeup={p.id} aria-hidden />
+        ))}
         {scene.parts.map((p) => {
           const g = graphemes(parts[p.id].term);
           return (

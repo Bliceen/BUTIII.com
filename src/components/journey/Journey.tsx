@@ -8,6 +8,8 @@ import { FlyScene } from "@/components/scenes/FlyScene";
 import { AnatomyScene } from "@/components/scenes/AnatomyScene";
 import { ArcScene } from "@/components/scenes/ArcScene";
 import { ProcessTimeline } from "@/components/scenes/ProcessTimeline";
+import { GradeCarousel, type GradeCard } from "@/components/scenes/GradeCarousel";
+import { Photo } from "@/components/scenes/Photo";
 import type { HubId } from "@/content/map.generated";
 import { NameRoll, type RollName } from "@/components/scenes/NameRoll";
 import { SeasonCalendar } from "@/components/scenes/SeasonCalendar";
@@ -36,6 +38,8 @@ export async function Journey({ product }: { product: LiveProduct }) {
   return product.chapters.map((c, i) =>
     c.kind === "timeline" ? (
       <TimelineChapter key={c.id} chapter={c} ctx={ctx} />
+    ) : c.kind === "specs" ? (
+      <GradesChapter key={c.id} chapter={c} ctx={ctx} />
     ) : (
     <section
       key={c.id}
@@ -61,6 +65,167 @@ export async function Journey({ product }: { product: LiveProduct }) {
       </div>
     </section>
     ),
+  );
+}
+
+/**
+ * Grades and terms: a pinned stretch where the cards turn on their drum beside the copy, then
+ * the compact comparison table and the full specification, in normal flow (crawlable,
+ * printable, readable without JS).
+ */
+function GradesChapter({ chapter: c, ctx: { t, product } }: { chapter: Chapter; ctx: Ctx }) {
+  const k = (key: string) => `chapters.${c.id}.${key}`;
+  const spec = (key: string) => t(`specs.${key}.value`);
+  const fact = (key: string) => ({ label: t(k(`cards.facts.${key}`)), value: spec(key) });
+  const cards: GradeCard[] = [
+    {
+      id: "aPlus",
+      name: t("grades.aPlus.name"),
+      tag: t("grades.aPlus.availability"),
+      text: t("grades.aPlus.summary"),
+      facts: [fact("piecesPerKg"), fact("length"), fact("broken"), fact("moisture")],
+      flag: t("specs.draft"),
+      artKind: "piece",
+      art: <Photo id="macro-whole" alt={t("chapters.anatomy.extras.whole.alt")} sizes="(max-width: 767px) 60vw, 22vw" />,
+    },
+    {
+      id: "a",
+      name: t("grades.a.name"),
+      tag: t("grades.a.availability"),
+      text: t("grades.a.summary"),
+      facts: [{ label: t(k("table.grade")), value: t(k("cards.aSpec")) }],
+      artKind: "mark",
+      art: <span className="gc-mark">A</span>,
+    },
+    {
+      id: "sample",
+      name: "5 g",
+      tag: t(k("cards.sample.tag")),
+      text: t(k("cards.sample.text")),
+      facts: [fact("moq")],
+      artKind: "photo",
+      art: <Photo id="dried-closeup" alt={t("chapters.process.steps.dry.alt")} sizes="(max-width: 767px) 50vw, 18vw" />,
+    },
+    {
+      id: "packing",
+      name: t(k("cards.packing.name")),
+      tag: t(k("cards.packing.tag")),
+      text: t(k("cards.packing.text")),
+      facts: [fact("packaging")],
+      artKind: "mark",
+      art: <PackDrawing />,
+    },
+  ];
+  const index = [t("grades.aPlus.name"), t("grades.a.name"), t(k("cards.index.sample")), t(k("cards.index.packing"))];
+  const rows: { key: string; label: string; aPlus: string; a: string; draft?: boolean }[] = [
+    { key: "availability", label: t(k("table.availability")), aPlus: t("grades.aPlus.availability"), a: t("grades.a.availability") },
+    ...(["piecesPerKg", "length", "broken", "moisture"] as const).map((key) => ({
+      key,
+      label: t(k(`cards.facts.${key}`)),
+      aPlus: spec(key),
+      a: t(k("table.onQuote")),
+      draft: true,
+    })),
+    { key: "packaging", label: t(k("cards.facts.packaging")), aPlus: spec("packaging"), a: spec("packaging") },
+    { key: "moq", label: t(k("cards.facts.moq")), aPlus: spec("moq"), a: spec("moq") },
+  ];
+  const general = ["scientificName", "origin", "altitude", "season", "form", "grade", "colour"] as const;
+  const draft = new Set<string>(product.specs.filter((s) => s.status === "draft").map((s) => s.key));
+  return (
+    <section
+      id={c.id}
+      data-chapter={c.id}
+      data-kind={c.kind}
+      data-theme={c.theme}
+      data-wipe={c.wipeIn}
+      data-side={c.side}
+      aria-labelledby={`${c.id}-title`}
+      className="chapter chapter-flow grades relative"
+    >
+      <div className="gr-track" data-track style={{ "--len": c.length, "--len-m": c.mobileLength ?? c.length } as CSSProperties}>
+        <div className="gr-pin">
+          <div data-copy className="chapter-copy gr-copy">
+            <div className="scrim" aria-hidden />
+            <Head c={c} t={t} />
+            <Body>{t(k("body"))}</Body>
+            <ol id="grade-index" className="gr-index" aria-label={t(k("cards.label"))}>
+              {index.map((name, i) => (
+                <li key={cards[i].id}>
+                  <a href={`#grade-${cards[i].id}`} data-card={i}>
+                    <span className="gr-index-no" aria-hidden>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <GradeCarousel cards={cards} label={t(k("cards.label"))} turn={t.raw(k("cards.turn")) as string} indexId="grade-index" />
+        </div>
+      </div>
+
+      <div className="gr-specs px-[max(1.25rem,4vw)] pb-24">
+        <table className="gr-table">
+          <caption className="eyebrow text-gold-soft">{t(k("table.caption"))}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t(k("table.grade"))}</th>
+              <th scope="col">{t("grades.aPlus.name")}</th>
+              <th scope="col">{t("grades.a.name")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.key}>
+                <th scope="row">{r.label}</th>
+                <td>
+                  {r.aPlus}
+                  {r.draft && <span className="draft-tag">{t("specs.draft")}</span>}
+                </td>
+                <td className={r.a === t(k("table.onQuote")) ? "is-quote" : undefined}>{r.a}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <details className="gr-full">
+          <summary>{t(k("table.full"))}</summary>
+          <table className="spec-table">
+            <tbody>
+              {general.map((key) => (
+                <tr key={key} data-status={draft.has(key) ? "draft" : "confirmed"}>
+                  <th scope="row">{t(`specs.${key}.label`)}</th>
+                  <td>
+                    {spec(key)}
+                    {draft.has(key) && <span className="draft-tag">{t("specs.draft")}</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+        <p className="gr-note">{t(k("note"))}</p>
+      </div>
+    </section>
+  );
+}
+
+/** Packing, drawn: a sealed inner pack in a rigid case, in gold hairlines (no packaging photos yet). */
+function PackDrawing() {
+  return (
+    <svg className="gc-draw" viewBox="0 0 220 160" fill="none" aria-hidden>
+      <g stroke="currentColor" strokeWidth="1" strokeLinejoin="round" vectorEffect="non-scaling-stroke">
+        {/* Case */}
+        <path d="M40 70 L120 50 L190 66 L110 88 Z" />
+        <path d="M40 70 L40 128 L110 148 L110 88" />
+        <path d="M110 148 L190 126 L190 66" />
+        <path d="M75 61 L150 79" opacity="0.5" />
+        {/* Inner pack, rising from the case */}
+        <path d="M86 62 C84 40 88 22 96 14 L146 22 C152 32 154 48 150 70" />
+        <path d="M96 14 L146 22" strokeWidth="2.2" />
+        <path d="M99 20 L143 27" opacity="0.55" strokeDasharray="2 3" />
+      </g>
+    </svg>
   );
 }
 
@@ -166,6 +331,8 @@ function SceneFor({ chapter: c, index, ctx: { t, locale, product } }: { chapter:
       <ArcScene
         scene={scene}
         label={t(k("map"))}
+        locale={locale}
+        altitude={{ label: t(k("altitude.label")), value: t.raw(k("altitude.value")) as string }}
         names={Object.fromEntries(scene.hubs.map(({ hub }) => [hub, t(`chapters.hubs.places.${hub}`)])) as Record<HubId, string>}
         provinces={Object.fromEntries(scene.hubs.map(({ hub }) => [hub, t(`chapters.hubs.provinces.${PROVINCE[hub]}`)])) as Record<HubId, string>}
         alts={Object.fromEntries(scene.hubs.map(({ hub, photo }) => [hub, alt(photo)]))}
@@ -342,37 +509,6 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
               ))}
             </ul>
           )}
-        </>
-      );
-
-    case "specs":
-      return (
-        <>
-          <Head c={c} t={t} />
-          <Body>{t(k("body"))}</Body>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {product.grades.map((g) => (
-              <article key={g.id} className={`grade-card ${g.availability === "core" ? "is-core" : ""}`}>
-                <p className="display text-4xl">{t(`grades.${g.id}.name`)}</p>
-                <p className="eyebrow text-gold-soft">{t(`grades.${g.id}.availability`)}</p>
-                <p className="text-sm opacity-80">{t(`grades.${g.id}.summary`)}</p>
-              </article>
-            ))}
-          </div>
-          <table className="spec-table mt-5">
-            <tbody>
-              {product.specs.map((s) => (
-                <tr key={s.key} data-status={s.status}>
-                  <th scope="row">{t(`specs.${s.key}.label`)}</th>
-                  <td>
-                    {t(`specs.${s.key}.value`)}
-                    {s.status === "draft" && <span className="draft-tag">{t("specs.draft")}</span>}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="mt-3 text-xs opacity-60">{t(k("note"))}</p>
         </>
       );
 

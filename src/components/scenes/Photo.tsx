@@ -11,12 +11,15 @@ export function Photo({
   sizes,
   className,
   eager = false,
+  focus,
 }: {
   id: PhotoId;
   alt: string;
   sizes: string;
   className?: string;
   eager?: boolean;
+  /** object-position for cropped frames, e.g. "78% 50%" to keep a subject in view. */
+  focus?: string;
 }) {
   const p = PHOTOS[id];
   const set = (ext: string) => p.widths.map((w) => `/photos/${id}-${w}.${ext} ${w}w`).join(", ");
@@ -33,6 +36,7 @@ export function Photo({
         alt={alt}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
+        style={focus ? { objectPosition: focus } : undefined}
       />
     </picture>
   );

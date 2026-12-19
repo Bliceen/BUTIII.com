@@ -11,6 +11,7 @@ import { SmoothScroll } from "@/motion/SmoothScroll";
 import { CopyReveal } from "@/motion/CopyReveal";
 import { Atmosphere } from "@/motion/Atmosphere";
 import { Headlines } from "@/motion/Headlines";
+import { PhotoWarmup } from "@/motion/PhotoWarmup";
 import { Preloader } from "@/components/loader/Preloader";
 
 export default async function Home() {
@@ -46,6 +47,7 @@ export default async function Home() {
       <MobileQuoteBar />
       <CopyReveal />
       <Headlines />
+      <PhotoWarmup />
       <Preloader label={root("loader.label")} skip={root("loader.skip")} tagline={root("footer.tagline")} />
     </>
   );

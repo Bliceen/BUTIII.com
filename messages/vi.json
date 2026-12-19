@@ -210,14 +210,51 @@
           "label": "Phân loại & quy cách",
           "title": "Cốt lõi là A+.",
           "body": "Nguồn cung chủ lực của chúng tôi là loại A+: con to, nguyên vẹn, màu đều, cuống còn nguyên. Vào những mùa thu hái con nhỏ hơn, chúng tôi cũng cung cấp loại A và ghi rõ trên mọi báo giá.",
-          "note": "Giá trị tham khảo. Giá trị cuối cùng được ghi theo từng lô trên báo giá."
+          "note": "Giá trị tham khảo. Giá trị cuối cùng được ghi theo từng lô trên báo giá.",
+          "cards": {
+            "sample": {
+              "tag": "Mẫu thử có phí",
+              "text": "Tự tay kiểm tra cấp hạng trước khi quyết định lô thương mại."
+            },
+            "packing": {
+              "name": "Lô",
+              "tag": "Đóng gói",
+              "text": "Mỗi lô một cấp hạng. Bao bì, nhãn và chứng từ được thỏa thuận khi báo giá."
+            },
+            "aSpec": "Thông số theo từng lô, ghi trong báo giá",
+            "facts": {
+              "piecesPerKg": "Số con / kg",
+              "length": "Chiều dài",
+              "broken": "Gãy vỡ",
+              "moisture": "Độ ẩm",
+              "moq": "Đặt tối thiểu",
+              "packaging": "Đóng gói"
+            },
+            "index": {
+              "sample": "Mẫu thử",
+              "packing": "Đóng gói"
+            },
+            "label": "Cấp hạng và điều khoản",
+            "turn": "Thẻ {n} / {total}"
+          },
+          "table": {
+            "caption": "A+ và A tóm tắt",
+            "grade": "Cấp hạng",
+            "onQuote": "Theo báo giá",
+            "availability": "Nguồn cung",
+            "full": "Thông số đầy đủ"
+          }
         },
         "sourcing": {
           "nav": "Thu mua",
           "label": "Nguồn gốc",
           "title": "Bốn vùng, một tiêu chuẩn.",
           "body": "Mỗi lô hàng đều bắt đầu từ một trong bốn huyện ở vùng viễn tây Nepal. Hàng từ mọi vùng đều được phân loại theo cùng một bộ tiêu chuẩn.",
-          "map": "Bản đồ vùng viễn tây Nepal với bốn vùng thu hái"
+          "map": "Bản đồ vùng viễn tây Nepal với bốn vùng thu hái",
+          "altitude": {
+            "label": "Độ cao thu hái",
+            "value": "{low}–{high} m"
+          }
         },
         "process": {
           "nav": "Quy trình",
@@ -334,7 +371,7 @@
         },
         "packaging": {
           "label": "Đóng gói",
-          "value": "Túi trong kín, chống ẩm; hộp ngoài cứng"
+          "value": "Thỏa thuận khi báo giá"
         },
         "moq": {
           "label": "Đơn hàng tối thiểu",

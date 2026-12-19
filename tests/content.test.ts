@@ -37,3 +37,14 @@ test("anatomy extras point at existing photos", () => {
     for (const x of c.scene.extras ?? []) assert.ok(PHOTOS[x.photo], x.photo);
   }
 });
+
+test("grades: packaging is 'agreed on quotation' and every card string exists", () => {
+  const grades = chapterMsgs.grades as Record<string, Record<string, unknown>>;
+  const cards = grades.cards as Record<string, Record<string, string> | string>;
+  for (const key of ["sample", "packing", "facts", "index"]) assert.ok(cards[key], `cards.${key}`);
+  assert.ok((grades.table as Record<string, string>).onQuote);
+  const packaging = FEATURED.specs.find((s) => s.key === "packaging");
+  assert.equal(packaging?.status, "confirmed");
+  // The grades chapter carries no film layer: the cards are its picture.
+  assert.equal(chapters.find((c) => c.id === "grades")?.layer, undefined);
+});

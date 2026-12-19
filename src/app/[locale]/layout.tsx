@@ -5,11 +5,9 @@ import { preload } from "react-dom";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { LOCALES, LOCALE_CODES, isLocale, localeDef } from "@/i18n/locales";
+import { SITE } from "@/lib/site";
 import "../globals.css";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://butiii.com";
-
-/** Every locale is prerendered; unknown segments 404 in the layout. */
 /** Share card (scripts/build-brand.mjs). /brand is cached for a day, so a new card shows up without a rename. */
 const OG_IMAGE = {
   url: "/brand/og.jpg",
@@ -19,6 +17,7 @@ const OG_IMAGE = {
   alt: "A whole wild Yarsagumba piece on a dark stage, beside the BUTIII lockup",
 };
 
+/** Every locale is prerendered; unknown segments 404 in the layout. */
 export function generateStaticParams() {
   return LOCALE_CODES.map((locale) => ({ locale }));
 }

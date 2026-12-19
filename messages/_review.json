@@ -86,6 +86,7 @@
   },
   "confirmWithOwner": {
     "products.yarsa.chapters.process.steps": "Process steps describe the usual chain (hand collection, brushing, drying, grading, packing by grade). Confirm each step, especially 'By hand' cleaning and drying to firm/light, before launch.",
-    "hubPhotos": "The chorten valley photo is Dolpa (owner). The other photos are assigned to hubs for illustration only."
+    "hubPhotos": "The chorten valley photo is Dolpa (owner). The other photos are assigned to hubs for illustration only.",
+    "products.yarsa.chapters.sourcing.altitude": "The readout shows the collection-wide 4,000–6,000 m range beside each hub. If per-hub ranges are known, replace them per hub."
   }
 }

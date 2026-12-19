@@ -210,14 +210,51 @@
           "label": "Grades & specification",
           "title": "A+ at the core.",
           "body": "Our core supply is A+: large, whole, evenly coloured pieces with the stroma intact. In seasons when the harvest runs smaller we also offer A grade, declared as such on every quotation.",
-          "note": "Indicative values. Final values are stated lot by lot on your quotation."
+          "note": "Indicative values. Final values are stated lot by lot on your quotation.",
+          "cards": {
+            "sample": {
+              "tag": "Paid sample",
+              "text": "Hold the grade in your own hands before you commit to a trade lot."
+            },
+            "packing": {
+              "name": "Lot",
+              "tag": "Packing",
+              "text": "One grade per lot. Packaging, labelling and documents are agreed on quotation."
+            },
+            "aSpec": "Specification per lot, on quotation",
+            "facts": {
+              "piecesPerKg": "Pieces / kg",
+              "length": "Length",
+              "broken": "Broken",
+              "moisture": "Moisture",
+              "moq": "Minimum order",
+              "packaging": "Packaging"
+            },
+            "index": {
+              "sample": "Sample",
+              "packing": "Packing"
+            },
+            "label": "Grades and terms",
+            "turn": "Card {n} of {total}"
+          },
+          "table": {
+            "caption": "A+ and A at a glance",
+            "grade": "Grade",
+            "onQuote": "On quotation",
+            "availability": "Availability",
+            "full": "Full specification"
+          }
         },
         "sourcing": {
           "nav": "Sourcing",
           "label": "Sourcing",
           "title": "Four hubs, one standard.",
           "body": "Every lot starts in one of four districts in Nepal's far west. Pieces from every hub are sorted to the same grades.",
-          "map": "Map of Nepal's far west with the four collection hubs"
+          "map": "Map of Nepal's far west with the four collection hubs",
+          "altitude": {
+            "label": "Collected at",
+            "value": "{low}–{high} m"
+          }
         },
         "process": {
           "nav": "Process",
@@ -334,7 +371,7 @@
         },
         "packaging": {
           "label": "Packaging",
-          "value": "Sealed moisture-proof inner pack, rigid outer case"
+          "value": "Agreed on quotation"
         },
         "moq": {
           "label": "Minimum order",

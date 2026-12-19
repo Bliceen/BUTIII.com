@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { LOCALES } from "@/i18n/locales";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://butiii.com";
+import { SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const languages = Object.fromEntries(LOCALES.map((l) => [l.hreflang, `${SITE}/${l.code}`]));

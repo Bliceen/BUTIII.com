@@ -210,14 +210,51 @@
           "label": "Qualités & spécification",
           "title": "A+ au cœur.",
           "body": "Notre approvisionnement principal est en qualité A+ : des pièces grandes, entières, de couleur homogène, au stroma intact. Les saisons où la récolte est plus petite, nous proposons aussi la qualité A, indiquée comme telle sur chaque devis.",
-          "note": "Valeurs indicatives. Les valeurs définitives figurent lot par lot sur votre devis."
+          "note": "Valeurs indicatives. Les valeurs définitives figurent lot par lot sur votre devis.",
+          "cards": {
+            "sample": {
+              "tag": "Échantillon payant",
+              "text": "Tenez la qualité entre vos mains avant de vous engager sur un lot commercial."
+            },
+            "packing": {
+              "name": "Lot",
+              "tag": "Emballage",
+              "text": "Une seule qualité par lot. Emballage, étiquetage et documents sont convenus sur devis."
+            },
+            "aSpec": "Spécification par lot, sur devis",
+            "facts": {
+              "piecesPerKg": "Pièces / kg",
+              "length": "Longueur",
+              "broken": "Brisures",
+              "moisture": "Humidité",
+              "moq": "Commande minimum",
+              "packaging": "Emballage"
+            },
+            "index": {
+              "sample": "Échantillon",
+              "packing": "Emballage"
+            },
+            "label": "Qualités et conditions",
+            "turn": "Carte {n} sur {total}"
+          },
+          "table": {
+            "caption": "A+ et A en bref",
+            "grade": "Qualité",
+            "onQuote": "Sur devis",
+            "availability": "Disponibilité",
+            "full": "Spécification complète"
+          }
         },
         "sourcing": {
           "nav": "Approvisionnement",
           "label": "Provenance",
           "title": "Quatre régions, une seule exigence.",
           "body": "Chaque lot commence dans l'un des quatre districts de l'extrême ouest du Népal. Les pièces de toutes les régions sont triées selon les mêmes grades.",
-          "map": "Carte de l'extrême ouest du Népal avec les quatre régions de collecte"
+          "map": "Carte de l'extrême ouest du Népal avec les quatre régions de collecte",
+          "altitude": {
+            "label": "Altitude de collecte",
+            "value": "{low}–{high} m"
+          }
         },
         "process": {
           "nav": "Étapes",
@@ -334,7 +371,7 @@
         },
         "packaging": {
           "label": "Emballage",
-          "value": "Sachet intérieur scellé anti-humidité, étui extérieur rigide"
+          "value": "Convenu sur devis"
         },
         "moq": {
           "label": "Commande minimale",

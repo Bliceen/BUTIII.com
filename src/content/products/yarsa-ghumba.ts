@@ -327,32 +327,16 @@ export const yarsaGhumba = {
       },
     },
     {
-      // 9. Grades and specifications: macro push-in behind the spec table.
+      // 9. Grades and terms: four thick cards on a drum (A+, A, sample, packing), then the
+      // compact A+ / A table. The cards are the picture here: no film layer behind them.
       id: "grades",
       kind: "specs",
-      length: 2,
+      length: 3.2,
+      mobileLength: 3,
       side: "left",
       theme: "dark",
       wipeIn: "none",
       atmosphere: { dust: 0.35, sound: 0.55 },
-      layer: {
-        sequence: "hero-rotate",
-        fit: "contain",
-        travel: [
-          [0, 72],
-          [1, 120],
-        ],
-        desktop: [
-          { at: 0, x: 0.22, y: 0, scale: 0.85, feather: 0.6, opacity: 0 },
-          { at: 0.12, x: 0.22, y: 0, scale: 0.9, feather: 0.6, opacity: 1 },
-          { at: 1, x: 0.2, y: 0.02, scale: 1.15, feather: 0.6 },
-        ],
-        mobile: [
-          { at: 0, x: 0, y: -0.24, scale: 1.1, feather: 0.55, opacity: 0 },
-          { at: 0.12, x: 0, y: -0.24, scale: 1.15, feather: 0.55, opacity: 1 },
-          { at: 1, x: 0, y: -0.24, scale: 1.35, feather: 0.55 },
-        ],
-      },
     },
     {
       // 10. Sourcing: the four hubs on a turning arc, each pinned to its district by a thread.
@@ -368,28 +352,11 @@ export const yarsaGhumba = {
         type: "arc",
         // The chorten valley is Dolpa (owner); the others are illustrative [CONFIRM WITH OWNER].
         hubs: [
-          { hub: "dolpa", photo: "chorten-valley" },
+          // The chorten stands in the right third of the panorama: keep it in the portrait card.
+          { hub: "dolpa", photo: "chorten-valley", focus: "79% 60%" },
           { hub: "jumla", photo: "high-camp" },
           { hub: "bajhang", photo: "harvest-camp" },
           { hub: "darchula", photo: "prayer-flags-pass" },
-        ],
-      },
-      layer: {
-        sequence: "hero-rotate",
-        fit: "contain",
-        travel: [
-          [0, 120],
-          [1, 120],
-        ],
-        desktop: [
-          { at: 0, x: 0.2, y: 0.02, scale: 1.15, feather: 0.6 },
-          { at: 0.1, x: 0.2, y: 0.02, scale: 1.2, feather: 0.7, opacity: 0 },
-          { at: 1, x: 0.2, y: 0.02, scale: 1.2, feather: 0.7, opacity: 0 },
-        ],
-        mobile: [
-          { at: 0, x: 0, y: -0.24, scale: 1.35, feather: 0.55 },
-          { at: 0.1, x: 0, y: -0.24, scale: 1.35, feather: 0.55, opacity: 0 },
-          { at: 1, x: 0, y: -0.24, scale: 1.35, feather: 0.55, opacity: 0 },
         ],
       },
     },
@@ -462,7 +429,7 @@ export const yarsaGhumba = {
     { key: "colour", status: "draft", review: "high" },
     { key: "broken", status: "draft", review: "high" },
     { key: "moisture", status: "draft", review: "high" },
-    { key: "packaging", status: "draft", review: "high" },
+    { key: "packaging", status: "confirmed", review: "high" },
     { key: "moq", status: "confirmed", review: "high" },
   ],
   grades: [

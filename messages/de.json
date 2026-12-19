@@ -210,14 +210,51 @@
           "label": "Qualitäten & Spezifikation",
           "title": "A+ im Kern.",
           "body": "Unsere Kernversorgung ist Qualität A+: große, ganze, gleichmäßig gefärbte Stücke mit intaktem Stroma. In Jahren mit kleinerer Ernte bieten wir auch Qualität A an und weisen dies in jedem Angebot aus.",
-          "note": "Richtwerte. Die endgültigen Werte stehen je Partie in Ihrem Angebot."
+          "note": "Richtwerte. Die endgültigen Werte stehen je Partie in Ihrem Angebot.",
+          "cards": {
+            "sample": {
+              "tag": "Bezahltes Muster",
+              "text": "Prüfen Sie die Qualität in den eigenen Händen, bevor Sie eine Handelspartie bestellen."
+            },
+            "packing": {
+              "name": "Partie",
+              "tag": "Verpackung",
+              "text": "Eine Qualität pro Partie. Verpackung, Etikettierung und Dokumente werden im Angebot vereinbart."
+            },
+            "aSpec": "Spezifikation je Partie, im Angebot",
+            "facts": {
+              "piecesPerKg": "Stück / kg",
+              "length": "Länge",
+              "broken": "Bruch",
+              "moisture": "Feuchte",
+              "moq": "Mindestmenge",
+              "packaging": "Verpackung"
+            },
+            "index": {
+              "sample": "Muster",
+              "packing": "Verpackung"
+            },
+            "label": "Qualitäten und Konditionen",
+            "turn": "Karte {n} von {total}"
+          },
+          "table": {
+            "caption": "A+ und A im Überblick",
+            "grade": "Qualität",
+            "onQuote": "Laut Angebot",
+            "availability": "Verfügbarkeit",
+            "full": "Vollständige Spezifikation"
+          }
         },
         "sourcing": {
           "nav": "Beschaffung",
           "label": "Herkunft",
           "title": "Vier Regionen, ein Standard.",
           "body": "Jedes Lot beginnt in einem von vier Distrikten im äußersten Westen Nepals. Ware aus allen Regionen wird nach denselben Qualitätsstufen sortiert.",
-          "map": "Karte des äußersten Westens Nepals mit den vier Sammelregionen"
+          "map": "Karte des äußersten Westens Nepals mit den vier Sammelregionen",
+          "altitude": {
+            "label": "Sammelhöhe",
+            "value": "{low}–{high} m"
+          }
         },
         "process": {
           "nav": "Ablauf",
@@ -334,7 +371,7 @@
         },
         "packaging": {
           "label": "Verpackung",
-          "value": "Versiegelter, feuchtigkeitsdichter Innenbeutel, feste Außenbox"
+          "value": "Wird im Angebot vereinbart"
         },
         "moq": {
           "label": "Mindestbestellmenge",

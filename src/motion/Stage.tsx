@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { gsap } from "gsap";
 import type { Chapter, StageKey } from "@/content/types";
 import { SEQUENCES, type SequenceId } from "@/content/sequences.generated";
 import { FrameSequence, type Tier } from "./FrameSequence";
@@ -42,7 +43,7 @@ function pickTier(): { tier: Tier; dpr: number; cache: number } {
   return {
     tier,
     dpr: Math.min(ratio, 2),
-    cache: tier === "m" ? 36 : tier === "h" ? 24 : 48,
+    cache: tier === "m" ? 40 : tier === "h" ? 32 : 48,
   };
 }
 
@@ -208,12 +209,15 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
 
         if (opacity > 0.002) {
           const frameIdx = t.travel(p);
-          const bmp = seq(layer.sequence).nearest(frameIdx, frameIdx >= lastFrame ? 1 : -1);
+          // Decode further ahead the faster the film is moving (≈ 4 ticks of travel).
+          const ahead = Math.round(clamp(Math.abs(frameIdx - lastFrame) * 4, 3, 12));
+          const bmp = seq(layer.sequence).nearest(frameIdx, frameIdx >= lastFrame ? 1 : -1, ahead);
           lastFrame = frameIdx;
           if (!bmp) {
             dirty = true; // retry next tick
           } else {
             ctx.globalAlpha = opacity;
+            ctx.imageSmoothingQuality = "high";
             ctx.drawImage(bmp, cx - w / 2, cy - h / 2, w, h);
             ctx.globalAlpha = 1;
 
@@ -242,16 +246,17 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
       }
     };
 
-    let raf = 0;
+    // On GSAP's ticker, right after Lenis moves the page (SmoothScroll adds its tick first) and
+    // before the scenes read the frame store: the film, its labels and the copy all use the
+    // same scroll position on the same frame, so nothing trails by a frame.
     const loop = () => {
       draw();
       reportProgress();
-      raf = requestAnimationFrame(loop);
     };
 
     measure();
     ensureLoaded(0);
-    raf = requestAnimationFrame(loop);
+    gsap.ticker.add(loop);
 
     const ro = new ResizeObserver(measure);
     ro.observe(document.body);
@@ -259,7 +264,7 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
     void document.fonts?.ready.then(measure);
 
     return () => {
-      cancelAnimationFrame(raf);
+      gsap.ticker.remove(loop);
       ro.disconnect();
       window.removeEventListener("resize", measure);
       seqs.forEach((s) => s.dispose());
