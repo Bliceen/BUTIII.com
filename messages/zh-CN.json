@@ -14,8 +14,8 @@
     "requestQuoteShort": "报价",
     "info": "资讯",
     "sound": "声音",
-    "soundOn": "开启环境音",
-    "soundOff": "关闭环境音",
+    "soundOn": "开启环境声音",
+    "soundOff": "关闭环境声音",
     "whatsapp": "通过 WhatsApp 联系 BUTIII"
   },
   "locale": {

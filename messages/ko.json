@@ -14,8 +14,8 @@
     "requestQuoteShort": "견적",
     "info": "정보",
     "sound": "사운드",
-    "soundOn": "배경음 켜기",
-    "soundOff": "배경음 끄기",
+    "soundOn": "배경 사운드 켜기",
+    "soundOff": "배경 사운드 끄기",
     "whatsapp": "WhatsApp으로 BUTIII에 연락"
   },
   "locale": {

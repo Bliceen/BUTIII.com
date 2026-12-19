@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { animate } from "motion/react";
 import { I_MASKS, WORDMARK } from "@/content/brand.generated";
 import { journey, lockScroll } from "@/motion/store";
 
@@ -40,7 +39,7 @@ const easeOutBack = (t: number) => 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * 
 type Px = { part: number; x: number; y: number; size: number; rgb: [number, number, number]; at: number; born: number };
 
 export function Preloader({ label, skip, tagline }: { label: string; skip: string; tagline: string }) {
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
   const mark = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [lit, setLit] = useState(0);
@@ -128,18 +127,24 @@ export function Preloader({ label, skip, tagline }: { label: string; skip: strin
         setPhase("gone");
       };
       if (reduced || !to || !to.width) {
-        animate(el, { opacity: 0 }, { duration: 0.4 }).then(end);
+        el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" }).finished.then(end, end);
         return;
       }
       // FLIP the loader wordmark into the header wordmark.
       const s = to.width / from.width;
       const dx = to.left + to.width / 2 - (from.left + from.width / 2);
       const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-      animate(box, { x: dx, y: dy, scale: s }, { duration: 1.05, ease: [0.7, 0, 0.2, 1] });
-      animate(el.querySelector(".loader-veil")!, { opacity: 0 }, { duration: 0.9, delay: 0.35, ease: [0.4, 0, 0.2, 1] }).then(() => {
-        // Header wordmark takes over on the same frame the loader one disappears.
-        end();
+      // Web Animations (native, no library): the same curves as before.
+      box.animate([{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${s})` }], {
+        duration: 1050,
+        easing: "cubic-bezier(0.7, 0, 0.2, 1)",
+        fill: "forwards",
       });
+      const veil = el.querySelector<HTMLElement>(".loader-veil")!;
+      // Header wordmark takes over on the same frame the loader one disappears.
+      veil
+        .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 350, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" })
+        .finished.then(end, end);
     };
     skipRef.current = () => {
       shown = 1;
@@ -207,20 +212,28 @@ export function Preloader({ label, skip, tagline }: { label: string; skip: strin
   if (phase === "gone") return null;
 
   return (
-    <div
+    // A labelled region (the skip button lives inside it); the progress bar is the mark alone,
+    // since a progressbar may not contain a focusable control.
+    <section
       ref={root}
       className="loader"
       data-phase={phase}
-      role="progressbar"
       aria-label={label}
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={Math.round(pct / 10) * 10}
       onClick={() => phase === "build" && skipRef.current()}
     >
       <div className="loader-veil" />
       <div className="loader-center">
-        <div ref={mark} className="loader-mark" style={{ aspectRatio: WORDMARK.aspect }} data-lit={lit}>
+        <div
+          ref={mark}
+          className="loader-mark"
+          style={{ aspectRatio: WORDMARK.aspect }}
+          data-lit={lit}
+          role="progressbar"
+          aria-label={label}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(pct / 10) * 10}
+        >
           <img src="/brand/wordmark-gold.webp" alt="" className="loader-ghost" />
           <img src="/brand/loader/but.webp" alt="" className="loader-but" style={boxStyle("but")} />
           {PARTS.map((p, i) => (
@@ -238,7 +251,7 @@ export function Preloader({ label, skip, tagline }: { label: string; skip: strin
           {skip}
         </button>
       </div>
-    </div>
+    </section>
   );
 }
 

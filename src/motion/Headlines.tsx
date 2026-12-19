@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { journey } from "./store";
+import { glueWords } from "./glue";
 import { idleQueue } from "./idle";
 
 /**
@@ -29,12 +30,7 @@ function split(el: HTMLElement, lang: string) {
         const text = child.textContent ?? "";
         const parts = seg ? [...seg.segment(text)].map((s) => s.segment) : text.split(/(\s+)/);
         const frag = document.createDocumentFragment();
-        // Keep punctuation glued to the previous word so it never starts a line alone.
-        const merged: string[] = [];
-        for (const p of parts) {
-          if (merged.length && /^[\p{P}\u3000-\u303F\uFF00-\uFF65]+$/u.test(p)) merged[merged.length - 1] += p;
-          else merged.push(p);
-        }
+        const merged = glueWords(parts);
         for (const p of merged) {
           if (/^\s+$/.test(p)) {
             frag.append(p);

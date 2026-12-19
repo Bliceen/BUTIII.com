@@ -36,6 +36,13 @@
   --text-chapter: clamp(2.4rem, 1.6rem + 3.6vw, 5.2rem);
   --text-hero: clamp(2.8rem, 1.7rem + 5vw, 7rem);
 }
+/* Below 360px (iPhone SE class) the hero steps down a little, so the longest single words of
+   any language (Russian «рассортированная») fit the line. */
+@media (max-width: 359px) {
+  :root {
+    --text-hero: 2.5rem;
+  }
+}
 
 /* ---- Font stacks per script ------------------------------------------------
    Latin/Cyrillic/Vietnamese: Cormorant Garamond italic display + Inter UI.
@@ -824,6 +831,10 @@ html[data-theme="light"] .chrome .chrome-btn {
       padding-inline: max(1.25rem, 4vw);
       gap: 0.5rem;
       mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .chapter[data-kind="hero"] .trust:focus-visible {
+      outline: 2px solid var(--color-gold-soft);
+      outline-offset: 2px;
     }
     .chapter[data-kind="hero"] .trust li {
       flex: none;
@@ -2207,7 +2218,8 @@ html[data-script="kr"] {
   .tl-text {
     grid-area: text;
     max-width: 27rem;
-    opacity: calc(0.28 + 0.72 * var(--k, 1));
+    /* Steps ahead stay readable (WCAG AA at rest): dimmed, never faint. */
+    opacity: calc(0.68 + 0.32 * var(--k, 1));
     translate: 0 calc((1 - var(--k, 1)) * 1.25rem);
   }
   .tl-step[data-side="left"] .tl-text {
@@ -2243,7 +2255,7 @@ html[data-script="kr"] {
     margin-top: 0.75rem;
     font-size: 0.95rem;
     line-height: 1.65;
-    opacity: 0.8;
+    opacity: 0.86;
   }
   @media (max-width: 767px) {
     .tl {
@@ -2655,7 +2667,7 @@ html[data-script="kr"] {
     letter-spacing: 0.16em;
     text-transform: uppercase;
     vertical-align: bottom;
-    color: rgb(237 228 211 / 0.5);
+    color: rgb(237 228 211 / 0.62);
   }
   .gr-table tbody th {
     width: 32%;
@@ -2700,7 +2712,7 @@ html[data-script="kr"] {
   .gr-note {
     width: min(46rem, 100%);
     font-size: 0.75rem;
-    opacity: 0.6;
+    opacity: 0.74;
   }
   @media (max-width: 767px) {
     .gr-table {
@@ -3033,7 +3045,7 @@ html[data-script="kr"] {
   }
   .tr-doc small {
     font-size: 0.72rem;
-    opacity: 0.5;
+    opacity: 0.64;
   }
   .tr-doc::before {
     content: "";
@@ -3515,7 +3527,7 @@ html[data-script="kr"] {
     text-underline-offset: 4px;
   }
   .nx-list li[data-kind="mystery"] .nx-name {
-    opacity: 0.5;
+    opacity: 0.64;
   }
   .nx-tag {
     font-size: 0.66rem;
@@ -3531,7 +3543,7 @@ html[data-script="kr"] {
     font-size: 0.66rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    opacity: 0.45;
+    opacity: 0.62;
   }
 
   /* ---- Notify me ---------------------------------------------------------------- */
@@ -5203,7 +5215,8 @@ html[data-script="kr"] {
   /* A tick by the label once the field holds a valid answer. */
   .qf-field:has(> :is(input, textarea):not([type="date"]):not(:placeholder-shown):valid) > .qf-label::after,
   .qf-field:has(.qf-qty input:valid:not(:placeholder-shown)) > .qf-label::after,
-  .qf-field:has(.cp-trigger:not([data-empty])) > .qf-label::after {
+  /* The quantity field holds the g/kg picker (always set): its tick follows the number alone. */
+  .qf-field:not(:has(.qf-qty)):has(.cp-trigger:not([data-empty])) > .qf-label::after {
     content: "";
     display: inline-block;
     width: 0.32rem;
@@ -5658,7 +5671,7 @@ html[data-script="kr"] {
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     font-variant-numeric: tabular-nums;
-    color: rgb(237 228 211 / 0.5);
+    color: rgb(237 228 211 / 0.62);
   }
 
   /* The accordion. */
@@ -6482,7 +6495,8 @@ html[data-script="kr"] {
 .dots {
   transition: opacity 0.5s var(--ease-soft);
 }
-html[data-footer] .dots {
+/* Over the footer the dots step aside, but come back for a keyboard user tabbing into them. */
+html[data-footer] .dots:not(:focus-within) {
   opacity: 0;
   pointer-events: none;
 }
@@ -6620,5 +6634,45 @@ html[data-theme="light"] .chrome .chrome-btn {
 @media (min-width: 768px) {
   .chapter:has(.scene-fly) .chapter-copy {
     max-width: min(36rem, 40vw);
+  }
+}
+
+/* Phase 12: the full specification fits a 320px phone in every language (long Russian and
+   German values wrap inside their column instead of widening the table). */
+@media (max-width: 767px) {
+  .spec-table {
+    table-layout: fixed;
+  }
+  .spec-table th,
+  .spec-table td {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}
+
+/* Info drawer: CSS slide (was a JS animation library). Same 0.55s curve; fade only for
+   reduced motion. InfoDrawer sets data-shown on the frame after mounting. */
+.info-scrim {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.info-scrim[data-shown] {
+  opacity: 1;
+}
+.info-drawer {
+  translate: 100% 0;
+  transition: translate 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.info-drawer[data-shown] {
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .info-drawer {
+    translate: 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .info-drawer[data-shown] {
+    opacity: 1;
   }
 }

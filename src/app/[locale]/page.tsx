@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { FEATURED } from "@/content/products";
 import { Header } from "@/components/chrome/Header";
 import { Footer } from "@/components/chrome/Footer";
@@ -28,8 +28,8 @@ export default async function Home() {
 
   // Who stands behind the site, and how to reach the sales desk (schema.org, for search engines).
   const org = {
-    "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${SITE}/#org`,
     name: COMPANY.brand,
     legalName: COMPANY.legalName,
     url: SITE,
@@ -52,10 +52,21 @@ export default async function Home() {
       },
     ],
   };
+  // The site itself, in this page's language, published by the organisation above.
+  const locale = await getLocale();
+  const site = {
+    "@type": "WebSite",
+    "@id": `${SITE}/#site`,
+    name: COMPANY.brand,
+    url: SITE,
+    inLanguage: locale,
+    publisher: { "@id": `${SITE}/#org` },
+  };
+  const graph = { "@context": "https://schema.org", "@graph": [org, site] };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }} />
       <SmoothScroll />
       {/* LCP: the first frame of the film as a real <img>, painted before any JS. */}
       <img

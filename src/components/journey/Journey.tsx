@@ -114,7 +114,7 @@ function GradesChapter({ chapter: c, ctx: { t, product } }: { chapter: Chapter; 
       // The whole piece, with a hairline ruler along the host body that draws in while the
       // card holds; clicking the piece opens it in the close-up light-box.
       art: (
-        <a href="#closeup-whole" data-closeup="whole" className="gc-piece" aria-label={t(k("cards.ruler"))} title={t(k("cards.ruler"))}>
+        <a href="#closeup-whole" data-closeup="whole" className="gc-piece" aria-label={`${t(k("cards.ruler"))} · ${spec("length")}`} title={t(k("cards.ruler"))}>
           <Photo id="macro-whole" alt="" sizes="(max-width: 767px) 60vw, 22vw" />
           <span className="gc-ruler" aria-hidden>
             <i />
@@ -878,7 +878,8 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
               {t(k("secondary"))}
             </ScrollLink>
           </div>
-          <ul className="trust mt-6">
+          {/* On phones this row scrolls sideways: focusable so a keyboard can scroll it too. */}
+          <ul className="trust mt-6" tabIndex={0}>
             {["hubs", "wild", "sample", "grade"].map((key) => (
               <li key={key}>{t(k(`trust.${key}`))}</li>
             ))}

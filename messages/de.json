@@ -14,8 +14,8 @@
     "requestQuoteShort": "Angebot",
     "info": "Info",
     "sound": "Ton",
-    "soundOn": "Umgebungston einschalten",
-    "soundOff": "Umgebungston ausschalten",
+    "soundOn": "Ton einschalten",
+    "soundOff": "Ton ausschalten",
     "whatsapp": "BUTIII auf WhatsApp schreiben"
   },
   "locale": {
