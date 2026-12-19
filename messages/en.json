@@ -765,5 +765,10 @@
       "p4": "Product information describes traditional use and physical specification only. It is not a health claim or medical advice.",
       "p5": "You are responsible for import permits, duties and the rules on selling the product in your country."
     }
+  },
+  "error": {
+    "title": "Something went wrong on this page.",
+    "retry": "Try again",
+    "home": "Back to BUTIII"
   }
 }

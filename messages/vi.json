@@ -765,5 +765,10 @@
       "p4": "Thông tin sản phẩm chỉ mô tả công dụng truyền thống và quy cách vật lý, không phải tuyên bố về sức khỏe hay lời khuyên y tế.",
       "p5": "Bạn chịu trách nhiệm về giấy phép nhập khẩu, thuế và các quy định về bán sản phẩm tại nước bạn."
     }
+  },
+  "error": {
+    "title": "Đã xảy ra lỗi trên trang này.",
+    "retry": "Thử lại",
+    "home": "Quay lại BUTIII"
   }
 }

@@ -765,5 +765,10 @@
       "p4": "Produktangaben beschreiben nur die traditionelle Verwendung und die physische Spezifikation. Sie sind keine gesundheitsbezogenen Angaben und kein medizinischer Rat.",
       "p5": "Sie sind für Einfuhrgenehmigungen, Zölle und die Regeln für den Verkauf des Produkts in Ihrem Land verantwortlich."
     }
+  },
+  "error": {
+    "title": "Auf dieser Seite ist etwas schiefgelaufen.",
+    "retry": "Erneut versuchen",
+    "home": "Zurück zu BUTIII"
   }
 }

@@ -138,3 +138,12 @@ test("messages: every locale has the whole quote form, with the same placeholder
     }
   }
 });
+
+test("lead email HTML escapes buyer input and keeps the WhatsApp link", async () => {
+  const { emailHtml } = await import("../src/lib/leads");
+  const html = emailHtml("quote · en", [["company", `<script>alert("x")</script> & Co`], ["notes", "line 1\nline 2"]], "https://wa.me/97798");
+  assert.ok(!html.includes("<script>"));
+  assert.ok(html.includes("&#60;script&#62;") && html.includes("&#38; Co"));
+  assert.ok(html.includes("line 1<br>line 2"));
+  assert.ok(html.includes('href="https://wa.me/97798"'));
+});

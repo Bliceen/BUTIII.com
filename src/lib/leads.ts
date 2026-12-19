@@ -38,18 +38,17 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
         body: JSON.stringify({ source: "butiii.com", secret: process.env.LEADS_WEBHOOK_SECRET ?? "", at, ...lead }),
         signal: AbortSignal.timeout(8000),
       }).then(
-        (r) => r.ok,
-        () => false,
+        (r) => (r.ok || console.error("[leads] webhook refused", r.status), r.ok),
+        (e) => (console.error("[leads] webhook unreachable", String(e?.name ?? e)), false),
       ),
     );
   }
   if (resend && to) {
-    const lines = Object.entries(lead.fields)
-      .filter(([, v]) => v)
-      .map(([k, v]) => `${k}: ${v}`);
+    const rows = Object.entries(lead.fields).filter(([, v]) => v);
     // One tap to answer where the buyer asked to be answered.
     const digits = (lead.fields.phone ?? "").replace(/\D/g, "");
-    if (lead.fields.channel === "whatsapp" && digits.length >= 7) lines.push("", `Reply on WhatsApp: https://wa.me/${digits}`);
+    const wa = lead.fields.channel === "whatsapp" && digits.length >= 7 ? `https://wa.me/${digits}` : "";
+    const head = `${lead.kind} · ${lead.locale} · ${at}`;
     targets.push(
       fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -59,12 +58,17 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
           to: to.split(",").map((s) => s.trim()),
           reply_to: lead.fields.email || undefined,
           subject: subject(lead),
-          text: [`${lead.kind} · ${lead.locale} · ${at}`, "", ...lines].join("\n"),
+          text: [head, "", ...rows.map(([k, v]) => `${k}: ${v}`), ...(wa ? ["", `Reply on WhatsApp: ${wa}`] : [])].join("\n"),
+          html: emailHtml(head, rows, wa),
         }),
         signal: AbortSignal.timeout(8000),
       }).then(
-        (r) => r.ok,
-        () => false,
+        async (r) => {
+          // Status and Resend's own message only: never the key, never the buyer's details.
+          if (!r.ok) console.error("[leads] resend refused", r.status, (await r.text().catch(() => "")).slice(0, 300));
+          return r.ok;
+        },
+        (e) => (console.error("[leads] resend unreachable", String(e?.name ?? e)), false),
       ),
     );
   }
@@ -85,6 +89,18 @@ export function subject({ kind, locale, fields: f }: Lead) {
   if (kind === "notify") return `[BUTIII] Launch sign-up (${locale})`;
   const grade = { aPlus: "A+", a: "A", sample: "Sample" }[f.grade] ?? f.grade;
   return `[BUTIII] Quote ${f.ref} · ${grade} · ${f.quantity} · ${f.country} · ${f.company}`.slice(0, 180);
+}
+
+const esc = (v: string) => v.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+/** The same lead as a plain table, readable in any mail app (Gmail strips <style>, so inline only). */
+export function emailHtml(head: string, rows: [string, string][], wa = "") {
+  const td = "padding:6px 12px;border-bottom:1px solid #e5e2da;vertical-align:top;font:14px/1.45 system-ui,sans-serif";
+  const body = rows
+    .map(([k, v]) => `<tr><th align="left" style="${td};color:#6b6658;font-weight:500;white-space:nowrap">${esc(k)}</th><td style="${td};color:#1e2123">${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
+    .join("");
+  const reply = wa ? `<p style="font:14px system-ui,sans-serif;margin:16px 0 0"><a href="${esc(wa)}" style="color:#8a6a1f">Reply on WhatsApp</a></p>` : "";
+  return `<div style="max-width:640px"><p style="font:12px system-ui,sans-serif;color:#6b6658;margin:0 0 8px">${esc(head)}</p><table cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%">${body}</table>${reply}</div>`;
 }
 
 /** A small per-instance limiter: at most `max` posts per IP per window. */

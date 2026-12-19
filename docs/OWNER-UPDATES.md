@@ -5,7 +5,7 @@ in `src/content/company.ts`) and **what changes on the site** once it is filled 
 is shown as a placeholder on the live site: until you send it, the site simply leaves it out or
 says "coming soon".
 
-_Last updated: Phase 10 (FAQ, footer, legal pages)._
+_Last updated: Phase 13 (launch). The launch steps themselves are in `docs/setup/LAUNCH-CHECKLIST.md`._
 
 ## Needed before launch
 
@@ -13,7 +13,7 @@ _Last updated: Phase 10 (FAQ, footer, legal pages)._
 |---|------|---------------|-----------------------------|
 | 1 | **Company registration number** (OCR Nepal) | `COMPANY.registrationNo` | Shown under the company name in the footer, and added to the search-engine company data. |
 | 2 | **Lawyer review of the privacy notice and terms** | `src/content/legal.ts` | Both pages are drafts written from your facts. A lawyer should check them against Nepal's Privacy Act 2075 and the rules of your main markets (China PIPL, Vietnam Decree 13/2023, and EU/UK GDPR if you sell there). Proposals to confirm: governing law (Nepal, Kathmandu courts), liability limited to the order price, claims reported "promptly" (or a fixed number of days). |
-| 3 | **Resend for butiii.com** | Vercel environment variables | Quote and launch requests are emailed straight to your inbox. Step-by-step guide in the launch phase (`docs/setup/LEADS-SETUP.md`). |
+| 3 | **Resend for butiii.com** (or the Google Sheet) | Vercel environment variables | Quote and launch requests are emailed straight to your inbox as a readable table, with Reply going to the buyer. Step by step, including the DNS records: `docs/setup/RESEND-SETUP.md`. |
 | 4 | **Documents you can provide for every lot** | `products.yarsa.chapters.trust.docs` | Confirm each document on the Trust chapter list (you said "equipped with most"); anything you cannot provide every time is removed. |
 | 5 | **Draft specification values** | `products.yarsa.specs` | Pieces/kg, length, colour, broken %, moisture are shown as "approximate, confirmed per lot" until you confirm them. |
 

@@ -61,7 +61,8 @@ Each email's **Reply** goes straight to the buyer's address. Quote emails are ti
 `[BUTIII] Quote BQ-261219-K7QD · A+ · 100 g · HK · Harbour Herbs Ltd`, and when the buyer asked for an
 answer on WhatsApp the email ends with a one-tap `wa.me` link to their number.
 
-The full Resend walkthrough for butiii.com (DNS records, sender address, test) comes in the launch phase.
+The full walkthrough for butiii.com (DNS records, sender address, test, troubleshooting) is in
+[RESEND-SETUP.md](RESEND-SETUP.md).
 
 ## Good to know
 - These variables are secrets on Vercel's servers; they never reach visitors' browsers or this repository.

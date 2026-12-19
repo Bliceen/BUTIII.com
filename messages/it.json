@@ -765,5 +765,10 @@
       "p4": "Le informazioni sul prodotto descrivono solo l’uso tradizionale e la specifica fisica. Non sono indicazioni sulla salute né consigli medici.",
       "p5": "Sei responsabile di permessi di importazione, dazi e regole di vendita del prodotto nel tuo paese."
     }
+  },
+  "error": {
+    "title": "Si è verificato un problema in questa pagina.",
+    "retry": "Riprova",
+    "home": "Torna a BUTIII"
   }
 }

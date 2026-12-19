@@ -765,5 +765,10 @@
       "p4": "Les informations produit décrivent uniquement l’usage traditionnel et la spécification physique. Elles ne constituent ni une allégation de santé ni un avis médical.",
       "p5": "Vous êtes responsable des autorisations d’importation, des droits et des règles de vente du produit dans votre pays."
     }
+  },
+  "error": {
+    "title": "Un problème est survenu sur cette page.",
+    "retry": "Réessayer",
+    "home": "Retour à BUTIII"
   }
 }
