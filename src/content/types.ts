@@ -222,6 +222,12 @@ export type LockedProduct = ProductBase & {
   reveal: "hint" | "mystery";
   /** Outline drawn on a hint card, until real teaser art exists. */
   outline?: "bud";
+  /**
+   * Launch week: the hint card unlocks once as the section arrives (lock opens, the veil lifts,
+   * the outline fills with colour, "Coming soon"). The species stays hidden until it is live.
+   * Preview it without setting this by adding #unveil to the page URL.
+   */
+  unveil?: boolean;
   /** Optional silhouette image (public path) once the owner supplies one. */
   silhouette?: string;
 };

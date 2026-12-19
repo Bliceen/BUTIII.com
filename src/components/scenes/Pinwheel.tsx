@@ -14,6 +14,8 @@ export type WheelCard = {
   kind: "live" | "hint" | "mystery";
   /** Live products: their picture. */
   art?: ReactNode;
+  /** Hint cards: unlock once on arrival (owner's launch switch). */
+  unveil?: boolean;
 };
 
 /** Degrees per second the wheel drifts at rest. */
@@ -46,7 +48,7 @@ function camera(p: number) {
  * content. Clicking a locked vane pre-selects it in the notify form; the live one goes to its
  * story. Without JS: the same wheel, drawn still. Reduced motion: still until dragged.
  */
-export function Pinwheel({ cards, live }: { cards: WheelCard[]; live: string }) {
+export function Pinwheel({ cards, live, unveiled }: { cards: WheelCard[]; live: string; unveiled: string }) {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -68,6 +70,7 @@ export function Pinwheel({ cards, live }: { cards: WheelCard[]; live: string }) 
     let raf = 0;
     let last = performance.now();
     let visible = false;
+    let unveilTimer = 0;
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
@@ -82,9 +85,13 @@ export function Pinwheel({ cards, live }: { cards: WheelCard[]; live: string }) 
     };
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible && !st.arrived && !still) {
+      if (visible && !st.arrived) {
         st.arrived = true;
-        st.vel = ARRIVE;
+        if (!still) st.vel = ARRIVE;
+        // The unlock plays once the turn-in has settled (at once with reduced motion).
+        const preview = location.hash === "#unveil";
+        const vanes = [...el.querySelectorAll<HTMLElement>('.pw-vane[data-vane="hint"]')].filter((v) => preview || v.dataset.unveil !== undefined);
+        if (vanes.length) unveilTimer = window.setTimeout(() => vanes.forEach((v) => v.setAttribute("data-open", "")), still ? 0 : 1500);
       }
       if (visible && !raf) {
         last = performance.now();
@@ -136,6 +143,7 @@ export function Pinwheel({ cards, live }: { cards: WheelCard[]; live: string }) 
 
     return () => {
       cancelAnimationFrame(raf);
+      clearTimeout(unveilTimer);
       io.disconnect();
       stage.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
@@ -154,14 +162,32 @@ export function Pinwheel({ cards, live }: { cards: WheelCard[]; live: string }) 
         <div className="pw-cam">
           <div className="pw-wheel">
             {cards.map((c, k) => (
-              <div key={c.id} className="pw-vane" data-vane={c.kind} style={{ "--a": `${(360 / n) * k}deg` } as CSSProperties}>
+              <div
+                key={c.id}
+                className="pw-vane"
+                data-vane={c.kind}
+                data-unveil={c.unveil ? "" : undefined}
+                style={{ "--a": `${(360 / n) * k}deg` } as CSSProperties}
+              >
                 <div className="pw-face" data-kind={c.kind}>
-                  <div className="pw-art">{c.kind === "live" ? c.art : c.kind === "hint" ? <BudOutline /> : <Unknown no={c.no} />}</div>
+                  <div className="pw-art">
+                    {c.kind === "live" ? (
+                      c.art
+                    ) : c.kind === "hint" ? (
+                      <>
+                        <BudOutline />
+                        <BudColour />
+                      </>
+                    ) : (
+                      <Unknown no={c.no} />
+                    )}
+                  </div>
                   <div className="pw-top">
                     <span className="pw-no">{c.no}</span>
                     <span className="pw-tag">
                       {c.kind !== "live" && <Lock />}
-                      {c.tag}
+                      <span className="pw-tag-text">{c.tag}</span>
+                      {c.kind === "hint" && <span className="pw-tag-open">{unveiled}</span>}
                     </span>
                   </div>
                   <p className="pw-name display">{c.name}</p>
@@ -180,9 +206,10 @@ export function Pinwheel({ cards, live }: { cards: WheelCard[]; live: string }) 
 
 function Lock() {
   return (
-    <svg className="pw-lock" viewBox="0 0 12 14" fill="none" aria-hidden>
-      <rect x="1" y="6" width="10" height="7" rx="1.2" stroke="currentColor" />
-      <path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" />
+    <svg className="pw-lock" viewBox="0 0 12 15" fill="none" aria-hidden>
+      <rect x="1" y="7" width="10" height="7" rx="1.2" stroke="currentColor" />
+      {/* The shackle lifts and swings open when the card unlocks. */}
+      <path className="pw-shackle" d="M3.5 7V5.2a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" />
     </svg>
   );
 }
@@ -211,6 +238,33 @@ function BudOutline() {
         <path d="M60 92 C59 112 61 132 58 160" />
         <path d="M59 122 C46 114 34 116 26 124 C38 130 50 129 59 122 Z" opacity={0.7} />
         <path d="M60 136 C72 128 86 130 94 138 C82 144 70 143 60 136 Z" opacity={0.7} />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * The same bud, in colour, behind a circular reveal: a golden cone of florets with a darker
+ * tip, a green stalk and leaves. Hidden until the card unlocks.
+ */
+function BudColour() {
+  return (
+    <svg className="pw-bud pw-bud-colour" viewBox="0 0 120 170" aria-hidden>
+      <defs>
+        <linearGradient id="pw-head" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#e9b93f" />
+          <stop offset="0.62" stopColor="#d99a2b" />
+          <stop offset="1" stopColor="#8e3a1f" />
+        </linearGradient>
+      </defs>
+      <g strokeLinecap="round" vectorEffect="non-scaling-stroke">
+        <path d="M60 92 C59 112 61 132 58 160" stroke="#6f8a4a" strokeWidth="1.6" fill="none" />
+        <path d="M59 122 C46 114 34 116 26 124 C38 130 50 129 59 122 Z" fill="#4c6a35" opacity="0.85" />
+        <path d="M60 136 C72 128 86 130 94 138 C82 144 70 143 60 136 Z" fill="#4c6a35" opacity="0.85" />
+        <path d="M60 28 C78 30 86 52 82 70 C79 84 70 92 60 92 C50 92 41 84 38 70 C34 52 42 30 60 28 Z" fill="url(#pw-head)" stroke="#f3d27a" strokeWidth="0.8" />
+        {[40, 50, 60, 70, 80].map((y, i) => (
+          <path key={y} d={`M${44 + i * 0.4} ${y} Q60 ${y + 5} ${76 - i * 0.4} ${y}`} stroke="#fff3c4" strokeOpacity="0.45" strokeWidth="0.8" strokeDasharray="1.5 3" fill="none" />
+        ))}
       </g>
     </svg>
   );

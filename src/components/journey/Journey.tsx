@@ -410,6 +410,7 @@ function NextChapter({ chapter: c, ctx: { t, root, product, locale } }: { chapte
         name: p.reveal === "hint" ? root(`${p.messages}.name`) : r("upcoming"),
         tag: r("locked"),
         kind: p.reveal,
+        unveil: p.unveil,
       }),
     ),
   ];
@@ -425,7 +426,7 @@ function NextChapter({ chapter: c, ctx: { t, root, product, locale } }: { chapte
       aria-labelledby={`${c.id}-title`}
       className="chapter chapter-flow nx relative"
     >
-      <Pinwheel cards={cards} live={story} />
+      <Pinwheel cards={cards} live={story} unveiled={r("unveiled")} />
       <div className="nx-inner px-[max(1.25rem,4vw)]">
         <div data-copy className="chapter-copy nx-copy">
           <div className="scrim" aria-hidden />
@@ -444,7 +445,9 @@ function NextChapter({ chapter: c, ctx: { t, root, product, locale } }: { chapte
                 ) : (
                   <span className="nx-name">{card.kind === "hint" ? card.name : `${r("number").replace("{n}", card.no)}`}</span>
                 )}
-                <span className="nx-tag">{card.kind === "hint" ? r("codeName") : card.kind === "mystery" ? r("upcoming") : card.tag}</span>
+                <span className="nx-tag">
+                  {card.kind === "hint" ? (card.unveil ? r("unveiled") : r("codeName")) : card.kind === "mystery" ? r("upcoming") : card.tag}
+                </span>
               </li>
             ))}
           </ol>

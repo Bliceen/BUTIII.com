@@ -511,6 +511,7 @@
     "invalid": "Please check the email address.",
     "failed": "That did not go through. Please try again in a moment.",
     "unavailable": "Sign-ups open shortly. Please try again later, or request a quote below.",
-    "drag": "Drag to turn"
+    "drag": "Drag to turn",
+    "unveiled": "Coming soon"
   }
 }

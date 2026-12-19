@@ -511,6 +511,7 @@
     "invalid": "Vui lòng kiểm tra địa chỉ email.",
     "failed": "Chưa gửi được. Vui lòng thử lại sau giây lát.",
     "unavailable": "Đăng ký sắp mở. Vui lòng thử lại sau, hoặc yêu cầu báo giá bên dưới.",
-    "drag": "Kéo để xoay"
+    "drag": "Kéo để xoay",
+    "unveiled": "Sắp ra mắt"
   }
 }

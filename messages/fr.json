@@ -511,6 +511,7 @@
     "invalid": "Veuillez vérifier l’adresse e-mail.",
     "failed": "L’envoi a échoué. Veuillez réessayer dans un instant.",
     "unavailable": "Les inscriptions ouvrent bientôt. Réessayez plus tard, ou demandez un devis ci-dessous.",
-    "drag": "Faites glisser pour tourner"
+    "drag": "Faites glisser pour tourner",
+    "unveiled": "Bientôt dévoilé"
   }
 }
