@@ -12,7 +12,7 @@ import { AnatomyScene } from "@/components/scenes/AnatomyScene";
 import { ArcScene } from "@/components/scenes/ArcScene";
 import { ProcessTimeline } from "@/components/scenes/ProcessTimeline";
 import { GradeCarousel, type GradeCard } from "@/components/scenes/GradeCarousel";
-import { Photo } from "@/components/scenes/Photo";
+import { CutPiece, Photo } from "@/components/scenes/Photo";
 import { DocFan, type Doc } from "@/components/scenes/DocFan";
 import { CountUp } from "@/components/scenes/CountUp";
 import { Pinwheel, type WheelCard } from "@/components/scenes/Pinwheel";
@@ -115,7 +115,7 @@ function GradesChapter({ chapter: c, ctx: { t, product } }: { chapter: Chapter; 
       // card holds; clicking the piece opens it in the close-up light-box.
       art: (
         <a href="#closeup-whole" data-closeup="whole" className="gc-piece" aria-label={`${t(k("cards.ruler"))} · ${spec("length")}`} title={t(k("cards.ruler"))}>
-          <Photo id="macro-whole" alt="" sizes="(max-width: 767px) 60vw, 22vw" />
+          <CutPiece sizes="(max-width: 767px) 60vw, 22vw" />
           <span className="gc-ruler" aria-hidden>
             <i />
             <b>{spec("length")}</b>
@@ -567,7 +567,7 @@ function NextChapter({ chapter: c, ctx: { t, root, product, locale } }: { chapte
       name: t("name").replace(/\s*[（(][^）)]*[）)]\s*$/, ""),
       tag: r("live"),
       kind: "live",
-      art: <Photo id="macro-whole" alt="" sizes="(max-width: 767px) 40vw, 16vw" />,
+      art: <CutPiece sizes="(max-width: 767px) 40vw, 16vw" />,
     },
     ...LOCKED_PRODUCTS.map(
       (p): WheelCard => ({

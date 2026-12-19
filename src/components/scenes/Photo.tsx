@@ -41,3 +41,27 @@ export function Photo({
     </picture>
   );
 }
+
+/**
+ * The whole piece cut out of its backdrop (transparent; scripts/key-stage.py), for cards whose
+ * face is not the stage colour. Blending the regular photo in with mix-blend-mode fails inside
+ * 3D-transformed cards on iOS Safari, which left a dark box around the piece.
+ */
+export function CutPiece({ sizes }: { sizes: string }) {
+  const set = (ext: string) => [640, 1024].map((w) => `/photos/macro-whole-cut-${w}.${ext} ${w}w`).join(", ");
+  return (
+    <picture>
+      <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
+      <img
+        src="/photos/macro-whole-cut-1024.webp"
+        srcSet={set("webp")}
+        sizes={sizes}
+        width={1024}
+        height={651}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  );
+}

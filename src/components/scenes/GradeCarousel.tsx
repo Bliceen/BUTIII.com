@@ -82,9 +82,14 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
         // draws it ~1.25x, and the header takes the top 7rem.
         // Read from the section's inline style: no style recalculation, unlike getComputedStyle.
         const band = parseFloat(track.closest<HTMLElement>("section")?.style.getPropertyValue("--band") ?? "") || viewport().h * 0.45;
-        cardW = Math.max(200, Math.min(W * 0.74, 290, (band - 112) * 1.2));
-      } else cardW = Math.min(Math.max(W * 0.31, 340), 540);
-      cardH = cardW / 1.586;
+        // A taller card than on desktop (5:4, not a bank card): the name, two lines of text,
+        // the facts and the flag stack under the header without riding up into it.
+        cardW = Math.max(200, Math.min(W * 0.78, 310, band - 112));
+        cardH = cardW / 1.25;
+      } else {
+        cardW = Math.min(Math.max(W * 0.31, 340), 540);
+        cardH = cardW / 1.586;
+      }
       R = cardH * 1.75;
       el.style.setProperty("--gc-w", `${cardW.toFixed(1)}px`);
       el.style.setProperty("--gc-h", `${cardH.toFixed(1)}px`);
