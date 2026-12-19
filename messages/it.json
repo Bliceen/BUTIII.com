@@ -15,7 +15,8 @@
     "info": "Info",
     "sound": "Audio",
     "soundOn": "Attiva l’audio ambientale",
-    "soundOff": "Disattiva l’audio ambientale"
+    "soundOff": "Disattiva l’audio ambientale",
+    "whatsapp": "Scrivi a BUTIII su WhatsApp"
   },
   "locale": {
     "label": "Lingua",
@@ -53,7 +54,13 @@
       "moq": "Ordine minimo",
       "moqValue": "5 g, come campione a pagamento"
     },
-    "disclaimer": "BUTIII fornisce materia prima vegetale destinata al commercio. Le descrizioni riguardano esclusivamente l’uso tradizionale e le caratteristiche fisiche e non costituiscono indicazioni sulla salute."
+    "disclaimer": "BUTIII fornisce materia prima vegetale destinata al commercio. Le descrizioni riguardano esclusivamente l’uso tradizionale e le caratteristiche fisiche e non costituiscono indicazioni sulla salute.",
+    "contact": {
+      "title": "Contatti",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    }
   },
   "footer": {
     "tagline": "Tesori dell’Himalaya",
@@ -404,7 +411,7 @@
           "nav": "Richiedi un preventivo",
           "label": "Richiedi un preventivo",
           "title": "Diteci di cosa avete bisogno.",
-          "body": "Indicate azienda, mercato, qualità e volume: risponderemo con un preventivo scritto.",
+          "body": "Indicaci azienda, mercato, qualità e volume. Rispondiamo con un preventivo scritto entro due giorni lavorativi.",
           "intent": {
             "label": "La tua richiesta riguarda",
             "clear": "Cancella selezione",
@@ -513,5 +520,120 @@
     "unavailable": "Le iscrizioni apriranno a breve. Riprova più tardi o richiedi un preventivo qui sotto.",
     "drag": "Trascina per ruotare",
     "unveiled": "Presto svelato"
+  },
+  "rfq": {
+    "sheet": "Richiesta di preventivo",
+    "optional": "facoltativo",
+    "stepOf": "Passo {n} di {total}",
+    "steps": {
+      "product": "Prodotto",
+      "delivery": "Consegna",
+      "contact": "Contatti",
+      "review": "Riepilogo"
+    },
+    "grade": "Qualità",
+    "sampleNote": "Campione a pagamento",
+    "quantity": "Quantità",
+    "unit": "Unità",
+    "qtyHint": "Ordine minimo: 5 g, come campione a pagamento.",
+    "qtyMin": "L’ordine minimo è di 5 g.",
+    "quick": "Quantità rapide",
+    "extras": "Inviatemi anche",
+    "extraNames": {
+      "packing": "Opzioni di imballaggio ed etichettatura",
+      "documents": "I documenti per il mio mercato"
+    },
+    "country": "Paese o regione di destinazione",
+    "choose": "Scegli…",
+    "mainMarkets": "Mercati principali",
+    "allRegions": "Tutti i paesi e le regioni",
+    "city": "Città o aeroporto",
+    "incoterm": "Incoterm",
+    "advise": "Non so, consigliatemi",
+    "incotermHint": "Incoterms® 2020. Se non sei sicuro, ne proporremo uno con il preventivo.",
+    "needBy": "Necessario entro",
+    "needByHint": "Consegna prevista: 7 giorni dalla conferma d’ordine.",
+    "name": "Il tuo nome",
+    "company": "Azienda",
+    "email": "Email di lavoro",
+    "emailPlaceholder": "nome@azienda.com",
+    "phone": "Telefono, WhatsApp o ID WeChat",
+    "phoneNeeded": "Per risponderti su {channel}.",
+    "channel": "Rispondetemi via",
+    "channels": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    },
+    "web": "Sito web aziendale",
+    "message": "Altro?",
+    "messagePlaceholder": "Imballaggio, etichettatura, documenti, tempi…",
+    "back": "Indietro",
+    "next": "Continua",
+    "submit": "Invia richiesta",
+    "sending": "Invio della richiesta…",
+    "sent": "Richiesta inviata",
+    "reviewTitle": "Controlla e invia",
+    "edit": "Modifica richiesta",
+    "privacy": "Usiamo questi dati solo per rispondere a questa richiesta.",
+    "invalid": "Controlla i campi evidenziati.",
+    "ok": {
+      "title": "Grazie. Abbiamo ricevuto la tua richiesta.",
+      "body": "Risponderemo con un preventivo scritto entro {days} giorni lavorativi, a {email}.",
+      "bodyChat": "Risponderemo con un preventivo scritto entro {days} giorni lavorativi, su {channel}.",
+      "ref": "Riferimento",
+      "next": "Cosa succede ora",
+      "steps": {
+        "check": "Confrontiamo i lotti disponibili con qualità, quantità e mercato richiesti.",
+        "quote": "Ricevi un preventivo scritto entro {days} giorni lavorativi: prezzo, imballaggio, spedizione e documenti.",
+        "ship": "Alla conferma: pagamento anticipato del {pct}%, consegna prevista entro {days} giorni."
+      },
+      "faster": "Preferisci la chat? Invia la stessa richiesta:",
+      "again": "Nuova richiesta"
+    },
+    "direct": {
+      "title": "La tua richiesta è pronta da inviare.",
+      "body": "La nostra casella online apre a breve. Invia la richiesta direttamente con un tocco; il testo è già scritto."
+    },
+    "failed": {
+      "title": "Invio non riuscito.",
+      "body": "La connessione si è interrotta prima che la richiesta arrivasse. Riprova o inviala direttamente; il testo è già scritto.",
+      "retry": "Riprova"
+    },
+    "noJs": {
+      "ok": "Grazie. Abbiamo ricevuto la tua richiesta. Risponderemo con un preventivo scritto entro 2 giorni lavorativi.",
+      "invalid": "Mancano alcuni dati. Controlla il modulo e invialo di nuovo.",
+      "direct": "Al momento non è stato possibile inoltrare la richiesta. Scrivici direttamente via email, WhatsApp o WeChat."
+    },
+    "msg": {
+      "hello": "Buongiorno BUTIII, vorrei un preventivo.",
+      "subject": "Richiesta di preventivo"
+    },
+    "terms": {
+      "moq": "Ordine minimo",
+      "moqValue": "{g} g, campione a pagamento",
+      "payment": "Pagamento",
+      "paymentValue": "{pct}% anticipato",
+      "lead": "Consegna prevista",
+      "leadValue": "{days} giorni dalla conferma d’ordine",
+      "reply": "Risposta",
+      "replyValue": "Preventivo scritto entro {days} giorni lavorativi"
+    },
+    "contact": {
+      "title": "Contattaci direttamente",
+      "body": "Preferisci scrivere tu? Raggiungi BUTIII sul canale che usi.",
+      "company": "BUTIII è un marchio di {company}, {country}.",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat",
+      "wechatId": "ID WeChat",
+      "copyId": "Copia ID WeChat",
+      "wechatHow": "Su WeChat aggiungici con questo numero, poi incolla la tua richiesta.",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "copyRequest": "Copia richiesta",
+      "openWechat": "Apri WeChat",
+      "scan": "Scansiona per chattare su WhatsApp"
+    }
   }
 }

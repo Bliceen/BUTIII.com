@@ -15,7 +15,8 @@
     "info": "情報",
     "sound": "サウンド",
     "soundOn": "環境音をオンにする",
-    "soundOff": "環境音をオフにする"
+    "soundOff": "環境音をオフにする",
+    "whatsapp": "WhatsApp で BUTIII に連絡"
   },
   "locale": {
     "label": "言語",
@@ -53,7 +54,13 @@
       "moq": "最小注文量",
       "moqValue": "5g（有償サンプル）"
     },
-    "disclaimer": "BUTIIIは取引用の植物原料を供給しています。製品の説明は伝統的な用いられ方と物理的な仕様に関するものであり、健康効果を示すものではありません。"
+    "disclaimer": "BUTIIIは取引用の植物原料を供給しています。製品の説明は伝統的な用いられ方と物理的な仕様に関するものであり、健康効果を示すものではありません。",
+    "contact": {
+      "title": "連絡先",
+      "email": "メール",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    }
   },
   "footer": {
     "tagline": "ヒマラヤの至宝",
@@ -404,7 +411,7 @@
           "nav": "見積もり依頼",
           "label": "見積もりを依頼",
           "title": "ご要望をお聞かせください。",
-          "body": "会社名、市場、グレード、数量をお知らせいただければ、書面でお見積もりをお送りします。",
+          "body": "会社名、市場、グレード、数量をお知らせください。2 営業日以内に書面でお見積もりをお送りします。",
           "intent": {
             "label": "ご関心の項目",
             "clear": "選択を解除",
@@ -513,5 +520,120 @@
     "unavailable": "登録は近日開始します。後ほどお試しいただくか、下の見積もり依頼をご利用ください。",
     "drag": "ドラッグで回転",
     "unveiled": "まもなく公開"
+  },
+  "rfq": {
+    "sheet": "見積依頼書",
+    "optional": "任意",
+    "stepOf": "ステップ {n}/{total}",
+    "steps": {
+      "product": "製品",
+      "delivery": "配送",
+      "contact": "連絡先",
+      "review": "確認"
+    },
+    "grade": "グレード",
+    "sampleNote": "有料サンプル",
+    "quantity": "数量",
+    "unit": "単位",
+    "qtyHint": "最小注文量：5 g（有料サンプル）。",
+    "qtyMin": "最小注文量は 5 g です。",
+    "quick": "よく使う数量",
+    "extras": "あわせて希望する資料",
+    "extraNames": {
+      "packing": "梱包・ラベルの選択肢",
+      "documents": "自国市場で必要な書類"
+    },
+    "country": "仕向国・地域",
+    "choose": "選択してください…",
+    "mainMarkets": "主要市場",
+    "allRegions": "すべての国と地域",
+    "city": "都市または空港",
+    "incoterm": "インコタームズ",
+    "advise": "わからない（提案を希望）",
+    "incotermHint": "インコタームズ® 2020。不明な場合は見積もりでご提案します。",
+    "needBy": "希望納期",
+    "needByHint": "目標納期：ご注文確定から 7 日。",
+    "name": "お名前",
+    "company": "会社名",
+    "email": "勤務先メールアドレス",
+    "emailPlaceholder": "name@company.com",
+    "phone": "電話・WhatsApp・WeChat ID",
+    "phoneNeeded": "{channel}で返信するために必要です。",
+    "channel": "返信方法",
+    "channels": {
+      "email": "メール",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    },
+    "web": "会社のウェブサイト",
+    "message": "その他のご要望",
+    "messagePlaceholder": "梱包、ラベル、書類、時期など…",
+    "back": "戻る",
+    "next": "次へ",
+    "submit": "依頼を送信",
+    "sending": "送信しています…",
+    "sent": "送信しました",
+    "reviewTitle": "確認して送信",
+    "edit": "内容を修正",
+    "privacy": "いただいた情報は本件へのご回答にのみ使用します。",
+    "invalid": "表示された項目をご確認ください。",
+    "ok": {
+      "title": "ありがとうございます。ご依頼を承りました。",
+      "body": "{days} 営業日以内に、{email} 宛てに書面でお見積もりをお送りします。",
+      "bodyChat": "{days} 営業日以内に、{channel}で書面のお見積もりをお送りします。",
+      "ref": "参照番号",
+      "next": "今後の流れ",
+      "steps": {
+        "check": "ご希望のグレード・数量・市場に合わせて在庫ロットを確認します。",
+        "quote": "{days} 営業日以内に書面のお見積もり（価格・梱包・輸送・書類）をお送りします。",
+        "ship": "ご注文確定後：{pct}% 前払い、{days} 日以内の納品を目標とします。"
+      },
+      "faster": "チャットがご希望ですか？同じ内容を送る：",
+      "again": "新しい依頼"
+    },
+    "direct": {
+      "title": "ご依頼の準備ができました。",
+      "body": "オンライン受付は近日開始します。下のボタンから直接お送りください。内容は入力済みです。"
+    },
+    "failed": {
+      "title": "送信できませんでした。",
+      "body": "ご依頼が届く前に接続が切れました。もう一度お試しいただくか、直接お送りください。内容は入力済みです。",
+      "retry": "再試行"
+    },
+    "noJs": {
+      "ok": "ありがとうございます。ご依頼を承りました。2 営業日以内に書面でお見積もりをお送りします。",
+      "invalid": "入力漏れがあります。フォームをご確認のうえ再送信してください。",
+      "direct": "ただいまご依頼を転送できませんでした。メール、WhatsApp、WeChat で直接ご連絡ください。"
+    },
+    "msg": {
+      "hello": "BUTIII ご担当者様、見積もりをお願いします。",
+      "subject": "見積依頼"
+    },
+    "terms": {
+      "moq": "最小注文量",
+      "moqValue": "{g} g（有料サンプル）",
+      "payment": "お支払い",
+      "paymentValue": "{pct}% 前払い",
+      "lead": "目標納期",
+      "leadValue": "ご注文確定から {days} 日",
+      "reply": "ご回答",
+      "replyValue": "{days} 営業日以内に書面でお見積もり"
+    },
+    "contact": {
+      "title": "直接のお問い合わせ",
+      "body": "ご自身で書きたい方は、普段お使いの方法で BUTIII までご連絡ください。",
+      "company": "BUTIII は {company}（{country}）のブランドです。",
+      "email": "メール",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat",
+      "wechatId": "WeChat ID",
+      "copyId": "WeChat ID をコピー",
+      "wechatHow": "WeChat でこの番号から追加し、依頼内容を貼り付けてください。",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "copyRequest": "依頼内容をコピー",
+      "openWechat": "WeChat を開く",
+      "scan": "QR を読み取って WhatsApp でチャット"
+    }
   }
 }

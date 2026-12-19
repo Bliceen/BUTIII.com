@@ -13,6 +13,8 @@ import { Atmosphere } from "@/motion/Atmosphere";
 import { Headlines } from "@/motion/Headlines";
 import { PhotoWarmup } from "@/motion/PhotoWarmup";
 import { Preloader } from "@/components/loader/Preloader";
+import { COMPANY } from "@/content/company";
+import { SITE } from "@/lib/site";
 
 export default async function Home() {
   const product = FEATURED;
@@ -23,8 +25,29 @@ export default async function Home() {
     .filter((c) => !c.hideInNav)
     .map((c) => ({ id: c.id, label: t(`chapters.${c.id}.nav`) }));
 
+  // Who stands behind the site, and how to reach the sales desk (schema.org, for search engines).
+  const org = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: COMPANY.brand,
+    legalName: COMPANY.legalName,
+    url: SITE,
+    logo: `${SITE}/brand/lockup-gold.webp`,
+    email: COMPANY.email,
+    address: { "@type": "PostalAddress", addressCountry: COMPANY.country },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: COMPANY.email,
+        telephone: `+${COMPANY.phoneDigits}`,
+      },
+    ],
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org).replace(/</g, "\\u003c") }} />
       <SmoothScroll />
       {/* LCP: the first frame of the film as a real <img>, painted before any JS. */}
       <img

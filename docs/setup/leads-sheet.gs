@@ -49,7 +49,10 @@ function doPost(e) {
       MailApp.sendEmail({
         to: to,
         replyTo: f.email || "",
-        subject: "[BUTIII] " + (data.kind === "quote" ? "Quote request" : "Launch sign-up") + " (" + data.locale + ")",
+        subject:
+          data.kind === "quote"
+            ? ["[BUTIII] Quote " + (f.ref || ""), f.grade === "aPlus" ? "A+" : f.grade, f.quantity, f.country, f.company].join(" · ")
+            : "[BUTIII] Launch sign-up (" + data.locale + ")",
         body: body,
       });
     }

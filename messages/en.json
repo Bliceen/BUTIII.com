@@ -15,7 +15,8 @@
     "info": "Info",
     "sound": "Sound",
     "soundOn": "Turn ambient sound on",
-    "soundOff": "Turn ambient sound off"
+    "soundOff": "Turn ambient sound off",
+    "whatsapp": "Chat with BUTIII on WhatsApp"
   },
   "locale": {
     "label": "Language",
@@ -53,7 +54,13 @@
       "moq": "Minimum order",
       "moqValue": "5 g, as a paid sample"
     },
-    "disclaimer": "BUTIII supplies raw botanical material for trade. Descriptions reflect traditional use and physical specification only, and are not health claims."
+    "disclaimer": "BUTIII supplies raw botanical material for trade. Descriptions reflect traditional use and physical specification only, and are not health claims.",
+    "contact": {
+      "title": "Contact",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    }
   },
   "footer": {
     "tagline": "Himalayan Treasures",
@@ -404,7 +411,7 @@
           "nav": "Request a quote",
           "label": "Request a quote",
           "title": "Tell us what you need.",
-          "body": "Share your company, market, grade and volume, and we will reply with a written quotation.",
+          "body": "Share your company, market, grade and volume. We reply with a written quotation within two business days.",
           "intent": {
             "label": "You are asking about",
             "clear": "Clear selection",
@@ -513,5 +520,120 @@
     "unavailable": "Sign-ups open shortly. Please try again later, or request a quote below.",
     "drag": "Drag to turn",
     "unveiled": "Coming soon"
+  },
+  "rfq": {
+    "sheet": "Request for quotation",
+    "optional": "optional",
+    "stepOf": "Step {n} of {total}",
+    "steps": {
+      "product": "Product",
+      "delivery": "Delivery",
+      "contact": "Contact",
+      "review": "Review"
+    },
+    "grade": "Grade",
+    "sampleNote": "Paid sample",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "qtyHint": "Minimum order: 5 g, as a paid sample.",
+    "qtyMin": "The minimum order is 5 g.",
+    "quick": "Quick amounts",
+    "extras": "Also send me",
+    "extraNames": {
+      "packing": "Packing and labelling options",
+      "documents": "The documents for my market"
+    },
+    "country": "Destination country or region",
+    "choose": "Choose…",
+    "mainMarkets": "Main markets",
+    "allRegions": "All countries and regions",
+    "city": "City or airport",
+    "incoterm": "Incoterm",
+    "advise": "Not sure, please advise",
+    "incotermHint": "Incoterms® 2020. If unsure, we will suggest one with the quotation.",
+    "needBy": "Needed by",
+    "needByHint": "Target delivery: 7 days from order confirmation.",
+    "name": "Your name",
+    "company": "Company",
+    "email": "Work email",
+    "emailPlaceholder": "name@company.com",
+    "phone": "Phone, WhatsApp or WeChat ID",
+    "phoneNeeded": "So we can reply on {channel}.",
+    "channel": "Reply to me by",
+    "channels": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    },
+    "web": "Company website",
+    "message": "Anything else?",
+    "messagePlaceholder": "Packing, labelling, documents, timing…",
+    "back": "Back",
+    "next": "Continue",
+    "submit": "Send request",
+    "sending": "Sending your request…",
+    "sent": "Request sent",
+    "reviewTitle": "Check and send",
+    "edit": "Edit request",
+    "privacy": "We use these details only to answer this request.",
+    "invalid": "Please check the highlighted fields.",
+    "ok": {
+      "title": "Thank you. Your request is in.",
+      "body": "We will reply with a written quotation within {days} business days, to {email}.",
+      "bodyChat": "We will reply with a written quotation within {days} business days, on {channel}.",
+      "ref": "Reference",
+      "next": "What happens next",
+      "steps": {
+        "check": "We check current lots against your grade, quantity and market.",
+        "quote": "You receive a written quotation within {days} business days: price, packing, shipping and documents.",
+        "ship": "On confirmation: {pct}% advance payment, target delivery within {days} days."
+      },
+      "faster": "Prefer chat? Send the same request:",
+      "again": "New request"
+    },
+    "direct": {
+      "title": "Your request is ready to send.",
+      "body": "Our online inbox opens shortly. Send the request directly in one tap; it is already written for you."
+    },
+    "failed": {
+      "title": "That did not go through.",
+      "body": "The connection dropped before your request arrived. Try again, or send it directly; it is already written for you.",
+      "retry": "Try again"
+    },
+    "noJs": {
+      "ok": "Thank you. Your request is in. We will reply with a written quotation within 2 business days.",
+      "invalid": "Some details were missing. Please check the form and send it again.",
+      "direct": "Your request could not be passed on just now. Please write to us directly by email, WhatsApp or WeChat."
+    },
+    "msg": {
+      "hello": "Hello BUTIII, I would like a quotation.",
+      "subject": "Quote request"
+    },
+    "terms": {
+      "moq": "Minimum order",
+      "moqValue": "{g} g, paid sample",
+      "payment": "Payment",
+      "paymentValue": "{pct}% in advance",
+      "lead": "Target delivery",
+      "leadValue": "{days} days from order confirmation",
+      "reply": "Reply",
+      "replyValue": "Written quotation within {days} business days"
+    },
+    "contact": {
+      "title": "Talk to us directly",
+      "body": "Rather write yourself? Reach the BUTIII desk on the channel you use.",
+      "company": "BUTIII is a brand of {company}, {country}.",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat",
+      "wechatId": "WeChat ID",
+      "copyId": "Copy WeChat ID",
+      "wechatHow": "In WeChat, add us by this number, then paste your request.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyRequest": "Copy request",
+      "openWechat": "Open WeChat",
+      "scan": "Scan to chat on WhatsApp"
+    }
   }
 }

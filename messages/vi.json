@@ -15,7 +15,8 @@
     "info": "Thông tin",
     "sound": "Âm thanh",
     "soundOn": "Bật âm thanh nền",
-    "soundOff": "Tắt âm thanh nền"
+    "soundOff": "Tắt âm thanh nền",
+    "whatsapp": "Nhắn BUTIII qua WhatsApp"
   },
   "locale": {
     "label": "Ngôn ngữ",
@@ -53,7 +54,13 @@
       "moq": "Đơn hàng tối thiểu",
       "moqValue": "5 g, dưới dạng mẫu thử có phí"
     },
-    "disclaimer": "BUTIII cung cấp nguyên liệu thực vật thô cho mục đích thương mại. Mô tả sản phẩm chỉ nói về cách dùng truyền thống và quy cách vật lý, không phải tuyên bố về sức khỏe."
+    "disclaimer": "BUTIII cung cấp nguyên liệu thực vật thô cho mục đích thương mại. Mô tả sản phẩm chỉ nói về cách dùng truyền thống và quy cách vật lý, không phải tuyên bố về sức khỏe.",
+    "contact": {
+      "title": "Liên hệ",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    }
   },
   "footer": {
     "tagline": "Báu vật Himalaya",
@@ -404,7 +411,7 @@
           "nav": "Yêu cầu báo giá",
           "label": "Yêu cầu báo giá",
           "title": "Hãy cho chúng tôi biết nhu cầu của bạn.",
-          "body": "Chia sẻ công ty, thị trường, loại hàng và khối lượng, chúng tôi sẽ phản hồi bằng báo giá bằng văn bản.",
+          "body": "Cho chúng tôi biết công ty, thị trường, hạng và số lượng. Chúng tôi trả lời bằng báo giá văn bản trong vòng hai ngày làm việc.",
           "intent": {
             "label": "Bạn đang hỏi về",
             "clear": "Bỏ chọn",
@@ -513,5 +520,120 @@
     "unavailable": "Đăng ký sắp mở. Vui lòng thử lại sau, hoặc yêu cầu báo giá bên dưới.",
     "drag": "Kéo để xoay",
     "unveiled": "Sắp ra mắt"
+  },
+  "rfq": {
+    "sheet": "Phiếu yêu cầu báo giá",
+    "optional": "không bắt buộc",
+    "stepOf": "Bước {n}/{total}",
+    "steps": {
+      "product": "Sản phẩm",
+      "delivery": "Giao hàng",
+      "contact": "Liên hệ",
+      "review": "Xem lại"
+    },
+    "grade": "Hạng",
+    "sampleNote": "Mẫu có tính phí",
+    "quantity": "Số lượng",
+    "unit": "Đơn vị",
+    "qtyHint": "Đơn tối thiểu: 5 g, dưới dạng mẫu có tính phí.",
+    "qtyMin": "Đơn tối thiểu là 5 g.",
+    "quick": "Số lượng nhanh",
+    "extras": "Gửi thêm cho tôi",
+    "extraNames": {
+      "packing": "Các phương án đóng gói và nhãn",
+      "documents": "Giấy tờ cần cho thị trường của tôi"
+    },
+    "country": "Quốc gia hoặc vùng lãnh thổ nhận hàng",
+    "choose": "Chọn…",
+    "mainMarkets": "Thị trường chính",
+    "allRegions": "Tất cả quốc gia và vùng lãnh thổ",
+    "city": "Thành phố hoặc sân bay",
+    "incoterm": "Điều kiện Incoterm",
+    "advise": "Chưa rõ, xin tư vấn",
+    "incotermHint": "Incoterms® 2020. Nếu chưa rõ, chúng tôi sẽ đề xuất trong báo giá.",
+    "needBy": "Cần trước ngày",
+    "needByHint": "Mục tiêu giao hàng: 7 ngày kể từ khi xác nhận đơn.",
+    "name": "Họ tên",
+    "company": "Công ty",
+    "email": "Email công việc",
+    "emailPlaceholder": "name@company.com",
+    "phone": "Điện thoại, WhatsApp hoặc WeChat ID",
+    "phoneNeeded": "Để chúng tôi trả lời qua {channel}.",
+    "channel": "Trả lời tôi qua",
+    "channels": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    },
+    "web": "Website công ty",
+    "message": "Yêu cầu khác",
+    "messagePlaceholder": "Đóng gói, nhãn, giấy tờ, thời gian…",
+    "back": "Quay lại",
+    "next": "Tiếp tục",
+    "submit": "Gửi yêu cầu",
+    "sending": "Đang gửi yêu cầu…",
+    "sent": "Đã gửi yêu cầu",
+    "reviewTitle": "Kiểm tra và gửi",
+    "edit": "Sửa yêu cầu",
+    "privacy": "Chúng tôi chỉ dùng các thông tin này để trả lời yêu cầu này.",
+    "invalid": "Vui lòng kiểm tra các ô được đánh dấu.",
+    "ok": {
+      "title": "Cảm ơn bạn. Chúng tôi đã nhận được yêu cầu.",
+      "body": "Chúng tôi sẽ gửi báo giá bằng văn bản đến {email} trong vòng {days} ngày làm việc.",
+      "bodyChat": "Chúng tôi sẽ gửi báo giá bằng văn bản qua {channel} trong vòng {days} ngày làm việc.",
+      "ref": "Mã tham chiếu",
+      "next": "Các bước tiếp theo",
+      "steps": {
+        "check": "Chúng tôi đối chiếu các lô hiện có với hạng, số lượng và thị trường của bạn.",
+        "quote": "Bạn nhận báo giá bằng văn bản trong vòng {days} ngày làm việc: giá, đóng gói, vận chuyển và giấy tờ.",
+        "ship": "Khi xác nhận: thanh toán trước {pct}%, mục tiêu giao hàng trong {days} ngày."
+      },
+      "faster": "Thích nhắn tin hơn? Gửi cùng yêu cầu qua:",
+      "again": "Yêu cầu mới"
+    },
+    "direct": {
+      "title": "Yêu cầu của bạn đã sẵn sàng để gửi.",
+      "body": "Hộp thư trực tuyến của chúng tôi sắp mở. Hãy gửi trực tiếp chỉ với một chạm; nội dung đã được soạn sẵn."
+    },
+    "failed": {
+      "title": "Chưa gửi được.",
+      "body": "Kết nối bị gián đoạn trước khi yêu cầu đến nơi. Hãy thử lại, hoặc gửi trực tiếp; nội dung đã được soạn sẵn.",
+      "retry": "Thử lại"
+    },
+    "noJs": {
+      "ok": "Cảm ơn bạn. Chúng tôi đã nhận được yêu cầu và sẽ gửi báo giá bằng văn bản trong vòng 2 ngày làm việc.",
+      "invalid": "Còn thiếu một số thông tin. Vui lòng kiểm tra biểu mẫu và gửi lại.",
+      "direct": "Hiện chưa chuyển được yêu cầu của bạn. Vui lòng liên hệ trực tiếp qua email, WhatsApp hoặc WeChat."
+    },
+    "msg": {
+      "hello": "Xin chào BUTIII, tôi muốn nhận báo giá.",
+      "subject": "Yêu cầu báo giá"
+    },
+    "terms": {
+      "moq": "Đơn tối thiểu",
+      "moqValue": "{g} g, mẫu có tính phí",
+      "payment": "Thanh toán",
+      "paymentValue": "Trả trước {pct}%",
+      "lead": "Mục tiêu giao hàng",
+      "leadValue": "{days} ngày kể từ khi xác nhận đơn",
+      "reply": "Phản hồi",
+      "replyValue": "Báo giá bằng văn bản trong {days} ngày làm việc"
+    },
+    "contact": {
+      "title": "Liên hệ trực tiếp",
+      "body": "Muốn tự viết? Liên hệ BUTIII qua kênh bạn thường dùng.",
+      "company": "BUTIII là thương hiệu của {company}, {country}.",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat",
+      "wechatId": "WeChat ID",
+      "copyId": "Sao chép WeChat ID",
+      "wechatHow": "Trong WeChat, thêm chúng tôi bằng số này rồi dán yêu cầu của bạn.",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép",
+      "copyRequest": "Sao chép yêu cầu",
+      "openWechat": "Mở WeChat",
+      "scan": "Quét để chat qua WhatsApp"
+    }
   }
 }

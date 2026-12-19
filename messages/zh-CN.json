@@ -15,7 +15,8 @@
     "info": "资讯",
     "sound": "声音",
     "soundOn": "开启环境音",
-    "soundOff": "关闭环境音"
+    "soundOff": "关闭环境音",
+    "whatsapp": "通过 WhatsApp 联系 BUTIII"
   },
   "locale": {
     "label": "语言",
@@ -53,7 +54,13 @@
       "moq": "最低起订量",
       "moqValue": "5克（付费样品）"
     },
-    "disclaimer": "BUTIII 供应用于贸易的天然植物原料。产品描述仅涉及传统用途与物理规格，不构成任何健康声明。"
+    "disclaimer": "BUTIII 供应用于贸易的天然植物原料。产品描述仅涉及传统用途与物理规格，不构成任何健康声明。",
+    "contact": {
+      "title": "联系方式",
+      "email": "邮件",
+      "whatsapp": "WhatsApp",
+      "wechat": "微信"
+    }
   },
   "footer": {
     "tagline": "喜马拉雅珍宝",
@@ -404,7 +411,7 @@
           "nav": "索取报价",
           "label": "索取报价",
           "title": "告诉我们您的需求。",
-          "body": "请提供公司、市场、等级与数量，我们将回复书面报价。",
+          "body": "告诉我们贵公司、市场、等级和数量，我们将在两个工作日内回复书面报价。",
           "intent": {
             "label": "您咨询的是",
             "clear": "清除选择",
@@ -513,5 +520,120 @@
     "unavailable": "登记即将开放。请稍后再试，或在下方索取报价。",
     "drag": "拖动旋转",
     "unveiled": "即将揭晓"
+  },
+  "rfq": {
+    "sheet": "询价单",
+    "optional": "选填",
+    "stepOf": "第 {n} 步，共 {total} 步",
+    "steps": {
+      "product": "产品",
+      "delivery": "交付",
+      "contact": "联系方式",
+      "review": "确认"
+    },
+    "grade": "等级",
+    "sampleNote": "付费样品",
+    "quantity": "数量",
+    "unit": "单位",
+    "qtyHint": "起订量：5 克（付费样品）。",
+    "qtyMin": "最低起订量为 5 克。",
+    "quick": "常用数量",
+    "extras": "同时请提供",
+    "extraNames": {
+      "packing": "包装与标签方案",
+      "documents": "我所在市场所需的文件"
+    },
+    "country": "目的国家或地区",
+    "choose": "请选择…",
+    "mainMarkets": "主要市场",
+    "allRegions": "所有国家和地区",
+    "city": "城市或机场",
+    "incoterm": "贸易术语",
+    "advise": "不确定，请建议",
+    "incotermHint": "依据《国际贸易术语解释通则® 2020》。如不确定，我们会在报价中建议。",
+    "needBy": "期望到货日期",
+    "needByHint": "目标交付：订单确认后 7 天。",
+    "name": "您的姓名",
+    "company": "公司",
+    "email": "工作邮箱",
+    "emailPlaceholder": "name@company.com",
+    "phone": "电话、WhatsApp 或微信号",
+    "phoneNeeded": "以便我们通过{channel}回复。",
+    "channel": "回复方式",
+    "channels": {
+      "email": "邮件",
+      "whatsapp": "WhatsApp",
+      "wechat": "微信"
+    },
+    "web": "公司网站",
+    "message": "其他需求",
+    "messagePlaceholder": "包装、标签、文件、时间安排…",
+    "back": "返回",
+    "next": "继续",
+    "submit": "发送询价",
+    "sending": "正在发送询价…",
+    "sent": "询价已发送",
+    "reviewTitle": "核对并发送",
+    "edit": "修改询价",
+    "privacy": "这些信息仅用于答复本次询价。",
+    "invalid": "请检查标出的字段。",
+    "ok": {
+      "title": "谢谢，我们已收到您的询价。",
+      "body": "我们将在 {days} 个工作日内通过 {email} 回复书面报价。",
+      "bodyChat": "我们将在 {days} 个工作日内通过{channel}回复书面报价。",
+      "ref": "参考编号",
+      "next": "接下来",
+      "steps": {
+        "check": "我们根据您的等级、数量和市场核对现有批次。",
+        "quote": "您将在 {days} 个工作日内收到书面报价：价格、包装、运输和文件。",
+        "ship": "确认后：预付 {pct}% 货款，目标在 {days} 天内交付。"
+      },
+      "faster": "更习惯聊天？发送同一份询价：",
+      "again": "新的询价"
+    },
+    "direct": {
+      "title": "您的询价已准备好发送。",
+      "body": "我们的在线收件箱即将开通。请一键直接发送，内容已为您写好。"
+    },
+    "failed": {
+      "title": "发送未成功。",
+      "body": "连接在询价送达前中断。请重试，或直接发送，内容已为您写好。",
+      "retry": "重试"
+    },
+    "noJs": {
+      "ok": "谢谢，我们已收到您的询价，将在 2 个工作日内回复书面报价。",
+      "invalid": "部分信息缺失，请检查表单后重新发送。",
+      "direct": "暂时无法转交您的询价。请直接通过邮件、WhatsApp 或微信联系我们。"
+    },
+    "msg": {
+      "hello": "您好 BUTIII，我想索取报价。",
+      "subject": "询价"
+    },
+    "terms": {
+      "moq": "起订量",
+      "moqValue": "{g} 克，付费样品",
+      "payment": "付款",
+      "paymentValue": "{pct}% 预付",
+      "lead": "目标交付",
+      "leadValue": "订单确认后 {days} 天",
+      "reply": "回复",
+      "replyValue": "{days} 个工作日内提供书面报价"
+    },
+    "contact": {
+      "title": "直接联系我们",
+      "body": "想自己写？通过您常用的渠道联系 BUTIII。",
+      "company": "BUTIII 是 {company}（{country}）旗下品牌。",
+      "email": "邮件",
+      "whatsapp": "WhatsApp",
+      "wechat": "微信",
+      "wechatId": "微信号",
+      "copyId": "复制微信号",
+      "wechatHow": "在微信中通过此号码添加我们，然后粘贴您的询价。",
+      "copy": "复制",
+      "copied": "已复制",
+      "copyRequest": "复制询价",
+      "openWechat": "打开微信",
+      "scan": "扫码在 WhatsApp 上聊天"
+    }
   }
 }

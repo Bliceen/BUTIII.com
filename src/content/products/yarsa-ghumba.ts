@@ -415,10 +415,10 @@ export const yarsaGhumba = {
       atmosphere: { dust: 0.4 },
     },
     {
-      // 13. The object returns for the quote; a slow full orbit while the form is filled.
+      // 15. Request a quote (in flow, as tall as the sheet); the piece keeps a slow orbit behind it.
       id: "quote",
       kind: "quote",
-      length: 1.8,
+      length: 1,
       side: "left",
       theme: "dark",
       wipeIn: "gold-bar",
@@ -435,15 +435,16 @@ export const yarsaGhumba = {
           [0.2, 0.45],
           [1, 0.45],
         ],
+        // Behind the sheet: up and to the right, clear of the direct-lines panel below it.
         desktop: [
-          { at: 0, x: 0.24, y: 0, scale: 0.6, feather: 0.7, opacity: 0 },
-          { at: 0.2, x: 0.24, y: 0, scale: 0.78, feather: 0.65, opacity: 1 },
-          { at: 1, x: 0.24, y: 0, scale: 0.8, feather: 0.65, opacity: 1 },
+          { at: 0, x: 0.2, y: -0.14, scale: 0.42, feather: 0.7, opacity: 0 },
+          { at: 0.15, x: 0.2, y: -0.14, scale: 0.54, feather: 0.65, opacity: 0.9 },
+          { at: 1, x: 0.2, y: -0.14, scale: 0.56, feather: 0.65, opacity: 0.9 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.3, scale: 0.7, feather: 0.6, opacity: 0 },
-          { at: 0.2, x: 0, y: -0.3, scale: 0.8, feather: 0.6, opacity: 0.5 },
-          { at: 1, x: 0, y: -0.3, scale: 0.8, feather: 0.6, opacity: 0.35 },
+          { at: 0, x: 0, y: -0.3, scale: 0.6, feather: 0.6, opacity: 0 },
+          { at: 0.15, x: 0, y: -0.3, scale: 0.7, feather: 0.6, opacity: 0.3 },
+          { at: 1, x: 0, y: -0.3, scale: 0.7, feather: 0.6, opacity: 0.2 },
         ],
       },
     },

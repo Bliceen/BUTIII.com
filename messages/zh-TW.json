@@ -15,7 +15,8 @@
     "info": "資訊",
     "sound": "聲音",
     "soundOn": "開啟環境音",
-    "soundOff": "關閉環境音"
+    "soundOff": "關閉環境音",
+    "whatsapp": "透過 WhatsApp 聯絡 BUTIII"
   },
   "locale": {
     "label": "語言",
@@ -53,7 +54,13 @@
       "moq": "最低訂購量",
       "moqValue": "5克（付費樣品）"
     },
-    "disclaimer": "BUTIII 供應作貿易用途的天然植物原料。產品描述僅涉及傳統用途及物理規格，並不構成任何健康聲稱。"
+    "disclaimer": "BUTIII 供應作貿易用途的天然植物原料。產品描述僅涉及傳統用途及物理規格，並不構成任何健康聲稱。",
+    "contact": {
+      "title": "聯絡方式",
+      "email": "電子郵件",
+      "whatsapp": "WhatsApp",
+      "wechat": "微信"
+    }
   },
   "footer": {
     "tagline": "喜馬拉雅珍寶",
@@ -404,7 +411,7 @@
           "nav": "索取報價",
           "label": "索取報價",
           "title": "告訴我們您的需求。",
-          "body": "請提供公司、市場、等級及數量，我們將回覆書面報價。",
+          "body": "告訴我們貴公司、市場、等級與數量，我們將在兩個工作天內回覆書面報價。",
           "intent": {
             "label": "您詢問的是",
             "clear": "清除選擇",
@@ -513,5 +520,120 @@
     "unavailable": "登記即將開放。請稍後再試，或於下方索取報價。",
     "drag": "拖曳旋轉",
     "unveiled": "即將揭曉"
+  },
+  "rfq": {
+    "sheet": "詢價單",
+    "optional": "選填",
+    "stepOf": "第 {n} 步，共 {total} 步",
+    "steps": {
+      "product": "產品",
+      "delivery": "交貨",
+      "contact": "聯絡方式",
+      "review": "確認"
+    },
+    "grade": "等級",
+    "sampleNote": "付費樣品",
+    "quantity": "數量",
+    "unit": "單位",
+    "qtyHint": "起訂量：5 公克（付費樣品）。",
+    "qtyMin": "最低起訂量為 5 公克。",
+    "quick": "常用數量",
+    "extras": "同時請提供",
+    "extraNames": {
+      "packing": "包裝與標籤方案",
+      "documents": "我所在市場所需的文件"
+    },
+    "country": "目的地國家或地區",
+    "choose": "請選擇…",
+    "mainMarkets": "主要市場",
+    "allRegions": "所有國家與地區",
+    "city": "城市或機場",
+    "incoterm": "貿易條件",
+    "advise": "不確定，請建議",
+    "incotermHint": "依據《國貿條規® 2020》。如不確定，我們會在報價中建議。",
+    "needBy": "希望到貨日期",
+    "needByHint": "目標交貨：訂單確認後 7 天。",
+    "name": "您的姓名",
+    "company": "公司",
+    "email": "工作電子郵件",
+    "emailPlaceholder": "name@company.com",
+    "phone": "電話、WhatsApp 或微信號",
+    "phoneNeeded": "以便我們透過{channel}回覆。",
+    "channel": "回覆方式",
+    "channels": {
+      "email": "電子郵件",
+      "whatsapp": "WhatsApp",
+      "wechat": "微信"
+    },
+    "web": "公司網站",
+    "message": "其他需求",
+    "messagePlaceholder": "包裝、標籤、文件、時程…",
+    "back": "返回",
+    "next": "繼續",
+    "submit": "送出詢價",
+    "sending": "正在送出詢價…",
+    "sent": "詢價已送出",
+    "reviewTitle": "核對並送出",
+    "edit": "修改詢價",
+    "privacy": "這些資料僅用於回覆本次詢價。",
+    "invalid": "請檢查標示的欄位。",
+    "ok": {
+      "title": "謝謝，我們已收到您的詢價。",
+      "body": "我們將在 {days} 個工作天內透過 {email} 回覆書面報價。",
+      "bodyChat": "我們將在 {days} 個工作天內透過{channel}回覆書面報價。",
+      "ref": "參考編號",
+      "next": "接下來",
+      "steps": {
+        "check": "我們會依您的等級、數量與市場核對現有批次。",
+        "quote": "您將在 {days} 個工作天內收到書面報價：價格、包裝、運輸與文件。",
+        "ship": "確認後：預付 {pct}% 貨款，目標於 {days} 天內交貨。"
+      },
+      "faster": "比較習慣聊天？送出同一份詢價：",
+      "again": "新的詢價"
+    },
+    "direct": {
+      "title": "您的詢價已準備好送出。",
+      "body": "我們的線上收件匣即將開通。請一鍵直接送出，內容已為您寫好。"
+    },
+    "failed": {
+      "title": "送出未成功。",
+      "body": "連線在詢價送達前中斷。請重試，或直接送出，內容已為您寫好。",
+      "retry": "重試"
+    },
+    "noJs": {
+      "ok": "謝謝，我們已收到您的詢價，將在 2 個工作天內回覆書面報價。",
+      "invalid": "部分資料缺漏，請檢查表單後重新送出。",
+      "direct": "暫時無法轉交您的詢價。請直接透過電子郵件、WhatsApp 或微信與我們聯絡。"
+    },
+    "msg": {
+      "hello": "您好 BUTIII，我想索取報價。",
+      "subject": "詢價"
+    },
+    "terms": {
+      "moq": "起訂量",
+      "moqValue": "{g} 公克，付費樣品",
+      "payment": "付款",
+      "paymentValue": "{pct}% 預付",
+      "lead": "目標交貨",
+      "leadValue": "訂單確認後 {days} 天",
+      "reply": "回覆",
+      "replyValue": "{days} 個工作天內提供書面報價"
+    },
+    "contact": {
+      "title": "直接與我們聯絡",
+      "body": "想自己寫？透過您常用的管道聯絡 BUTIII。",
+      "company": "BUTIII 是 {company}（{country}）旗下品牌。",
+      "email": "電子郵件",
+      "whatsapp": "WhatsApp",
+      "wechat": "微信",
+      "wechatId": "微信號",
+      "copyId": "複製微信號",
+      "wechatHow": "在微信中以此號碼加我們，再貼上您的詢價。",
+      "copy": "複製",
+      "copied": "已複製",
+      "copyRequest": "複製詢價",
+      "openWechat": "開啟微信",
+      "scan": "掃描 QR 碼在 WhatsApp 上聊天"
+    }
   }
 }

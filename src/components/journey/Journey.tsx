@@ -17,6 +17,11 @@ import { DocFan, type Doc } from "@/components/scenes/DocFan";
 import { CountUp } from "@/components/scenes/CountUp";
 import { Pinwheel, type WheelCard } from "@/components/scenes/Pinwheel";
 import { NotifyForm } from "@/components/chrome/NotifyForm";
+import { QuoteForm, type RfqText, type GradeOption } from "@/components/chrome/QuoteForm";
+import { ContactRoutes } from "@/components/chrome/ContactRoutes";
+import { COMPANY, TERMS, whatsappHref } from "@/content/company";
+import { regionOptions } from "@/content/regions";
+import { qrSvg } from "@/lib/qr";
 import type { HubId } from "@/content/map.generated";
 import { NameRoll, type RollName } from "@/components/scenes/NameRoll";
 import { SeasonCalendar } from "@/components/scenes/SeasonCalendar";
@@ -51,6 +56,8 @@ export async function Journey({ product }: { product: LiveProduct }) {
       <TrustChapter key={c.id} chapter={c} ctx={ctx} />
     ) : c.kind === "registry" ? (
       <NextChapter key={c.id} chapter={c} ctx={ctx} />
+    ) : c.kind === "quote" ? (
+      <QuoteChapter key={c.id} chapter={c} ctx={ctx} />
     ) : (
     <section
       key={c.id}
@@ -385,6 +392,79 @@ function TrustChapter({ chapter: c, ctx: { t, locale } }: { chapter: Chapter; ct
 }
 
 /**
+ * Request a quote: terms at a glance, the stepped request sheet (QuoteForm), and the direct
+ * lines to the desk beside it. Not pinned: as tall as its content, so the form never sits
+ * under a sticky frame; the turning piece keeps orbiting on the stage behind the sheet.
+ */
+function QuoteChapter({ chapter: c, ctx: { t, root, locale } }: { chapter: Chapter; ctx: Ctx }) {
+  const k = (key: string) => `chapters.${c.id}.${key}`;
+  const text = root.raw("rfq") as RfqText;
+  const grades: GradeOption[] = [
+    { id: "aPlus", name: t("grades.aPlus.name"), note: t("grades.aPlus.availability") },
+    { id: "a", name: t("grades.a.name"), note: `${t("grades.a.availability")} · ${t("chapters.grades.table.onQuote")}` },
+    { id: "sample", name: `${TERMS.moqGrams} g`, note: root("rfq.sampleNote") },
+  ];
+  const country = new Intl.DisplayNames([locale], { type: "region" }).of(COMPANY.country) ?? COMPANY.country;
+  const terms = [
+    ["moq", root("rfq.terms.moqValue", { g: TERMS.moqGrams })],
+    ["payment", root("rfq.terms.paymentValue", { pct: TERMS.advancePct })],
+    ["lead", root("rfq.terms.leadValue", { days: TERMS.leadDays })],
+    ["reply", root("rfq.terms.replyValue", { days: TERMS.replyDays })],
+  ] as const;
+  return (
+    <section
+      id={c.id}
+      data-chapter={c.id}
+      data-kind={c.kind}
+      data-theme={c.theme}
+      data-wipe={c.wipeIn}
+      data-side={c.side}
+      data-reveal="flow"
+      aria-labelledby={`${c.id}-title`}
+      className="chapter chapter-flow qt relative"
+    >
+      <div className="qt-inner px-[max(1.25rem,4vw)]">
+        <div data-copy className="chapter-copy qt-copy">
+          <div className="scrim" aria-hidden />
+          <Head c={c} t={t} />
+          <Body>{t(k("body"))}</Body>
+          <dl className="qt-terms">
+            {terms.map(([id, value]) => (
+              <div key={id}>
+                <dt>{root(`rfq.terms.${id}`)}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div id="rfq" className="qt-sheet">
+          <QuoteIntent
+            label={t(k("intent.label"))}
+            clear={t(k("intent.clear"))}
+            names={{
+              aPlus: t(k("intent.aPlus")),
+              a: t(k("intent.a")),
+              sample: t(k("intent.sample")),
+              packing: t(k("intent.packing")),
+              documents: t(k("intent.documents")),
+            }}
+          />
+          <QuoteForm locale={locale} text={text} grades={grades} regions={regionOptions(locale)} />
+        </div>
+        <aside className="qt-direct" aria-labelledby="qt-direct-title">
+          <h3 id="qt-direct-title" className="eyebrow text-gold-soft">
+            {root("rfq.contact.title")}
+          </h3>
+          <p className="qt-direct-body">{root("rfq.contact.body")}</p>
+          <ContactRoutes text={text.contact} qr={qrSvg(whatsappHref(), root("rfq.contact.scan"))} />
+          <p className="qt-company">{root("rfq.contact.company", { company: COMPANY.legalName, country })}</p>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+/**
  * Next from BUTIII: the products to come as vanes on a slow pinwheel, beside the list (the
  * crawlable content) and an optional "notify me" form. Yarsa Ghumba is the one live vane; No. 02
  * shows only its code name; the rest are numbered mysteries.
@@ -423,6 +503,7 @@ function NextChapter({ chapter: c, ctx: { t, root, product, locale } }: { chapte
       data-theme={c.theme}
       data-wipe={c.wipeIn}
       data-side={c.side}
+      data-reveal="flow"
       aria-labelledby={`${c.id}-title`}
       className="chapter chapter-flow nx relative"
     >
@@ -800,28 +881,6 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
               <li key={p}>{t(k(`points.${p}`))}</li>
             ))}
           </ul>
-        </>
-      );
-
-    case "quote":
-      return (
-        <>
-          <Head c={c} t={t} />
-          <Body>{t(k("body"))}</Body>
-          {/* The multi-step RFQ (Phase 9) mounts here; it must work with JS and motion off. */}
-          <div id="rfq" className="rfq-slot mt-4">
-            <QuoteIntent
-              label={t(k("intent.label"))}
-              clear={t(k("intent.clear"))}
-              names={{
-                aPlus: t(k("intent.aPlus")),
-                a: t(k("intent.a")),
-                sample: t(k("intent.sample")),
-                packing: t(k("intent.packing")),
-                documents: t(k("intent.documents")),
-              }}
-            />
-          </div>
         </>
       );
 

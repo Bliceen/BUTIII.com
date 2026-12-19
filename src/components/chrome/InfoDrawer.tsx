@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
+import { COMPANY, mailHref, whatsappHref } from "@/content/company";
 
 const FACTS = ["species", "hubs", "altitude", "season", "grade", "moq"] as const;
 
@@ -74,6 +75,27 @@ export function InfoDrawer() {
                   </div>
                 ))}
               </dl>
+              <section className="info-contact" aria-labelledby="info-contact">
+                <h3 id="info-contact" className="eyebrow text-gold-soft">
+                  {t("info.contact.title")}
+                </h3>
+                <ul>
+                  <li>
+                    <span>{t("info.contact.email")}</span>
+                    <a href={mailHref()}>{COMPANY.email}</a>
+                  </li>
+                  <li>
+                    <span>{t("info.contact.whatsapp")}</span>
+                    <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" dir="ltr">
+                      {COMPANY.phone}
+                    </a>
+                  </li>
+                  <li>
+                    <span>{t("info.contact.wechat")}</span>
+                    <span dir="ltr">{COMPANY.wechat}</span>
+                  </li>
+                </ul>
+              </section>
               <p className="mt-auto text-xs leading-relaxed opacity-60">{t("info.disclaimer")}</p>
             </motion.aside>
           </>

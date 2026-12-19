@@ -38,7 +38,8 @@ There are two options. You can use one or both; with both, every lead goes to bo
    - `LEADS_WEBHOOK_SECRET` = the same password as `SECRET` in step 3
 7. **Redeploy.** Go to **Deployments**, open the latest one → **⋯ → Redeploy**. New variables only apply to new deployments.
 8. **Test.** On the site, enter your own email in "Notify me". A row appears in the **Sign-ups** tab within
-   seconds, and an email arrives if you set `NOTIFY_TO`. Quote requests (Phase 9) will fill a **Quotes** tab.
+   seconds, and an email arrives if you set `NOTIFY_TO`. Quote requests fill a **Quotes** tab: reference
+   (BQ-…), grade, quantity, destination, Incoterm, contact and preferred reply channel.
 
 To change the script later: **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**.
 The URL stays the same.
@@ -51,14 +52,21 @@ The URL stays the same.
 3. **API Keys → Create API key** (permission: Sending access). Copy it; it is shown only once.
 4. In Vercel → **Settings → Environment Variables**, add (tick Production and Preview):
    - `RESEND_API_KEY` = the key
-   - `LEADS_EMAIL_TO` = where leads should arrive (several addresses: separate them with commas)
+   - `LEADS_EMAIL_TO` (optional) = where leads should arrive. Without it they go to the company inbox,
+     butiii.sharadagro@gmail.com (set in `src/content/company.ts`). Several addresses: separate with commas.
    - `LEADS_EMAIL_FROM` = `BUTIII <leads@butiii.com>` (any address at the verified domain)
 5. Redeploy (as in Option A, step 7) and test.
 
-Each email's **Reply** goes straight to the buyer's address.
+Each email's **Reply** goes straight to the buyer's address. Quote emails are titled like
+`[BUTIII] Quote BQ-261219-K7QD · A+ · 100 g · HK · Harbour Herbs Ltd`, and when the buyer asked for an
+answer on WhatsApp the email ends with a one-tap `wa.me` link to their number.
+
+The full Resend walkthrough for butiii.com (DNS records, sender address, test) comes in the launch phase.
 
 ## Good to know
 - These variables are secrets on Vercel's servers; they never reach visitors' browsers or this repository.
 - Buyers in mainland China are not affected by Google being blocked there: the forwarding happens
   between Vercel and Google, not in the buyer's browser.
 - Collecting emails needs a privacy notice. It comes with the footer pages (Phase 10).
+- **Until a target is set, no quote is lost:** the live form says the online inbox opens shortly and hands
+  the buyer the same request, already written, to send by email, WhatsApp or WeChat.

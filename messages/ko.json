@@ -15,7 +15,8 @@
     "info": "정보",
     "sound": "사운드",
     "soundOn": "배경음 켜기",
-    "soundOff": "배경음 끄기"
+    "soundOff": "배경음 끄기",
+    "whatsapp": "WhatsApp으로 BUTIII에 연락"
   },
   "locale": {
     "label": "언어",
@@ -53,7 +54,13 @@
       "moq": "최소 주문량",
       "moqValue": "5g (유료 샘플)"
     },
-    "disclaimer": "BUTIII는 무역용 식물 원료를 공급합니다. 제품 설명은 전통적인 쓰임과 물리적 규격만을 다루며 건강 효능을 주장하지 않습니다."
+    "disclaimer": "BUTIII는 무역용 식물 원료를 공급합니다. 제품 설명은 전통적인 쓰임과 물리적 규격만을 다루며 건강 효능을 주장하지 않습니다.",
+    "contact": {
+      "title": "연락처",
+      "email": "이메일",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    }
   },
   "footer": {
     "tagline": "히말라야의 보물",
@@ -404,7 +411,7 @@
           "nav": "견적 요청",
           "label": "견적 요청",
           "title": "필요하신 것을 알려 주세요.",
-          "body": "회사, 시장, 등급, 수량을 알려 주시면 서면 견적서로 답변드립니다.",
+          "body": "회사, 시장, 등급, 수량을 알려 주세요. 영업일 기준 2일 이내에 서면 견적을 보내 드립니다.",
           "intent": {
             "label": "문의 항목",
             "clear": "선택 해제",
@@ -513,5 +520,120 @@
     "unavailable": "등록이 곧 열립니다. 나중에 다시 시도하시거나 아래에서 견적을 요청하세요.",
     "drag": "드래그하여 회전",
     "unveiled": "곧 공개"
+  },
+  "rfq": {
+    "sheet": "견적 요청서",
+    "optional": "선택",
+    "stepOf": "{total}단계 중 {n}단계",
+    "steps": {
+      "product": "제품",
+      "delivery": "배송",
+      "contact": "연락처",
+      "review": "확인"
+    },
+    "grade": "등급",
+    "sampleNote": "유료 샘플",
+    "quantity": "수량",
+    "unit": "단위",
+    "qtyHint": "최소 주문량: 5 g(유료 샘플).",
+    "qtyMin": "최소 주문량은 5 g입니다.",
+    "quick": "자주 쓰는 수량",
+    "extras": "함께 받고 싶은 자료",
+    "extraNames": {
+      "packing": "포장 및 라벨 옵션",
+      "documents": "우리 시장에 필요한 서류"
+    },
+    "country": "도착 국가 또는 지역",
+    "choose": "선택하세요…",
+    "mainMarkets": "주요 시장",
+    "allRegions": "모든 국가 및 지역",
+    "city": "도시 또는 공항",
+    "incoterm": "인코텀즈",
+    "advise": "잘 모르겠음, 추천 부탁",
+    "incotermHint": "인코텀즈® 2020. 잘 모르시면 견적과 함께 추천해 드립니다.",
+    "needBy": "희망 납기",
+    "needByHint": "목표 납기: 주문 확정 후 7일.",
+    "name": "성함",
+    "company": "회사명",
+    "email": "업무용 이메일",
+    "emailPlaceholder": "name@company.com",
+    "phone": "전화, WhatsApp 또는 WeChat ID",
+    "phoneNeeded": "{channel}(으)로 답장하기 위해 필요합니다.",
+    "channel": "답장 받을 방법",
+    "channels": {
+      "email": "이메일",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    },
+    "web": "회사 웹사이트",
+    "message": "기타 요청 사항",
+    "messagePlaceholder": "포장, 라벨, 서류, 일정 등…",
+    "back": "이전",
+    "next": "계속",
+    "submit": "요청 보내기",
+    "sending": "요청을 보내는 중…",
+    "sent": "요청 완료",
+    "reviewTitle": "확인 후 보내기",
+    "edit": "요청 수정",
+    "privacy": "입력하신 정보는 이 요청에 답변하는 데에만 사용합니다.",
+    "invalid": "표시된 항목을 확인해 주세요.",
+    "ok": {
+      "title": "감사합니다. 요청이 접수되었습니다.",
+      "body": "영업일 기준 {days}일 이내에 {email}(으)로 서면 견적을 보내 드립니다.",
+      "bodyChat": "영업일 기준 {days}일 이내에 {channel}(으)로 서면 견적을 보내 드립니다.",
+      "ref": "참조 번호",
+      "next": "다음 절차",
+      "steps": {
+        "check": "요청하신 등급, 수량, 시장에 맞춰 현재 로트를 확인합니다.",
+        "quote": "영업일 기준 {days}일 이내에 서면 견적(가격, 포장, 운송, 서류)을 받으십니다.",
+        "ship": "주문 확정 시: {pct}% 선결제, {days}일 이내 납품을 목표로 합니다."
+      },
+      "faster": "채팅이 편하신가요? 같은 요청 보내기:",
+      "again": "새 요청"
+    },
+    "direct": {
+      "title": "요청을 보낼 준비가 되었습니다.",
+      "body": "온라인 접수함이 곧 열립니다. 한 번 눌러 직접 보내 주세요. 내용은 이미 작성되어 있습니다."
+    },
+    "failed": {
+      "title": "전송되지 않았습니다.",
+      "body": "요청이 도착하기 전에 연결이 끊겼습니다. 다시 시도하시거나 직접 보내 주세요. 내용은 이미 작성되어 있습니다.",
+      "retry": "다시 시도"
+    },
+    "noJs": {
+      "ok": "감사합니다. 요청이 접수되었습니다. 영업일 기준 2일 이내에 서면 견적을 보내 드립니다.",
+      "invalid": "일부 정보가 누락되었습니다. 양식을 확인하고 다시 보내 주세요.",
+      "direct": "지금은 요청을 전달할 수 없습니다. 이메일, WhatsApp 또는 WeChat으로 직접 연락해 주세요."
+    },
+    "msg": {
+      "hello": "안녕하세요 BUTIII, 견적을 요청드립니다.",
+      "subject": "견적 요청"
+    },
+    "terms": {
+      "moq": "최소 주문량",
+      "moqValue": "{g} g, 유료 샘플",
+      "payment": "결제",
+      "paymentValue": "{pct}% 선결제",
+      "lead": "목표 납기",
+      "leadValue": "주문 확정 후 {days}일",
+      "reply": "회신",
+      "replyValue": "영업일 기준 {days}일 이내 서면 견적"
+    },
+    "contact": {
+      "title": "직접 연락하기",
+      "body": "직접 작성하고 싶으신가요? 평소 쓰시는 채널로 BUTIII에 연락하세요.",
+      "company": "BUTIII는 {company}({country})의 브랜드입니다.",
+      "email": "이메일",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat",
+      "wechatId": "WeChat ID",
+      "copyId": "WeChat ID 복사",
+      "wechatHow": "WeChat에서 이 번호로 저희를 추가한 뒤 요청 내용을 붙여 넣으세요.",
+      "copy": "복사",
+      "copied": "복사됨",
+      "copyRequest": "요청 내용 복사",
+      "openWechat": "WeChat 열기",
+      "scan": "스캔하여 WhatsApp 채팅"
+    }
   }
 }

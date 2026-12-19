@@ -17,6 +17,16 @@ export function CopyReveal() {
       sections.forEach((section, idx) => {
         const items = section.querySelectorAll<HTMLElement>("[data-copy] > *");
         if (!items.length) return;
+        // Tall chapters in flow (next, quote): the copy rises in on arrival and then stays put;
+        // spread over the whole section it would still be half-faded when the buyer arrives.
+        if (section.dataset.reveal === "flow") {
+          gsap.fromTo(
+            items,
+            { autoAlpha: 0, y: 36 },
+            { autoAlpha: 1, y: 0, stagger: 0.05, ease: "power2.out", scrollTrigger: { trigger: section, start: "top 85%", end: "top 30%", scrub: 0.6 } },
+          );
+          return;
+        }
         const tl = gsap.timeline({
           // Chapters born from a flare reveal their copy only once pinned, never over the light.
           // Scene chapters hand their last stretch to the scene alone: the copy leaves as it unpins.

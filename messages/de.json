@@ -15,7 +15,8 @@
     "info": "Info",
     "sound": "Ton",
     "soundOn": "Umgebungston einschalten",
-    "soundOff": "Umgebungston ausschalten"
+    "soundOff": "Umgebungston ausschalten",
+    "whatsapp": "BUTIII auf WhatsApp schreiben"
   },
   "locale": {
     "label": "Sprache",
@@ -53,7 +54,13 @@
       "moq": "Mindestbestellmenge",
       "moqValue": "5 g als kostenpflichtiges Muster"
     },
-    "disclaimer": "BUTIII liefert pflanzliche Rohware für den Handel. Die Beschreibungen betreffen ausschließlich die traditionelle Verwendung und physische Spezifikation und sind keine gesundheitsbezogenen Angaben."
+    "disclaimer": "BUTIII liefert pflanzliche Rohware für den Handel. Die Beschreibungen betreffen ausschließlich die traditionelle Verwendung und physische Spezifikation und sind keine gesundheitsbezogenen Angaben.",
+    "contact": {
+      "title": "Kontakt",
+      "email": "E-Mail",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    }
   },
   "footer": {
     "tagline": "Schätze des Himalaya",
@@ -404,7 +411,7 @@
           "nav": "Angebot anfordern",
           "label": "Angebot anfordern",
           "title": "Sagen Sie uns, was Sie brauchen.",
-          "body": "Nennen Sie Unternehmen, Markt, Qualität und Menge – wir antworten mit einem schriftlichen Angebot.",
+          "body": "Nennen Sie uns Firma, Markt, Qualität und Menge. Wir antworten innerhalb von zwei Werktagen mit einem schriftlichen Angebot.",
           "intent": {
             "label": "Ihre Anfrage betrifft",
             "clear": "Auswahl entfernen",
@@ -513,5 +520,120 @@
     "unavailable": "Die Anmeldung öffnet in Kürze. Bitte später erneut versuchen oder unten ein Angebot anfragen.",
     "drag": "Zum Drehen ziehen",
     "unveiled": "Bald enthüllt"
+  },
+  "rfq": {
+    "sheet": "Angebotsanfrage",
+    "optional": "optional",
+    "stepOf": "Schritt {n} von {total}",
+    "steps": {
+      "product": "Produkt",
+      "delivery": "Lieferung",
+      "contact": "Kontakt",
+      "review": "Prüfen"
+    },
+    "grade": "Qualität",
+    "sampleNote": "Kostenpflichtige Probe",
+    "quantity": "Menge",
+    "unit": "Einheit",
+    "qtyHint": "Mindestbestellung: 5 g als kostenpflichtige Probe.",
+    "qtyMin": "Die Mindestbestellung beträgt 5 g.",
+    "quick": "Schnellauswahl",
+    "extras": "Bitte auch senden",
+    "extraNames": {
+      "packing": "Verpackungs- und Etikettierungsoptionen",
+      "documents": "Die Dokumente für meinen Markt"
+    },
+    "country": "Zielland oder -region",
+    "choose": "Bitte wählen…",
+    "mainMarkets": "Hauptmärkte",
+    "allRegions": "Alle Länder und Regionen",
+    "city": "Stadt oder Flughafen",
+    "incoterm": "Incoterm",
+    "advise": "Unsicher, bitte beraten",
+    "incotermHint": "Incoterms® 2020. Im Zweifel schlagen wir mit dem Angebot einen vor.",
+    "needBy": "Benötigt bis",
+    "needByHint": "Ziel-Lieferzeit: 7 Tage ab Auftragsbestätigung.",
+    "name": "Ihr Name",
+    "company": "Firma",
+    "email": "Geschäftliche E-Mail",
+    "emailPlaceholder": "name@firma.com",
+    "phone": "Telefon, WhatsApp oder WeChat-ID",
+    "phoneNeeded": "Damit wir über {channel} antworten können.",
+    "channel": "Antwort bitte per",
+    "channels": {
+      "email": "E-Mail",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat"
+    },
+    "web": "Firmenwebsite",
+    "message": "Noch etwas?",
+    "messagePlaceholder": "Verpackung, Etikettierung, Dokumente, Termine…",
+    "back": "Zurück",
+    "next": "Weiter",
+    "submit": "Anfrage senden",
+    "sending": "Anfrage wird gesendet…",
+    "sent": "Anfrage gesendet",
+    "reviewTitle": "Prüfen und senden",
+    "edit": "Anfrage bearbeiten",
+    "privacy": "Wir verwenden diese Angaben nur zur Beantwortung dieser Anfrage.",
+    "invalid": "Bitte prüfen Sie die markierten Felder.",
+    "ok": {
+      "title": "Vielen Dank. Ihre Anfrage ist eingegangen.",
+      "body": "Wir antworten innerhalb von {days} Werktagen mit einem schriftlichen Angebot an {email}.",
+      "bodyChat": "Wir antworten innerhalb von {days} Werktagen mit einem schriftlichen Angebot über {channel}.",
+      "ref": "Referenz",
+      "next": "So geht es weiter",
+      "steps": {
+        "check": "Wir prüfen die aktuellen Partien gegen Qualität, Menge und Markt.",
+        "quote": "Sie erhalten innerhalb von {days} Werktagen ein schriftliches Angebot: Preis, Verpackung, Versand und Dokumente.",
+        "ship": "Nach Bestätigung: {pct} % Vorauszahlung, Ziel-Lieferung innerhalb von {days} Tagen."
+      },
+      "faster": "Lieber per Chat? Dieselbe Anfrage senden:",
+      "again": "Neue Anfrage"
+    },
+    "direct": {
+      "title": "Ihre Anfrage ist versandbereit.",
+      "body": "Unser Online-Postfach öffnet in Kürze. Senden Sie die Anfrage mit einem Tipp direkt; der Text ist bereits geschrieben."
+    },
+    "failed": {
+      "title": "Das hat nicht geklappt.",
+      "body": "Die Verbindung brach ab, bevor Ihre Anfrage ankam. Versuchen Sie es erneut oder senden Sie sie direkt; der Text ist bereits geschrieben.",
+      "retry": "Erneut versuchen"
+    },
+    "noJs": {
+      "ok": "Vielen Dank. Ihre Anfrage ist eingegangen. Wir antworten innerhalb von 2 Werktagen mit einem schriftlichen Angebot.",
+      "invalid": "Einige Angaben fehlen. Bitte prüfen Sie das Formular und senden Sie es erneut.",
+      "direct": "Ihre Anfrage konnte gerade nicht weitergeleitet werden. Bitte schreiben Sie uns direkt per E-Mail, WhatsApp oder WeChat."
+    },
+    "msg": {
+      "hello": "Hallo BUTIII, ich bitte um ein Angebot.",
+      "subject": "Angebotsanfrage"
+    },
+    "terms": {
+      "moq": "Mindestbestellung",
+      "moqValue": "{g} g, kostenpflichtige Probe",
+      "payment": "Zahlung",
+      "paymentValue": "{pct} % Vorauszahlung",
+      "lead": "Ziel-Lieferzeit",
+      "leadValue": "{days} Tage ab Auftragsbestätigung",
+      "reply": "Antwort",
+      "replyValue": "Schriftliches Angebot innerhalb von {days} Werktagen"
+    },
+    "contact": {
+      "title": "Direkter Kontakt",
+      "body": "Lieber selbst schreiben? Erreichen Sie BUTIII über Ihren gewohnten Kanal.",
+      "company": "BUTIII ist eine Marke der {company}, {country}.",
+      "email": "E-Mail",
+      "whatsapp": "WhatsApp",
+      "wechat": "WeChat",
+      "wechatId": "WeChat-ID",
+      "copyId": "WeChat-ID kopieren",
+      "wechatHow": "Fügen Sie uns in WeChat über diese Nummer hinzu und fügen Sie dann Ihre Anfrage ein.",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "copyRequest": "Anfrage kopieren",
+      "openWechat": "WeChat öffnen",
+      "scan": "Scannen, um per WhatsApp zu chatten"
+    }
   }
 }
