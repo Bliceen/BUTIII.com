@@ -1,8 +1,11 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { useLocale } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { Chapter, LiveProduct } from "@/content/types";
 import { LOCKED_PRODUCTS } from "@/content/products";
 import { ScrollLink } from "@/components/chrome/ScrollLink";
+import { IntentLink } from "@/components/chrome/IntentLink";
+import { QuoteIntent } from "@/components/chrome/QuoteIntent";
 import { MapScene } from "@/components/scenes/MapScene";
 import { FlyScene } from "@/components/scenes/FlyScene";
 import { AnatomyScene } from "@/components/scenes/AnatomyScene";
@@ -10,6 +13,8 @@ import { ArcScene } from "@/components/scenes/ArcScene";
 import { ProcessTimeline } from "@/components/scenes/ProcessTimeline";
 import { GradeCarousel, type GradeCard } from "@/components/scenes/GradeCarousel";
 import { Photo } from "@/components/scenes/Photo";
+import { DocFan, type Doc } from "@/components/scenes/DocFan";
+import { CountUp } from "@/components/scenes/CountUp";
 import type { HubId } from "@/content/map.generated";
 import { NameRoll, type RollName } from "@/components/scenes/NameRoll";
 import { SeasonCalendar } from "@/components/scenes/SeasonCalendar";
@@ -40,6 +45,8 @@ export async function Journey({ product }: { product: LiveProduct }) {
       <TimelineChapter key={c.id} chapter={c} ctx={ctx} />
     ) : c.kind === "specs" ? (
       <GradesChapter key={c.id} chapter={c} ctx={ctx} />
+    ) : c.kind === "trust" ? (
+      <TrustChapter key={c.id} chapter={c} ctx={ctx} />
     ) : (
     <section
       key={c.id}
@@ -77,6 +84,8 @@ function GradesChapter({ chapter: c, ctx: { t, product } }: { chapter: Chapter; 
   const k = (key: string) => `chapters.${c.id}.${key}`;
   const spec = (key: string) => t(`specs.${key}.value`);
   const fact = (key: string) => ({ label: t(k(`cards.facts.${key}`)), value: spec(key) });
+  const cta = (intent: "aPlus" | "a" | "sample" | "packing") => ({ label: t(k(`cards.cta.${intent}`)), intent });
+  const onQuote = t(k("table.onQuote"));
   const cards: GradeCard[] = [
     {
       id: "aPlus",
@@ -86,15 +95,28 @@ function GradesChapter({ chapter: c, ctx: { t, product } }: { chapter: Chapter; 
       facts: [fact("piecesPerKg"), fact("length"), fact("broken"), fact("moisture")],
       flag: t("specs.draft"),
       artKind: "piece",
-      art: <Photo id="macro-whole" alt={t("chapters.anatomy.extras.whole.alt")} sizes="(max-width: 767px) 60vw, 22vw" />,
+      cta: cta("aPlus"),
+      // The whole piece, with a hairline ruler along the host body that draws in while the
+      // card holds; clicking the piece opens it in the close-up light-box.
+      art: (
+        <a href="#closeup-whole" data-closeup="whole" className="gc-piece" aria-label={t(k("cards.ruler"))} title={t(k("cards.ruler"))}>
+          <Photo id="macro-whole" alt="" sizes="(max-width: 767px) 60vw, 22vw" />
+          <span className="gc-ruler" aria-hidden>
+            <i />
+            <b>{spec("length")}</b>
+          </span>
+        </a>
+      ),
     },
     {
       id: "a",
       name: t("grades.a.name"),
       tag: t("grades.a.availability"),
       text: t("grades.a.summary"),
-      facts: [{ label: t(k("table.grade")), value: t(k("cards.aSpec")) }],
+      // Our core is A+: A is specified lot by lot, so the card says so rather than guess figures.
+      facts: [{ label: t(k("cards.facts.spec")), value: onQuote }, fact("moq")],
       artKind: "mark",
+      cta: cta("a"),
       art: <span className="gc-mark">A</span>,
     },
     {
@@ -104,6 +126,7 @@ function GradesChapter({ chapter: c, ctx: { t, product } }: { chapter: Chapter; 
       text: t(k("cards.sample.text")),
       facts: [fact("moq")],
       artKind: "photo",
+      cta: cta("sample"),
       art: <Photo id="dried-closeup" alt={t("chapters.process.steps.dry.alt")} sizes="(max-width: 767px) 50vw, 18vw" />,
     },
     {
@@ -111,24 +134,14 @@ function GradesChapter({ chapter: c, ctx: { t, product } }: { chapter: Chapter; 
       name: t(k("cards.packing.name")),
       tag: t(k("cards.packing.tag")),
       text: t(k("cards.packing.text")),
-      facts: [fact("packaging")],
+      facts: [fact("packaging"), { label: t(k("cards.facts.documents")), value: t(k("cards.packing.docs")) }],
       artKind: "mark",
+      cta: cta("packing"),
       art: <PackDrawing />,
     },
   ];
   const index = [t("grades.aPlus.name"), t("grades.a.name"), t(k("cards.index.sample")), t(k("cards.index.packing"))];
-  const rows: { key: string; label: string; aPlus: string; a: string; draft?: boolean }[] = [
-    { key: "availability", label: t(k("table.availability")), aPlus: t("grades.aPlus.availability"), a: t("grades.a.availability") },
-    ...(["piecesPerKg", "length", "broken", "moisture"] as const).map((key) => ({
-      key,
-      label: t(k(`cards.facts.${key}`)),
-      aPlus: spec(key),
-      a: t(k("table.onQuote")),
-      draft: true,
-    })),
-    { key: "packaging", label: t(k("cards.facts.packaging")), aPlus: spec("packaging"), a: spec("packaging") },
-    { key: "moq", label: t(k("cards.facts.moq")), aPlus: spec("moq"), a: spec("moq") },
-  ];
+  const measured = ["piecesPerKg", "length", "broken", "moisture"] as const;
   const general = ["scientificName", "origin", "altitude", "season", "form", "grade", "colour"] as const;
   const draft = new Set<string>(product.specs.filter((s) => s.status === "draft").map((s) => s.key));
   return (
@@ -176,17 +189,50 @@ function GradesChapter({ chapter: c, ctx: { t, product } }: { chapter: Chapter; 
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => (
-              <tr key={r.key}>
-                <th scope="row">{r.label}</th>
+            <tr>
+              <th scope="row">{t(k("table.availability"))}</th>
+              <td>{t("grades.aPlus.availability")}</td>
+              <td>{t("grades.a.availability")}</td>
+            </tr>
+            {measured.map((key, n) => (
+              <tr key={key}>
+                <th scope="row">{t(k(`cards.facts.${key}`))}</th>
                 <td>
-                  {r.aPlus}
-                  {r.draft && <span className="draft-tag">{t("specs.draft")}</span>}
+                  {spec(key)}
+                  <span className="draft-tag">{t("specs.draft")}</span>
                 </td>
-                <td className={r.a === t(k("table.onQuote")) ? "is-quote" : undefined}>{r.a}</td>
+                {/* A is specified lot by lot: one note across the measured rows, not four guesses. */}
+                {n === 0 && (
+                  <td rowSpan={measured.length} className="is-quote">
+                    <strong>{onQuote}</strong>
+                    <span>{t(k("table.aNote"))}</span>
+                  </td>
+                )}
+              </tr>
+            ))}
+            {(["packaging", "moq"] as const).map((key) => (
+              <tr key={key}>
+                <th scope="row">{t(k(`cards.facts.${key}`))}</th>
+                <td>{spec(key)}</td>
+                <td>{spec(key)}</td>
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr>
+              <td />
+              <td>
+                <IntentLink intent="aPlus" className="gr-cta">
+                  {t(k("cards.cta.aPlus"))} <span aria-hidden>→</span>
+                </IntentLink>
+              </td>
+              <td>
+                <IntentLink intent="a" className="gr-cta">
+                  {t(k("cards.cta.a"))} <span aria-hidden>→</span>
+                </IntentLink>
+              </td>
+            </tr>
+          </tfoot>
         </table>
         <details className="gr-full">
           <summary>{t(k("table.full"))}</summary>
@@ -204,28 +250,133 @@ function GradesChapter({ chapter: c, ctx: { t, product } }: { chapter: Chapter; 
             </tbody>
           </table>
         </details>
-        <p className="gr-note">{t(k("note"))}</p>
+        <p className="gr-note">
+          {t(k("note"))}{" "}
+          <IntentLink intent="sample" className="gr-note-link">
+            {t(k("cards.cta.sample"))}
+          </IntentLink>
+        </p>
       </div>
     </section>
   );
 }
 
-/** Packing, drawn: a sealed inner pack in a rigid case, in gold hairlines (no packaging photos yet). */
+/**
+ * Packing, drawn: a sealed inner pack rising from a rigid case, a lot tag on a string and a
+ * wax-style seal. Gold hairlines that draw themselves in as the card comes to the front (no
+ * packaging photos yet; this stands for "one grade per lot", not for a specific pack).
+ */
 function PackDrawing() {
+  const line = { pathLength: 1 } as const;
   return (
-    <svg className="gc-draw" viewBox="0 0 220 160" fill="none" aria-hidden>
-      <g stroke="currentColor" strokeWidth="1" strokeLinejoin="round" vectorEffect="non-scaling-stroke">
-        {/* Case */}
-        <path d="M40 70 L120 50 L190 66 L110 88 Z" />
-        <path d="M40 70 L40 128 L110 148 L110 88" />
-        <path d="M110 148 L190 126 L190 66" />
-        <path d="M75 61 L150 79" opacity="0.5" />
-        {/* Inner pack, rising from the case */}
-        <path d="M86 62 C84 40 88 22 96 14 L146 22 C152 32 154 48 150 70" />
-        <path d="M96 14 L146 22" strokeWidth="2.2" />
-        <path d="M99 20 L143 27" opacity="0.55" strokeDasharray="2 3" />
+    <svg className="gc-draw" viewBox="0 0 220 170" fill="none" aria-hidden>
+      <g stroke="currentColor" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" className="gc-draw-lines">
+        {/* Case: lid edge, front, side */}
+        <path {...line} d="M36 74 L118 54 L192 70 L110 92 Z" />
+        <path {...line} d="M36 74 L36 132 L110 154 L110 92" />
+        <path {...line} d="M110 154 L192 132 L192 70" />
+        {/* Inner pack, rising from the case, with its seal strip */}
+        <path {...line} d="M82 67 C80 44 84 26 93 17 L147 25 C153 35 156 51 152 74" />
+        <path {...line} d="M93 17 L147 25" strokeWidth="2.2" />
+        {/* Seal on the case front */}
+        <circle {...line} cx="73" cy="113" r="11" />
+        <circle {...line} cx="73" cy="113" r="6.5" opacity="0.6" />
+        {/* Lot tag on a string from the case corner */}
+        <path {...line} d="M192 96 C202 102 205 110 200 118" opacity="0.7" />
+        <path {...line} d="M188 118 L212 118 L212 150 L188 150 Z" />
+        <circle {...line} cx="200" cy="124" r="2" />
+      </g>
+      <g className="gc-draw-text" fill="currentColor" fontSize="6.5" letterSpacing="1.2" textAnchor="middle">
+        <text x="200" y="137">LOT</text>
+        <text x="200" y="145" fontSize="7.5">A+</text>
       </g>
     </svg>
+  );
+}
+
+/**
+ * Trust: a pinned stretch with the copy, the years-trading figures and the named document list
+ * beside a fan of papers that lifts each document in turn; then the working principles and a
+ * link to ask for the set that suits the buyer's market, in normal flow.
+ */
+function TrustChapter({ chapter: c, ctx: { t, locale } }: { chapter: Chapter; ctx: Ctx }) {
+  const k = (key: string) => `chapters.${c.id}.${key}`;
+  const docs: Doc[] = (c.documents ?? []).flatMap(({ group, docs }) =>
+    docs.map((id) => ({ id, group, name: t(k(`docs.${id}.name`)), issuer: t(k(`docs.${id}.issuer`)) })),
+  );
+  const listId = `${c.id}-docs`;
+  let n = 0;
+  return (
+    <section
+      id={c.id}
+      data-chapter={c.id}
+      data-kind={c.kind}
+      data-theme={c.theme}
+      data-wipe={c.wipeIn}
+      data-side={c.side}
+      aria-labelledby={`${c.id}-title`}
+      className="chapter chapter-flow trust-ch relative"
+    >
+      <div className="tr-track" data-track style={{ "--len": c.length, "--len-m": c.mobileLength ?? c.length } as CSSProperties}>
+        <div className="tr-pin">
+          <div data-copy className="chapter-copy tr-copy">
+            <div className="scrim" aria-hidden />
+            <Head c={c} t={t} />
+            <Body>{t(k("body"))}</Body>
+            <dl className="tr-stats">
+              {(c.stats ?? []).map((s) => (
+                <div key={s.id}>
+                  <dt>{t(k(`stats.${s.id}`))}</dt>
+                  <dd className="display">
+                    <CountUp value={s.value} suffix={s.suffix} locale={locale} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div id={listId} className="tr-docs">
+              <p className="eyebrow text-gold-soft">{t(k("listLabel"))}</p>
+              {(c.documents ?? []).map(({ group, docs: ids }) => (
+                <div key={group} className="tr-group">
+                  <p className="tr-group-name">{t(k(`groups.${group}`))}</p>
+                  <ul>
+                    {ids.map((id) => {
+                      const i = n++;
+                      return (
+                        <li key={id} data-doc={i}>
+                          <button type="button" className="tr-doc">
+                            <span>{t(k(`docs.${id}.name`))}</span>
+                            <small>{t(k(`docs.${id}.issuer`))}</small>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+          <DocFan docs={docs} listId={listId} label={t(k("fan"))} />
+        </div>
+      </div>
+
+      <div className="tr-after px-[max(1.25rem,4vw)] pb-24">
+        <p className="tr-note">{t(k("note"))}</p>
+        <ol className="tr-principles">
+          {(["declared", "lot", "sample"] as const).map((id, i) => (
+            <li key={id}>
+              <span className="tr-principle-no" aria-hidden>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="display">{t(k(`principles.${id}.title`))}</h3>
+              <p>{t(k(`principles.${id}.text`))}</p>
+            </li>
+          ))}
+        </ol>
+        <IntentLink intent="documents" className="btn-ghost tr-cta">
+          {t(k("cta"))}
+        </IntentLink>
+      </div>
+    </section>
   );
 }
 
@@ -275,13 +426,40 @@ function TimelineChapter({ chapter: c, ctx: { t } }: { chapter: Chapter; ctx: Ct
   );
 }
 
+/**
+ * Chinese and Japanese headings: break lines only between words. Words come from
+ * Intl.Segmenter on the server, joined by <wbr> under `word-break: keep-all`, so a balanced
+ * title never splits a word ("ロッ / ト") with JS off or motion reduced. (With JS, the headline
+ * reveal wraps each word in its own box anyway.)
+ */
+const CJK = /^(ja|zh)/;
+function Phrased({ text, locale }: { text: string; locale: string }) {
+  if (!CJK.test(locale) || typeof Intl.Segmenter !== "function") return text;
+  const words: string[] = [];
+  for (const { segment } of new Intl.Segmenter(locale, { granularity: "word" }).segment(text)) {
+    // Punctuation stays with the word before it.
+    if (words.length && /^[\p{P}\u3000-\u303F\uFF00-\uFF65\s]+$/u.test(segment)) words[words.length - 1] += segment;
+    else words.push(segment);
+  }
+  return (
+    <span className="phrased">
+      {words.map((w, i) => (
+        <Fragment key={i}>
+          {i > 0 && <wbr />}
+          {w}
+        </Fragment>
+      ))}
+    </span>
+  );
+}
+
 function Head({ c, t, as = "h2", size = "chapter" }: { c: Chapter; t: T; as?: "h1" | "h2"; size?: "chapter" | "hero" }) {
   const H = as;
   return (
     <>
       <p className="eyebrow text-gold-soft">{t(`chapters.${c.id}.label`)}</p>
       <H id={`${c.id}-title`} data-split className={`display ${size === "hero" ? "text-(length:--text-hero)" : "text-(length:--text-chapter)"}`}>
-        {t(`chapters.${c.id}.title`)}
+        <Phrased text={t(`chapters.${c.id}.title`)} locale={useLocale()} />
       </H>
     </>
   );
@@ -422,7 +600,7 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
           <p className="eyebrow text-gold-soft">{t(k("label"))}</p>
           <h1 id={`${c.id}-title`} data-split className="display text-(length:--text-hero)">
             <span className="sr-only">{t("name")}: </span>
-            {t(k("title"))}
+            <Phrased text={t(k("title"))} locale={ctx.locale} />
           </h1>
           <Body>{t(k("body"))}</Body>
           <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -553,7 +731,19 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
           <Head c={c} t={t} />
           <Body>{t(k("body"))}</Body>
           {/* The multi-step RFQ (Phase 9) mounts here; it must work with JS and motion off. */}
-          <div id="rfq" className="rfq-slot mt-4" />
+          <div id="rfq" className="rfq-slot mt-4">
+            <QuoteIntent
+              label={t(k("intent.label"))}
+              clear={t(k("intent.clear"))}
+              names={{
+                aPlus: t(k("intent.aPlus")),
+                a: t(k("intent.a")),
+                sample: t(k("intent.sample")),
+                packing: t(k("intent.packing")),
+                documents: t(k("intent.documents")),
+              }}
+            />
+          </div>
         </>
       );
 

@@ -219,7 +219,8 @@
             "packing": {
               "name": "Lot",
               "tag": "Emballage",
-              "text": "Une seule qualité par lot. Emballage, étiquetage et documents sont convenus sur devis."
+              "text": "Une seule qualité par lot. Emballage, étiquetage et documents sont convenus sur devis.",
+              "docs": "Selon votre marché"
             },
             "aSpec": "Spécification par lot, sur devis",
             "facts": {
@@ -228,21 +229,31 @@
               "broken": "Brisures",
               "moisture": "Humidité",
               "moq": "Commande minimum",
-              "packaging": "Emballage"
+              "packaging": "Emballage",
+              "spec": "Spécification",
+              "documents": "Documents"
             },
             "index": {
               "sample": "Échantillon",
               "packing": "Emballage"
             },
             "label": "Qualités et conditions",
-            "turn": "Carte {n} sur {total}"
+            "turn": "Carte {n} sur {total}",
+            "cta": {
+              "aPlus": "Demander A+",
+              "a": "Demander A",
+              "sample": "Commander un échantillon",
+              "packing": "Question sur l’emballage"
+            },
+            "ruler": "Ouvrir la pièce entière en gros plan"
           },
           "table": {
             "caption": "A+ et A en bref",
             "grade": "Qualité",
             "onQuote": "Sur devis",
             "availability": "Disponibilité",
-            "full": "Spécification complète"
+            "full": "Spécification complète",
+            "aNote": "Spécifiée lot par lot sur votre devis. Notre offre principale est l’A+."
           }
         },
         "sourcing": {
@@ -300,6 +311,78 @@
             }
           }
         },
+        "trust": {
+          "nav": "Confiance",
+          "label": "Confiance & documents",
+          "title": "Des papiers qui voyagent avec le lot.",
+          "body": "Plus de six ans dans le commerce himalayen. Nous fournissons les documents que demandent votre transitaire et vos propres clients : société, récolte et expédition, adaptés à votre destination.",
+          "stats": {
+            "years": "Ans de commerce",
+            "districts": "Districts de collecte",
+            "sample": "Échantillon pour commencer"
+          },
+          "listLabel": "Les documents",
+          "groups": {
+            "company": "Société",
+            "harvest": "Récolte & export",
+            "shipment": "Chaque expédition"
+          },
+          "docs": {
+            "registration": {
+              "name": "Immatriculation de la société",
+              "issuer": "Office of the Company Registrar, Népal"
+            },
+            "tax": {
+              "name": "Enregistrement PAN / TVA",
+              "issuer": "Inland Revenue Department, Népal"
+            },
+            "exim": {
+              "name": "Code import-export (EXIM)",
+              "issuer": "Département des douanes, Népal"
+            },
+            "forest": {
+              "name": "Permis de collecte et de transport",
+              "issuer": "Office forestier du district"
+            },
+            "origin": {
+              "name": "Certificat d’origine",
+              "issuer": "Chambre de commerce, par expédition"
+            },
+            "phyto": {
+              "name": "Certificat phytosanitaire",
+              "issuer": "Autorité de quarantaine végétale, par expédition"
+            },
+            "invoice": {
+              "name": "Facture commerciale & liste de colisage",
+              "issuer": "Avec chaque expédition"
+            },
+            "grade": {
+              "name": "Déclaration de qualité",
+              "issuer": "Qualité, nombre et poids, par lot"
+            },
+            "lab": {
+              "name": "Analyse de laboratoire",
+              "issuer": "Laboratoire accrédité, sur demande"
+            }
+          },
+          "fan": "Les documents, présentés en éventail de feuilles",
+          "note": "Les documents qui accompagnent un lot dépendent des règles d’importation de votre destination. Nous confirmons la liste exacte sur votre devis.",
+          "principles": {
+            "declared": {
+              "title": "La qualité par écrit",
+              "text": "Chaque devis indique la qualité, A+ ou A, et le lot est conditionné en conséquence."
+            },
+            "lot": {
+              "title": "Une qualité par lot",
+              "text": "Les qualités ne sont pas mélangées dans un lot : votre échantillon vaut pour l’ensemble."
+            },
+            "sample": {
+              "title": "L’échantillon d’abord",
+              "text": "Commencez par un échantillon payant de 5 g et examinez-le vous-même avant de vous engager sur un lot."
+            }
+          },
+          "cta": "Demander les documents pour votre marché"
+        },
         "supply": {
           "nav": "Fourniture",
           "label": "Fourniture",
@@ -321,7 +404,16 @@
           "nav": "Demander un devis",
           "label": "Demander un devis",
           "title": "Dites-nous ce dont vous avez besoin.",
-          "body": "Indiquez votre société, votre marché, la qualité et le volume : nous répondrons par un devis écrit."
+          "body": "Indiquez votre société, votre marché, la qualité et le volume : nous répondrons par un devis écrit.",
+          "intent": {
+            "label": "Votre demande porte sur",
+            "clear": "Effacer la sélection",
+            "aPlus": "Qualité A+",
+            "a": "Qualité A",
+            "sample": "Échantillon payant de 5 g",
+            "packing": "Emballage et étiquetage",
+            "documents": "Documents pour votre marché"
+          }
         }
       },
       "specs": {

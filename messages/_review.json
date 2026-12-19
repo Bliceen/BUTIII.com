@@ -12,13 +12,17 @@
       "meta",
       "products.yarsa.chapters.highlands.body",
       "products.yarsa.chapters.process.steps",
-      "products.yarsa.chapters.sourcing.body"
+      "products.yarsa.chapters.sourcing.body",
+      "products.yarsa.chapters.trust.docs",
+      "products.yarsa.chapters.trust.principles",
+      "products.yarsa.chapters.trust.body"
     ],
     "legal": [
       "products.yarsa.chapters.tradition.body",
       "info.disclaimer",
       "footer.disclaimer",
-      "products.yarsa.chapters.hero.trust.wild"
+      "products.yarsa.chapters.hero.trust.wild",
+      "products.yarsa.chapters.trust.docs"
     ],
     "normal": [
       "header",
@@ -87,6 +91,10 @@
   "confirmWithOwner": {
     "products.yarsa.chapters.process.steps": "Process steps describe the usual chain (hand collection, brushing, drying, grading, packing by grade). Confirm each step, especially 'By hand' cleaning and drying to firm/light, before launch.",
     "hubPhotos": "The chorten valley photo is Dolpa (owner). The other photos are assigned to hubs for illustration only.",
-    "products.yarsa.chapters.sourcing.altitude": "The readout shows the collection-wide 4,000–6,000 m range beside each hub. If per-hub ranges are known, replace them per hub."
+    "products.yarsa.chapters.sourcing.altitude": "The readout shows the collection-wide 4,000–6,000 m range beside each hub. If per-hub ranges are known, replace them per hub.",
+    "products.yarsa.chapters.trust.docs": "[CONFIRM WITH OWNER] Owner: 'equipped with most'. Confirm each named document and issuer before launch; remove any you cannot provide for every lot: company registration (OCR Nepal), PAN/VAT (IRD), EXIM code (Department of Customs), DFO collection & transport permits, certificate of origin (chamber of commerce), phytosanitary certificate (plant quarantine), invoice & packing list, grade declaration, lab analysis (on request; never state results we do not hold). Note: no CITES document is listed: Ophiocordyceps sinensis is not CITES-listed (verify before launch).",
+    "products.yarsa.chapters.trust.stats": "6+ years trading (owner). 4 districts and 5 g sample are established facts.",
+    "products.yarsa.chapters.trust.principles": "[CONFIRM WITH OWNER] Working principles: grade stated on every quotation and lot packed to it; grades not mixed inside a lot; 5 g paid sample first. Confirm these are kept for every order.",
+    "products.yarsa.chapters.grades.cards.ruler": "The ruler on the A+ card is drawn along the host body in the photo and labelled with the indicative length (≈ 4–5 cm). It is not a calibrated life-size scale."
   }
 }

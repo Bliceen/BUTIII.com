@@ -219,7 +219,8 @@
             "packing": {
               "name": "Lotto",
               "tag": "Imballaggio",
-              "text": "Una sola qualità per lotto. Imballaggio, etichettatura e documenti si concordano nel preventivo."
+              "text": "Una sola qualità per lotto. Imballaggio, etichettatura e documenti si concordano nel preventivo.",
+              "docs": "In base al tuo mercato"
             },
             "aSpec": "Specifiche per lotto, nel preventivo",
             "facts": {
@@ -228,21 +229,31 @@
               "broken": "Rotture",
               "moisture": "Umidità",
               "moq": "Ordine minimo",
-              "packaging": "Imballaggio"
+              "packaging": "Imballaggio",
+              "spec": "Specifica",
+              "documents": "Documenti"
             },
             "index": {
               "sample": "Campione",
               "packing": "Imballaggio"
             },
             "label": "Qualità e condizioni",
-            "turn": "Scheda {n} di {total}"
+            "turn": "Scheda {n} di {total}",
+            "cta": {
+              "aPlus": "Richiedi A+",
+              "a": "Richiedi A",
+              "sample": "Ordina un campione",
+              "packing": "Chiedi dell’imballaggio"
+            },
+            "ruler": "Apri il pezzo intero in primo piano"
           },
           "table": {
             "caption": "A+ e A in sintesi",
             "grade": "Qualità",
             "onQuote": "Da preventivo",
             "availability": "Disponibilità",
-            "full": "Specifica completa"
+            "full": "Specifica completa",
+            "aNote": "Specificata lotto per lotto nel preventivo. La nostra offerta principale è A+."
           }
         },
         "sourcing": {
@@ -300,6 +311,78 @@
             }
           }
         },
+        "trust": {
+          "nav": "Fiducia",
+          "label": "Fiducia & documenti",
+          "title": "Documenti che viaggiano con il lotto.",
+          "body": "Oltre sei anni nel commercio himalayano. Forniamo i documenti richiesti dal tuo spedizioniere doganale e dai tuoi clienti: società, raccolta e spedizione, in base alla destinazione.",
+          "stats": {
+            "years": "Anni di commercio",
+            "districts": "Distretti di raccolta",
+            "sample": "Campione per iniziare"
+          },
+          "listLabel": "I documenti",
+          "groups": {
+            "company": "Società",
+            "harvest": "Raccolta & export",
+            "shipment": "Ogni spedizione"
+          },
+          "docs": {
+            "registration": {
+              "name": "Registrazione della società",
+              "issuer": "Office of the Company Registrar, Nepal"
+            },
+            "tax": {
+              "name": "Registrazione PAN / IVA",
+              "issuer": "Inland Revenue Department, Nepal"
+            },
+            "exim": {
+              "name": "Codice import-export (EXIM)",
+              "issuer": "Dipartimento delle dogane, Nepal"
+            },
+            "forest": {
+              "name": "Permessi di raccolta e trasporto",
+              "issuer": "Ufficio forestale distrettuale"
+            },
+            "origin": {
+              "name": "Certificato d’origine",
+              "issuer": "Camera di commercio, per spedizione"
+            },
+            "phyto": {
+              "name": "Certificato fitosanitario",
+              "issuer": "Autorità di quarantena vegetale, per spedizione"
+            },
+            "invoice": {
+              "name": "Fattura commerciale & packing list",
+              "issuer": "Con ogni spedizione"
+            },
+            "grade": {
+              "name": "Dichiarazione di grado",
+              "issuer": "Grado, numero e peso, per lotto"
+            },
+            "lab": {
+              "name": "Analisi di laboratorio",
+              "issuer": "Laboratorio accreditato, su richiesta"
+            }
+          },
+          "fan": "I documenti, mostrati come un ventaglio di fogli",
+          "note": "I documenti che accompagnano un lotto dipendono dalle norme d’importazione della destinazione. Confermiamo l’elenco esatto nel preventivo.",
+          "principles": {
+            "declared": {
+              "title": "Il grado per iscritto",
+              "text": "Ogni preventivo indica il grado, A+ o A, e il lotto è confezionato di conseguenza."
+            },
+            "lot": {
+              "title": "Un grado per lotto",
+              "text": "I gradi non si mescolano in un lotto: il campione rappresenta l’intero."
+            },
+            "sample": {
+              "title": "Prima il campione",
+              "text": "Inizia con un campione a pagamento da 5 g e verificalo di persona prima di impegnarti su un lotto."
+            }
+          },
+          "cta": "Chiedi i documenti per il tuo mercato"
+        },
         "supply": {
           "nav": "Fornitura",
           "label": "Fornitura",
@@ -321,7 +404,16 @@
           "nav": "Richiedi un preventivo",
           "label": "Richiedi un preventivo",
           "title": "Diteci di cosa avete bisogno.",
-          "body": "Indicate azienda, mercato, qualità e volume: risponderemo con un preventivo scritto."
+          "body": "Indicate azienda, mercato, qualità e volume: risponderemo con un preventivo scritto.",
+          "intent": {
+            "label": "La tua richiesta riguarda",
+            "clear": "Cancella selezione",
+            "aPlus": "Grado A+",
+            "a": "Grado A",
+            "sample": "Campione a pagamento da 5 g",
+            "packing": "Imballaggio ed etichettatura",
+            "documents": "Documenti per il tuo mercato"
+          }
         }
       },
       "specs": {

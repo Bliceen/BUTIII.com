@@ -125,6 +125,7 @@ export type ChapterKind =
   | "specs" // tables, grades
   | "panel" // calm content (supply terms)
   | "timeline" // a scroll-drawn line through process steps (not pinned; as tall as its steps)
+  | "trust" // years trading, the document set as a fan of papers, working principles
   | "registry" // Next from BUTIII
   | "quote"; // RFQ + return of the object
 
@@ -151,6 +152,13 @@ export type Chapter = {
   feature?: Feature;
   /** Timeline chapters: the steps, in order. Text under chapters.<id>.steps.<id>. */
   steps?: readonly { id: string; photo: PhotoId }[];
+  /**
+   * Trust chapters: the documents, by group. Names and issuers under chapters.<id>.docs.<id>;
+   * group titles under chapters.<id>.groups.<group>.
+   */
+  documents?: readonly { group: string; docs: readonly string[] }[];
+  /** Trust chapters: figures that count up. Label under chapters.<id>.stats.<id>. */
+  stats?: readonly { id: string; value: number; suffix?: string }[];
 };
 
 export type Confirmation = "confirmed" | "draft";

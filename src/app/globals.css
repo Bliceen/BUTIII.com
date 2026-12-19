@@ -2608,7 +2608,7 @@ html[data-script="kr"] {
   }
   /* The piece rides the upper right, clear of the text block below it. */
   .gc-card[data-art="piece"] .gc-art {
-    inset: 5% -2% 52% 44%;
+    inset: 2% -3% 52% 40%;
   }
   .gc-card[data-art="piece"] .gc-art img {
     width: 100%;
@@ -2743,4 +2743,561 @@ html[data-script="kr"] {
       font-size: 1.25rem;
     }
   }
+}
+
+/* ==========================================================================
+   Phase 6 polish: request-this-grade links, the A+ ruler, the packing drawing.
+   ========================================================================== */
+@layer components {
+  /* The front card's link; cards turned away are inert (set by the drum). */
+  .gc-cta {
+    position: absolute;
+    inset-inline-end: 5%;
+    bottom: 7%;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.45em 0.95em;
+    border-radius: 999px;
+    border: 1px solid rgb(228 189 132 / 0.6);
+    background: rgb(27 29 31 / 0.72);
+    backdrop-filter: blur(6px);
+    color: var(--color-gold-soft);
+    font-size: clamp(0.6rem, 2.4cqi, 0.78rem);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    pointer-events: auto;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .gc-cta span {
+    transition: translate 0.3s ease;
+  }
+  .gc-cta:hover,
+  .gc-cta:focus-visible {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: #1b1d1f;
+  }
+  .gc-cta:hover span,
+  .gc-cta:focus-visible span {
+    translate: 0.2em 0;
+  }
+  /* The text block leaves room for the link on its right. */
+  .gc-card:has(.gc-cta) .gc-body {
+    max-width: 58%;
+  }
+
+  /* A+: the piece in a box of its own ratio, so the ruler lands on the host body. */
+  /* No transform here: it would isolate the image and stop it lightening into the card. */
+  .gc-piece {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 0;
+    aspect-ratio: 1.574;
+    pointer-events: auto;
+    cursor: zoom-in;
+  }
+  .gc-piece picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .gc-piece:focus-visible {
+    outline: 1px solid var(--color-gold-soft);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+  /* Ruler: parallel to the body, just below it, drawn in while the card holds at the front. */
+  .gc-ruler {
+    --rl: clamp(0, calc((var(--front, 1) - 0.55) * 2.6), 1);
+    position: absolute;
+    left: 9.2%;
+    top: 97%;
+    width: 61%;
+    height: 0;
+    rotate: -25.9deg;
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+  .gc-ruler i {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 5px;
+    border-top: 1px solid rgb(228 189 132 / 0.8);
+    background: repeating-linear-gradient(to right, rgb(228 189 132 / 0.55) 0 1px, transparent 1px 12.5%) top / 100% 3px no-repeat;
+    transform-origin: 0 0;
+    scale: var(--rl) 1;
+  }
+  .gc-ruler i::before,
+  .gc-ruler i::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    width: 1px;
+    height: 9px;
+    background: var(--color-gold-soft);
+  }
+  .gc-ruler i::before {
+    left: 0;
+  }
+  .gc-ruler i::after {
+    right: 0;
+    opacity: var(--rl);
+  }
+  .gc-ruler b {
+    position: absolute;
+    left: 50%;
+    top: 7px;
+    translate: -50% 0;
+    font-weight: 400;
+    font-size: clamp(0.55rem, 2.2cqi, 0.72rem);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    color: var(--color-gold-soft);
+    opacity: var(--rl);
+  }
+
+  /* Packing: the hairlines draw in as the card comes forward. */
+  .gc-draw-lines > * {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - clamp(0, calc((var(--front, 1) - 0.35) * 1.8), 1));
+  }
+  .gc-draw-text {
+    opacity: clamp(0, calc((var(--front, 1) - 0.8) * 5), 1);
+    font-family: var(--font-sans);
+  }
+
+  /* The table: A is one note across the measured rows; the request links at the foot. */
+  .gr-table td.is-quote {
+    vertical-align: middle;
+    border-inline-start: 1px solid rgb(255 255 255 / 0.06);
+  }
+  .gr-table td.is-quote strong {
+    display: block;
+    font-weight: 500;
+    font-style: normal;
+    color: var(--color-gold-soft);
+  }
+  .gr-table td.is-quote span {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.8em;
+    line-height: 1.45;
+  }
+  .gr-table tfoot td {
+    padding-top: 1rem;
+    border-bottom: 0;
+  }
+  .gr-cta {
+    display: inline-flex;
+    gap: 0.4em;
+    padding: 0.5em 1.05em;
+    border-radius: 999px;
+    border: 1px solid rgb(228 189 132 / 0.55);
+    color: var(--color-gold-soft);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .gr-cta:hover,
+  .gr-cta:focus-visible {
+    background: var(--color-gold);
+    color: #1b1d1f;
+  }
+  .gr-note-link {
+    color: var(--color-gold-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* At the form: what the buyer picked on a card. */
+  .rfq-intent {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    padding: 0.55rem 0.6rem 0.55rem 1rem;
+    border: 1px solid rgb(228 189 132 / 0.45);
+    border-radius: 999px;
+    background: rgb(184 132 70 / 0.1);
+    font-size: 0.88rem;
+  }
+  .rfq-intent .eyebrow {
+    color: var(--color-gold-soft);
+  }
+  .rfq-intent strong {
+    font-weight: 500;
+  }
+  .rfq-intent button {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    border: 1px solid rgb(237 228 211 / 0.25);
+    line-height: 1;
+  }
+  .rfq-intent button:hover,
+  .rfq-intent button:focus-visible {
+    border-color: var(--color-gold-soft);
+  }
+  @media (max-width: 767px) {
+    .gr-cta {
+      font-size: 0.72rem;
+      padding: 0.45em 0.8em;
+    }
+  }
+}
+
+/* ==========================================================================
+   Phase 7: trust. Years trading, the document set as a fan of papers, principles.
+   ========================================================================== */
+@layer components {
+  .tr-track[data-live] {
+    height: calc(var(--len) * 100lvh);
+  }
+  @media (max-width: 767px) {
+    .tr-track[data-live] {
+      height: calc(var(--len-m) * 100lvh);
+    }
+  }
+  .tr-pin {
+    position: relative;
+    display: grid;
+    gap: 3rem;
+    padding: 7rem max(1.25rem, 4vw) 3rem;
+  }
+  .tr-track[data-live] .tr-pin {
+    position: sticky;
+    top: 0;
+    height: 100lvh;
+    padding: 0;
+    overflow: hidden;
+  }
+  .tr-copy {
+    max-width: min(35rem, 100%);
+  }
+  /* Live: each paper carries its issuer, so the list keeps to the names. */
+  .tr-track[data-live] .tr-doc small {
+    display: none;
+  }
+  .tr-track[data-live] .tr-copy {
+    position: absolute;
+    z-index: 2;
+    inset-inline-start: max(1.25rem, 4vw);
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  /* Figures: large numerals over a small label. */
+  .tr-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.25rem;
+    margin-top: 0.25rem;
+  }
+  .tr-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .tr-stats dd {
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    line-height: 1;
+    color: var(--color-gold-soft);
+  }
+  .tr-stats dt {
+    margin-top: 0.3rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  /* The named documents, by group; the one whose sheet is lifted is lit. */
+  .tr-docs {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+  }
+  .tr-group {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.75rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid rgb(237 228 211 / 0.1);
+  }
+  .tr-group-name {
+    padding-top: 0.2rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+  .tr-group ul {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .tr-doc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+    width: 100%;
+    padding: 0.12rem 0;
+    text-align: start;
+    font-size: 0.86rem;
+    cursor: default;
+    transition: color 0.35s;
+  }
+  .tr-track[data-live] .tr-doc {
+    cursor: pointer;
+  }
+  .tr-doc small {
+    font-size: 0.72rem;
+    opacity: 0.5;
+  }
+  .tr-doc::before {
+    content: "";
+    align-self: center;
+    width: 0.4rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.4;
+    transition: width 0.35s, opacity 0.35s;
+  }
+  .tr-docs li[aria-current] .tr-doc,
+  .tr-doc:hover,
+  .tr-doc:focus-visible {
+    color: var(--color-gold-soft);
+  }
+  .tr-docs li[aria-current] .tr-doc::before {
+    width: 1.1rem;
+    opacity: 1;
+  }
+
+  /* ---- The fan of papers --------------------------------------------------- */
+  .df {
+    --sw: clamp(9.5rem, 12.5vw, 13.5rem);
+    position: relative;
+    height: calc(var(--sw) * 2.3);
+    pointer-events: none;
+  }
+  .df[data-live] {
+    position: absolute;
+    inset: 0 0 0 46%;
+    height: auto;
+  }
+  .df-hand {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--sw);
+    aspect-ratio: 1 / 1.414;
+    translate: -50% -44%;
+  }
+  .df-sheet {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 235%;
+    transform: rotate(calc(var(--c) * 6.5deg));
+    will-change: transform;
+  }
+  .df-paper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    padding: 11% 11% 0;
+    border-radius: 3px;
+    background:
+      radial-gradient(130% 80% at 30% 0%, rgb(255 255 255 / 0.5), transparent 60%),
+      linear-gradient(170deg, #efe6d4, #e2d5bd);
+    color: #2b231c;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.6) inset,
+      0 0 0 1px rgb(62 39 26 / 0.18),
+      0 calc(10px + 22px * var(--lift, 0)) calc(22px + 30px * var(--lift, 0)) -12px rgb(0 0 0 / calc(0.55 + 0.2 * var(--lift, 0)));
+    filter: brightness(calc(0.8 + 0.2 * var(--lift, 0)));
+    transition: filter 0.2s linear;
+  }
+  .df:not([data-live]) .df-paper {
+    filter: none;
+  }
+  /* A gold rule at the head of each sheet, a shade per group. */
+  .df-paper::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: #b88446;
+  }
+  .df-sheet[data-group="harvest"] .df-paper::before {
+    background: #8a6a3a;
+  }
+  .df-sheet[data-group="shipment"] .df-paper::before {
+    background: #3e271a;
+  }
+  .df-issuer {
+    font-size: calc(var(--sw) * 0.048);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    opacity: 0.6;
+  }
+  .df-name {
+    margin-top: 0.5em;
+    font-family: var(--font-display);
+    font-style: var(--display-style);
+    font-size: calc(var(--sw) * 0.098);
+    line-height: 1.12;
+  }
+  /* Body text, as hairlines. */
+  .df-lines {
+    position: absolute;
+    inset: 52% 11% 22%;
+    background: repeating-linear-gradient(to bottom, rgb(43 35 28 / 0.16) 0 1px, transparent 1px 9%);
+    mask-image: linear-gradient(to right, #000 70%, rgb(0 0 0 / 0.4));
+  }
+  .df-stamp {
+    position: absolute;
+    right: 10%;
+    bottom: 6%;
+    width: 24%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid rgb(140 70 40 / 0.55);
+    box-shadow: inset 0 0 0 3px rgb(239 230 212), inset 0 0 0 4px rgb(140 70 40 / 0.4);
+    rotate: -14deg;
+  }
+
+  /* ---- After the pin: principles and the link ------------------------------ */
+  .tr-after {
+    display: grid;
+    justify-items: center;
+    gap: 2.25rem;
+    padding-top: 1rem;
+  }
+  .tr-note {
+    width: min(46rem, 100%);
+    font-size: 0.8rem;
+    opacity: 0.65;
+  }
+  .tr-principles {
+    width: min(68rem, 100%);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1px;
+    background: rgb(237 228 211 / 0.1);
+    border: 1px solid rgb(237 228 211 / 0.1);
+  }
+  .tr-principles li {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.6rem 1.5rem 1.8rem;
+    background: #232629;
+  }
+  .tr-principle-no {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    color: var(--color-gold-soft);
+  }
+  .tr-principles h3 {
+    font-size: 1.55rem;
+    line-height: 1.1;
+  }
+  .tr-principles p {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    opacity: 0.72;
+  }
+
+  @media (max-width: 767px) {
+    .tr-track[data-live] .tr-copy {
+      top: auto;
+      bottom: 6.5rem;
+      inset-inline-end: 1.25rem;
+      translate: none;
+    }
+    /* The list stays for screen readers; on screen each lifted paper names itself. */
+    .tr-track[data-live] .tr-docs {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .tr-stats {
+      gap: 0.4rem 1.5rem;
+    }
+    .tr-stats dd {
+      font-size: 1.9rem;
+    }
+    .tr-group {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+    .df {
+      --sw: min(27vw, 7.6rem);
+    }
+    .df[data-live] {
+      inset: 0 0 auto;
+      height: 50lvh;
+    }
+    .df[data-live] .df-hand {
+      top: 58%;
+    }
+  }
+}
+
+/* Trust copy carries a list as well as the head: a calmer title so it all fits one screen.
+   Unlayered on purpose: the head's size is a Tailwind utility, which outranks component rules. */
+.tr-copy h2.display {
+  font-size: clamp(2.1rem, 3.4vw, 3.3rem);
+}
+@media (min-width: 768px) {
+  /* The three groups side by side, each name over its documents. */
+  .tr-docs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1.25rem;
+  }
+  .tr-docs > .eyebrow {
+    grid-column: 1 / -1;
+    margin-bottom: -0.25rem;
+  }
+  .tr-group {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0.4rem;
+  }
+  .tr-doc {
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+  .tr-doc::before {
+    display: none;
+  }
+  .tr-docs li[aria-current] .tr-doc {
+    text-decoration: underline;
+    text-decoration-color: rgb(228 189 132 / 0.6);
+    text-underline-offset: 4px;
+  }
+}
+@media (min-width: 768px) and (max-height: 820px) {
+  .tr-copy h2.display {
+    font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+  }
+  .tr-copy .measure {
+    font-size: 0.92rem;
+  }
+  .tr-stats dd {
+    font-size: 1.9rem;
+  }
+}
+
+/* CJK headings arrive as words joined by <wbr>: lines break only between them. */
+.phrased {
+  word-break: keep-all;
 }

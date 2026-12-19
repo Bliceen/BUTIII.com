@@ -3,6 +3,8 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { ease, ramp, reducedMotion } from "@/motion/sectionProgress";
 import { scrollToY } from "@/motion/store";
+import { IntentLink } from "@/components/chrome/IntentLink";
+import type { Intent } from "@/lib/rfq";
 
 export type GradeCard = {
   id: string;
@@ -19,6 +21,8 @@ export type GradeCard = {
   art: ReactNode;
   /** "photo" fills the right of the face; "piece" sits a matted piece on the card colour. */
   artKind: "photo" | "piece" | "mark";
+  /** "Request this grade": a #quote link that pre-selects the card on the form. */
+  cta?: { label: string; intent: Intent };
 };
 
 /** Scroll share of the pin over which the drum turns from the first card to the last. */
@@ -122,6 +126,9 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
         // Phones: the cards still to come sit behind the copy, so they stay faint.
         const fade = mobile && d > 0 ? Math.max(0, 1 - a * 0.75) : Math.max(0, 1 - Math.max(0, a - 1.2) * 0.8);
         card.style.opacity = fade.toFixed(3);
+        // Only the card facing you takes clicks and focus (its link, its piece).
+        const back = a > 0.5;
+        if (card.inert !== back) card.inert = back;
       });
       const near = Math.max(0, Math.min(n - 1, Math.round(pos.x)));
       if (near !== current) {
@@ -203,7 +210,10 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
       delete el.dataset.live;
       delete track.dataset.live;
       el.removeAttribute("style");
-      for (const c of items) c.removeAttribute("style");
+      for (const c of items) {
+        c.removeAttribute("style");
+        c.inert = false;
+      }
     };
   }, [indexId, label, turn]);
 
@@ -238,6 +248,12 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
                 )}
                 {c.flag && <p className="gc-flag">{c.flag}</p>}
               </div>
+              {c.cta && (
+                <IntentLink intent={c.cta.intent} className="gc-cta">
+                  {c.cta.label}
+                  <span aria-hidden>→</span>
+                </IntentLink>
+              )}
               <i className="gc-sheen" aria-hidden />
             </article>
           </li>

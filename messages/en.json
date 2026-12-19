@@ -219,7 +219,8 @@
             "packing": {
               "name": "Lot",
               "tag": "Packing",
-              "text": "One grade per lot. Packaging, labelling and documents are agreed on quotation."
+              "text": "One grade per lot. Packaging, labelling and documents are agreed on quotation.",
+              "docs": "Matched to your market"
             },
             "aSpec": "Specification per lot, on quotation",
             "facts": {
@@ -228,21 +229,31 @@
               "broken": "Broken",
               "moisture": "Moisture",
               "moq": "Minimum order",
-              "packaging": "Packaging"
+              "packaging": "Packaging",
+              "spec": "Specification",
+              "documents": "Documents"
             },
             "index": {
               "sample": "Sample",
               "packing": "Packing"
             },
             "label": "Grades and terms",
-            "turn": "Card {n} of {total}"
+            "turn": "Card {n} of {total}",
+            "cta": {
+              "aPlus": "Request A+",
+              "a": "Request A",
+              "sample": "Order a sample",
+              "packing": "Ask about packing"
+            },
+            "ruler": "Open the whole piece in close-up"
           },
           "table": {
             "caption": "A+ and A at a glance",
             "grade": "Grade",
             "onQuote": "On quotation",
             "availability": "Availability",
-            "full": "Full specification"
+            "full": "Full specification",
+            "aNote": "Specified lot by lot on your quotation. Our core supply is A+."
           }
         },
         "sourcing": {
@@ -300,6 +311,78 @@
             }
           }
         },
+        "trust": {
+          "nav": "Trust",
+          "label": "Trust & documents",
+          "title": "Paperwork that travels with the lot.",
+          "body": "Six years and more in the Himalayan trade. We work with the papers your customs broker and your own buyers ask for: company, harvest and shipping documents, matched to your destination.",
+          "stats": {
+            "years": "Years trading",
+            "districts": "Collection districts",
+            "sample": "Paid sample to start"
+          },
+          "listLabel": "The document set",
+          "groups": {
+            "company": "Company",
+            "harvest": "Harvest & export",
+            "shipment": "Each shipment"
+          },
+          "docs": {
+            "registration": {
+              "name": "Company registration",
+              "issuer": "Office of the Company Registrar, Nepal"
+            },
+            "tax": {
+              "name": "PAN / VAT registration",
+              "issuer": "Inland Revenue Department, Nepal"
+            },
+            "exim": {
+              "name": "Export–import (EXIM) code",
+              "issuer": "Department of Customs, Nepal"
+            },
+            "forest": {
+              "name": "Collection & transport permits",
+              "issuer": "District Forest Office"
+            },
+            "origin": {
+              "name": "Certificate of origin",
+              "issuer": "Chamber of commerce, per shipment"
+            },
+            "phyto": {
+              "name": "Phytosanitary certificate",
+              "issuer": "Plant quarantine authority, per shipment"
+            },
+            "invoice": {
+              "name": "Commercial invoice & packing list",
+              "issuer": "With every shipment"
+            },
+            "grade": {
+              "name": "Grade declaration",
+              "issuer": "Grade, count and weight, per lot"
+            },
+            "lab": {
+              "name": "Laboratory analysis",
+              "issuer": "Accredited laboratory, on request"
+            }
+          },
+          "fan": "The document set, shown as a fan of papers",
+          "note": "Which documents travel with a lot depends on your destination's import rules. We confirm the exact set on your quotation.",
+          "principles": {
+            "declared": {
+              "title": "Grade in writing",
+              "text": "Every quotation states the grade, A+ or A, and the lot is packed to it."
+            },
+            "lot": {
+              "title": "One grade per lot",
+              "text": "Grades are not mixed inside a lot, so your sample stands for the whole."
+            },
+            "sample": {
+              "title": "Sample before scale",
+              "text": "Start with a 5 g paid sample and inspect it in your own hands before you commit to a trade lot."
+            }
+          },
+          "cta": "Ask for the documents for your market"
+        },
         "supply": {
           "nav": "Supply",
           "label": "Supply",
@@ -321,7 +404,16 @@
           "nav": "Request a quote",
           "label": "Request a quote",
           "title": "Tell us what you need.",
-          "body": "Share your company, market, grade and volume, and we will reply with a written quotation."
+          "body": "Share your company, market, grade and volume, and we will reply with a written quotation.",
+          "intent": {
+            "label": "You are asking about",
+            "clear": "Clear selection",
+            "aPlus": "A+ grade",
+            "a": "A grade",
+            "sample": "5 g paid sample",
+            "packing": "Packing and labelling",
+            "documents": "Documents for your market"
+          }
         }
       },
       "specs": {

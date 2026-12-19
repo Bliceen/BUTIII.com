@@ -48,3 +48,29 @@ test("grades: packaging is 'agreed on quotation' and every card string exists", 
   // The grades chapter carries no film layer: the cards are its picture.
   assert.equal(chapters.find((c) => c.id === "grades")?.layer, undefined);
 });
+
+test("trust: every named document has a name and an issuer; figures are the owner's", () => {
+  const trust = chapters.find((c) => c.kind === "trust");
+  assert.ok(trust?.documents?.length);
+  const msgs = chapterMsgs[trust.id] as Record<string, Record<string, Record<string, string>>>;
+  for (const { group, docs } of trust.documents) {
+    assert.ok(msgs.groups[group], `group ${group}`);
+    for (const id of docs) for (const key of ["name", "issuer"]) assert.ok(msgs.docs[id]?.[key], `${id}.${key}`);
+  }
+  // Owner: 6+ years trading. Four collection districts. 5 g paid sample.
+  assert.deepEqual(
+    trust.stats?.map((s) => [s.id, s.value, s.suffix ?? ""]),
+    [
+      ["years", 6, "+"],
+      ["districts", 4, ""],
+      ["sample", 5, " g"],
+    ],
+  );
+  // No CITES paper: the species is not CITES-listed, so naming one would be a false claim.
+  assert.ok(!JSON.stringify(msgs.docs).includes("CITES"));
+});
+
+test("quote intent: every card's request has a name at the form", () => {
+  const intent = (chapterMsgs.quote as Record<string, Record<string, string>>).intent;
+  for (const key of ["label", "clear", "aPlus", "a", "sample", "packing", "documents"]) assert.ok(intent[key], key);
+});

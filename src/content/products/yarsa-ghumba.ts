@@ -379,6 +379,29 @@ export const yarsaGhumba = {
         { id: "dispatch", photo: "dried-wooden-tray" },
       ],
     },
+    {
+      // 12. Trust: years trading, then the document set as a fan of papers that lifts one sheet
+      // at a time beside the named list. Document names per owner ("equipped with most"); every
+      // one is flagged [CONFIRM WITH OWNER] in messages/_review.json until confirmed per lot.
+      id: "trust",
+      kind: "trust",
+      length: 2.8,
+      mobileLength: 2.6,
+      side: "left",
+      theme: "dark",
+      wipeIn: "gold-bar",
+      atmosphere: { dust: 0.25, sound: 0.6 },
+      stats: [
+        { id: "years", value: 6, suffix: "+" },
+        { id: "districts", value: 4 },
+        { id: "sample", value: 5, suffix: " g" },
+      ],
+      documents: [
+        { group: "company", docs: ["registration", "tax", "exim"] },
+        { group: "harvest", docs: ["forest", "origin", "phyto"] },
+        { group: "shipment", docs: ["invoice", "grade", "lab"] },
+      ],
+    },
     { id: "supply", kind: "panel", length: 1.4, side: "center", theme: "dark", wipeIn: "none", atmosphere: { dust: 0.3, sound: 0.6 } },
     { id: "next", kind: "registry", length: 1.6, side: "center", theme: "dark", wipeIn: "none", atmosphere: { dust: 0.4 } },
     {

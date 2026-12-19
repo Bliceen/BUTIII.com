@@ -219,7 +219,8 @@
             "packing": {
               "name": "Partie",
               "tag": "Verpackung",
-              "text": "Eine Qualität pro Partie. Verpackung, Etikettierung und Dokumente werden im Angebot vereinbart."
+              "text": "Eine Qualität pro Partie. Verpackung, Etikettierung und Dokumente werden im Angebot vereinbart.",
+              "docs": "Passend zu Ihrem Markt"
             },
             "aSpec": "Spezifikation je Partie, im Angebot",
             "facts": {
@@ -228,21 +229,31 @@
               "broken": "Bruch",
               "moisture": "Feuchte",
               "moq": "Mindestmenge",
-              "packaging": "Verpackung"
+              "packaging": "Verpackung",
+              "spec": "Spezifikation",
+              "documents": "Dokumente"
             },
             "index": {
               "sample": "Muster",
               "packing": "Verpackung"
             },
             "label": "Qualitäten und Konditionen",
-            "turn": "Karte {n} von {total}"
+            "turn": "Karte {n} von {total}",
+            "cta": {
+              "aPlus": "A+ anfragen",
+              "a": "A anfragen",
+              "sample": "Muster bestellen",
+              "packing": "Zur Verpackung fragen"
+            },
+            "ruler": "Das ganze Stück in Nahaufnahme öffnen"
           },
           "table": {
             "caption": "A+ und A im Überblick",
             "grade": "Qualität",
             "onQuote": "Laut Angebot",
             "availability": "Verfügbarkeit",
-            "full": "Vollständige Spezifikation"
+            "full": "Vollständige Spezifikation",
+            "aNote": "Spezifikation je Partie im Angebot. Unser Kernangebot ist A+."
           }
         },
         "sourcing": {
@@ -300,6 +311,78 @@
             }
           }
         },
+        "trust": {
+          "nav": "Vertrauen",
+          "label": "Vertrauen & Dokumente",
+          "title": "Papiere, die mit der Partie reisen.",
+          "body": "Seit über sechs Jahren im Himalaya-Handel. Wir arbeiten mit den Unterlagen, die Ihr Zollagent und Ihre eigenen Kunden verlangen: Firmen-, Ernte- und Versanddokumente, passend zum Bestimmungsland.",
+          "stats": {
+            "years": "Jahre im Handel",
+            "districts": "Sammelbezirke",
+            "sample": "Muster zum Einstieg"
+          },
+          "listLabel": "Die Dokumente",
+          "groups": {
+            "company": "Unternehmen",
+            "harvest": "Ernte & Export",
+            "shipment": "Jede Sendung"
+          },
+          "docs": {
+            "registration": {
+              "name": "Handelsregistereintrag",
+              "issuer": "Office of the Company Registrar, Nepal"
+            },
+            "tax": {
+              "name": "PAN- / USt-Registrierung",
+              "issuer": "Inland Revenue Department, Nepal"
+            },
+            "exim": {
+              "name": "Export-Import-Code (EXIM)",
+              "issuer": "Zollbehörde, Nepal"
+            },
+            "forest": {
+              "name": "Sammel- & Transportgenehmigungen",
+              "issuer": "Bezirksforstamt"
+            },
+            "origin": {
+              "name": "Ursprungszeugnis",
+              "issuer": "Handelskammer, je Sendung"
+            },
+            "phyto": {
+              "name": "Pflanzengesundheitszeugnis",
+              "issuer": "Pflanzenschutzbehörde, je Sendung"
+            },
+            "invoice": {
+              "name": "Handelsrechnung & Packliste",
+              "issuer": "Mit jeder Sendung"
+            },
+            "grade": {
+              "name": "Qualitätserklärung",
+              "issuer": "Qualität, Stückzahl und Gewicht je Partie"
+            },
+            "lab": {
+              "name": "Laboranalyse",
+              "issuer": "Akkreditiertes Labor, auf Anfrage"
+            }
+          },
+          "fan": "Die Dokumente, als Fächer aus Papieren dargestellt",
+          "note": "Welche Dokumente eine Partie begleiten, hängt von den Einfuhrregeln Ihres Bestimmungslandes ab. Den genauen Satz bestätigen wir im Angebot.",
+          "principles": {
+            "declared": {
+              "title": "Qualität schriftlich",
+              "text": "Jedes Angebot nennt die Qualität, A+ oder A, und die Partie wird danach gepackt."
+            },
+            "lot": {
+              "title": "Eine Qualität je Partie",
+              "text": "Qualitäten werden innerhalb einer Partie nicht gemischt; Ihr Muster steht für das Ganze."
+            },
+            "sample": {
+              "title": "Erst das Muster",
+              "text": "Beginnen Sie mit einem kostenpflichtigen 5-g-Muster und prüfen Sie es selbst, bevor Sie eine Handelspartie ordern."
+            }
+          },
+          "cta": "Dokumente für Ihren Markt anfragen"
+        },
         "supply": {
           "nav": "Lieferung",
           "label": "Lieferung",
@@ -321,7 +404,16 @@
           "nav": "Angebot anfordern",
           "label": "Angebot anfordern",
           "title": "Sagen Sie uns, was Sie brauchen.",
-          "body": "Nennen Sie Unternehmen, Markt, Qualität und Menge – wir antworten mit einem schriftlichen Angebot."
+          "body": "Nennen Sie Unternehmen, Markt, Qualität und Menge – wir antworten mit einem schriftlichen Angebot.",
+          "intent": {
+            "label": "Ihre Anfrage betrifft",
+            "clear": "Auswahl entfernen",
+            "aPlus": "Qualität A+",
+            "a": "Qualität A",
+            "sample": "5-g-Muster (kostenpflichtig)",
+            "packing": "Verpackung und Etikettierung",
+            "documents": "Dokumente für Ihren Markt"
+          }
         }
       },
       "specs": {

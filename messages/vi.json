@@ -219,7 +219,8 @@
             "packing": {
               "name": "Lô",
               "tag": "Đóng gói",
-              "text": "Mỗi lô một cấp hạng. Bao bì, nhãn và chứng từ được thỏa thuận khi báo giá."
+              "text": "Mỗi lô một cấp hạng. Bao bì, nhãn và chứng từ được thỏa thuận khi báo giá.",
+              "docs": "Theo thị trường của bạn"
             },
             "aSpec": "Thông số theo từng lô, ghi trong báo giá",
             "facts": {
@@ -228,21 +229,31 @@
               "broken": "Gãy vỡ",
               "moisture": "Độ ẩm",
               "moq": "Đặt tối thiểu",
-              "packaging": "Đóng gói"
+              "packaging": "Đóng gói",
+              "spec": "Quy cách",
+              "documents": "Chứng từ"
             },
             "index": {
               "sample": "Mẫu thử",
               "packing": "Đóng gói"
             },
             "label": "Cấp hạng và điều khoản",
-            "turn": "Thẻ {n} / {total}"
+            "turn": "Thẻ {n} / {total}",
+            "cta": {
+              "aPlus": "Hỏi giá A+",
+              "a": "Hỏi giá A",
+              "sample": "Đặt mẫu",
+              "packing": "Hỏi về đóng gói"
+            },
+            "ruler": "Xem cận cảnh cả con"
           },
           "table": {
             "caption": "A+ và A tóm tắt",
             "grade": "Cấp hạng",
             "onQuote": "Theo báo giá",
             "availability": "Nguồn cung",
-            "full": "Thông số đầy đủ"
+            "full": "Thông số đầy đủ",
+            "aNote": "Quy cách ghi theo từng lô trong báo giá. Nguồn cung chủ lực của chúng tôi là A+."
           }
         },
         "sourcing": {
@@ -300,6 +311,78 @@
             }
           }
         },
+        "trust": {
+          "nav": "Tin cậy",
+          "label": "Tin cậy & chứng từ",
+          "title": "Chứng từ đi cùng từng lô.",
+          "body": "Hơn sáu năm trong thương mại Himalaya. Chúng tôi chuẩn bị chứng từ công ty, thu hái và xuất khẩu mà đại lý hải quan và khách hàng của bạn yêu cầu, theo đúng nước đến.",
+          "stats": {
+            "years": "Năm kinh doanh",
+            "districts": "Huyện thu hái",
+            "sample": "Mẫu trả phí để bắt đầu"
+          },
+          "listLabel": "Bộ chứng từ",
+          "groups": {
+            "company": "Công ty",
+            "harvest": "Thu hái & xuất khẩu",
+            "shipment": "Mỗi lô hàng"
+          },
+          "docs": {
+            "registration": {
+              "name": "Giấy chứng nhận đăng ký công ty",
+              "issuer": "Văn phòng Đăng ký Công ty, Nepal"
+            },
+            "tax": {
+              "name": "Đăng ký PAN / VAT",
+              "issuer": "Cục Thuế nội địa, Nepal"
+            },
+            "exim": {
+              "name": "Mã xuất nhập khẩu (EXIM)",
+              "issuer": "Cục Hải quan, Nepal"
+            },
+            "forest": {
+              "name": "Giấy phép thu hái & vận chuyển",
+              "issuer": "Văn phòng Lâm nghiệp huyện"
+            },
+            "origin": {
+              "name": "Giấy chứng nhận xuất xứ",
+              "issuer": "Phòng thương mại, mỗi lô hàng"
+            },
+            "phyto": {
+              "name": "Giấy chứng nhận kiểm dịch thực vật",
+              "issuer": "Cơ quan kiểm dịch thực vật, mỗi lô hàng"
+            },
+            "invoice": {
+              "name": "Hóa đơn thương mại & phiếu đóng gói",
+              "issuer": "Kèm mỗi lô hàng"
+            },
+            "grade": {
+              "name": "Bản khai phân loại",
+              "issuer": "Loại, số con và trọng lượng, mỗi lô"
+            },
+            "lab": {
+              "name": "Phiếu kết quả phân tích",
+              "issuer": "Phòng thí nghiệm được công nhận, theo yêu cầu"
+            }
+          },
+          "fan": "Bộ chứng từ, thể hiện như xấp giấy xòe hình quạt",
+          "note": "Chứng từ đi kèm một lô tùy theo quy định nhập khẩu của nước đến. Chúng tôi xác nhận bộ chứng từ cụ thể trong báo giá.",
+          "principles": {
+            "declared": {
+              "title": "Phân loại bằng văn bản",
+              "text": "Mỗi báo giá đều ghi rõ loại, A+ hoặc A, và lô hàng được đóng đúng loại đó."
+            },
+            "lot": {
+              "title": "Mỗi lô một loại",
+              "text": "Không trộn loại trong một lô, nên mẫu đại diện cho cả lô."
+            },
+            "sample": {
+              "title": "Thử mẫu trước",
+              "text": "Bắt đầu với mẫu trả phí 5 g, tự tay kiểm tra trước khi quyết định lô thương mại."
+            }
+          },
+          "cta": "Hỏi chứng từ cho thị trường của bạn"
+        },
         "supply": {
           "nav": "Cung ứng",
           "label": "Cung ứng",
@@ -321,7 +404,16 @@
           "nav": "Yêu cầu báo giá",
           "label": "Yêu cầu báo giá",
           "title": "Hãy cho chúng tôi biết nhu cầu của bạn.",
-          "body": "Chia sẻ công ty, thị trường, loại hàng và khối lượng, chúng tôi sẽ phản hồi bằng báo giá bằng văn bản."
+          "body": "Chia sẻ công ty, thị trường, loại hàng và khối lượng, chúng tôi sẽ phản hồi bằng báo giá bằng văn bản.",
+          "intent": {
+            "label": "Bạn đang hỏi về",
+            "clear": "Bỏ chọn",
+            "aPlus": "Loại A+",
+            "a": "Loại A",
+            "sample": "Mẫu trả phí 5 g",
+            "packing": "Đóng gói và nhãn",
+            "documents": "Chứng từ cho thị trường của bạn"
+          }
         }
       },
       "specs": {
