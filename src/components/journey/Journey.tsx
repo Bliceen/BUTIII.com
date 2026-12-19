@@ -19,6 +19,8 @@ import { Pinwheel, type WheelCard } from "@/components/scenes/Pinwheel";
 import { NotifyForm } from "@/components/chrome/NotifyForm";
 import { QuoteForm, type RfqText, type GradeOption } from "@/components/chrome/QuoteForm";
 import { ContactRoutes } from "@/components/chrome/ContactRoutes";
+import { FaqList, type FaqItem } from "@/components/chrome/FaqList";
+import { FAQ, FAQ_CATS } from "@/content/faq";
 import { COMPANY, TERMS, whatsappHref } from "@/content/company";
 import { regionOptions } from "@/content/regions";
 import { qrSvg } from "@/lib/qr";
@@ -58,6 +60,8 @@ export async function Journey({ product }: { product: LiveProduct }) {
       <NextChapter key={c.id} chapter={c} ctx={ctx} />
     ) : c.kind === "quote" ? (
       <QuoteChapter key={c.id} chapter={c} ctx={ctx} />
+    ) : c.kind === "faq" ? (
+      <FaqChapter key={c.id} chapter={c} ctx={ctx} />
     ) : (
     <section
       key={c.id}
@@ -459,6 +463,88 @@ function QuoteChapter({ chapter: c, ctx: { t, root, locale } }: { chapter: Chapt
           <ContactRoutes text={text.contact} qr={qrSvg(whatsappHref(), root("rfq.contact.scan"))} />
           <p className="qt-company">{root("rfq.contact.company", { company: COMPANY.legalName, country })}</p>
         </aside>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Questions buyers ask: the heading and a "still have a question?" card on one side, the
+ * questions on the other (topic chips, search, exclusive accordion). Every answer is in the HTML
+ * and is published as FAQPage data for search engines.
+ */
+function FaqChapter({ chapter: c, ctx: { t, root } }: { chapter: Chapter; ctx: Ctx }) {
+  const k = (key: string) => `chapters.${c.id}.${key}`;
+  const vars = { g: TERMS.moqGrams, days: TERMS.replyDays, lead: TERMS.leadDays, pct: TERMS.advancePct, phone: COMPANY.phone };
+  const items: FaqItem[] = FAQ.map((f) => {
+    const label = f.action ? root(`faq.items.${f.id}.action`) : "";
+    return {
+      id: f.id,
+      cat: f.cat,
+      q: root(`faq.items.${f.id}.q`),
+      a: root(`faq.items.${f.id}.a`, vars),
+      action:
+        f.action?.type === "intent" ? (
+          <IntentLink intent={f.action.intent} className="fq-go">
+            {label}
+          </IntentLink>
+        ) : f.action?.type === "scroll" ? (
+          <ScrollLink to={f.action.to} className="fq-go">
+            {label}
+          </ScrollLink>
+        ) : undefined,
+    };
+  });
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((it) => ({ "@type": "Question", name: it.q, acceptedAnswer: { "@type": "Answer", text: it.a } })),
+  };
+  const contact = (root.raw("rfq") as RfqText).contact;
+  return (
+    <section
+      id={c.id}
+      data-chapter={c.id}
+      data-kind={c.kind}
+      data-theme={c.theme}
+      data-wipe={c.wipeIn}
+      data-side={c.side}
+      data-reveal="flow"
+      aria-labelledby={`${c.id}-title`}
+      className="chapter chapter-flow fq relative"
+    >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      <div className="fq-inner px-[max(1.25rem,4vw)]">
+        <div className="fq-side">
+          <div data-copy className="chapter-copy fq-copy">
+            <div className="scrim" aria-hidden />
+            <Head c={c} t={t} />
+            <Body>{t(k("body"))}</Body>
+          </div>
+          <aside className="fq-ask" aria-labelledby="fq-ask-title">
+            <h3 id="fq-ask-title" className="display fq-ask-title">
+              {root("faq.askTitle")}
+            </h3>
+            <p className="fq-ask-body">{root("faq.askBody", { days: TERMS.replyDays })}</p>
+            <ContactRoutes text={contact} />
+            <ScrollLink to="quote" className="btn-gold fq-ask-cta">
+              {root("faq.items.quote.action")}
+            </ScrollLink>
+          </aside>
+        </div>
+        <FaqList
+          cats={[{ id: "all", label: root("faq.cats.all") }, ...FAQ_CATS.map((id) => ({ id, label: root(`faq.cats.${id}`) }))]}
+          items={items}
+          text={{
+            filter: root("faq.filter"),
+            search: root("faq.search"),
+            count: root.raw("faq.count") as string,
+            noMatch: root("faq.noMatch", { days: TERMS.replyDays }),
+            clear: root("faq.clear"),
+            copyLink: root("faq.copyLink"),
+            copied: root("faq.copied"),
+          }}
+        />
       </div>
     </section>
   );

@@ -439,14 +439,28 @@ export const yarsaGhumba = {
         desktop: [
           { at: 0, x: 0.2, y: -0.14, scale: 0.42, feather: 0.7, opacity: 0 },
           { at: 0.15, x: 0.2, y: -0.14, scale: 0.54, feather: 0.65, opacity: 0.9 },
-          { at: 1, x: 0.2, y: -0.14, scale: 0.56, feather: 0.65, opacity: 0.9 },
+          { at: 0.82, x: 0.2, y: -0.14, scale: 0.56, feather: 0.65, opacity: 0.9 },
+          // Bows out before the questions, which have the stage to themselves.
+          { at: 1, x: 0.2, y: -0.14, scale: 0.56, feather: 0.65, opacity: 0 },
         ],
         mobile: [
           { at: 0, x: 0, y: -0.3, scale: 0.6, feather: 0.6, opacity: 0 },
           { at: 0.15, x: 0, y: -0.3, scale: 0.7, feather: 0.6, opacity: 0.3 },
-          { at: 1, x: 0, y: -0.3, scale: 0.7, feather: 0.6, opacity: 0.2 },
+          { at: 0.85, x: 0, y: -0.3, scale: 0.7, feather: 0.6, opacity: 0.2 },
+          { at: 1, x: 0, y: -0.3, scale: 0.7, feather: 0.6, opacity: 0 },
         ],
       },
+    },
+    {
+      // 16. Questions buyers ask: in flow after the quote, the stage quiet behind it. Each answer
+      // uses only owner-given facts; the full list is also published as FAQPage data.
+      id: "faq",
+      kind: "faq",
+      length: 1,
+      side: "left",
+      theme: "dark",
+      wipeIn: "gold-bar",
+      atmosphere: { dust: 0.35 },
     },
   ],
 

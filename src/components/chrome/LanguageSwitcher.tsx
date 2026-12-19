@@ -89,7 +89,7 @@ export function LanguageSwitcher({ placement }: { placement: "header" | "footer"
           id={id}
           role="dialog"
           aria-label={t("label")}
-          className={`lang-pop ${placement === "footer" ? "bottom-full mb-2" : "top-full mt-2"} absolute end-0 z-60`}
+          className={`lang-pop ${placement === "footer" ? "bottom-full mb-2 start-0" : "top-full mt-2 end-0"} absolute z-60`}
         >
           <input
             ref={input}

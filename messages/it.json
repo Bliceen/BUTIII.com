@@ -66,9 +66,19 @@
     "tagline": "Tesori dell’Himalaya",
     "language": "Lingua",
     "rights": "© {year} BUTIII. Tutti i diritti riservati.",
-    "privacy": "Privacy",
-    "terms": "Termini",
-    "disclaimer": "BUTIII fornisce materia prima vegetale destinata al commercio. Le descrizioni dei prodotti riguardano esclusivamente l’uso tradizionale e le caratteristiche fisiche e non costituiscono indicazioni sulla salute. Nulla in questo sito costituisce un consiglio medico."
+    "privacy": "Informativa sulla privacy",
+    "terms": "Condizioni d’uso e di vendita",
+    "disclaimer": "BUTIII fornisce materia prima botanica destinata al commercio. Le informazioni sul prodotto descrivono solo l’uso tradizionale e la specifica fisica; non sono indicazioni sulla salute né consigli medici. L’acquirente è responsabile di importazione, etichettatura e vendita del prodotto nel proprio paese.",
+    "about": "Yarsagumba selvatico dall’alto Himalaya del Nepal, selezionato per grado e fornito ai buyer professionali.",
+    "explore": "Esplora",
+    "contact": "Contatti",
+    "company": "Azienda",
+    "headOffice": "Sede centrale",
+    "address": "Ghattekulo, Kathmandu, Nepal",
+    "phone": "Telefono e WhatsApp",
+    "social": "Segui BUTIII",
+    "soon": "{name}, in arrivo",
+    "top": "Torna su"
   },
   "products": {
     "yarsa": {
@@ -421,6 +431,12 @@
             "packing": "Imballaggio ed etichettatura",
             "documents": "Documenti per il tuo mercato"
           }
+        },
+        "faq": {
+          "nav": "FAQ",
+          "label": "Le domande dei buyer",
+          "title": "Prima di ordinare.",
+          "body": "Risposte brevi su campioni, gradi, spedizione e pagamento. Per tutto il resto, scrivici direttamente."
         }
       },
       "specs": {
@@ -548,11 +564,11 @@
     "mainMarkets": "Mercati principali",
     "allRegions": "Tutti i paesi e le regioni",
     "city": "Città o aeroporto",
-    "incoterm": "Incoterm",
+    "incoterm": "Condizioni di consegna",
     "advise": "Non so, consigliatemi",
-    "incotermHint": "Incoterms® 2020. Se non sei sicuro, ne proporremo uno con il preventivo.",
+    "incotermHint": "Incoterms® 2020. L’offerta conferma la regola e l’aeroporto.",
     "needBy": "Necessario entro",
-    "needByHint": "Consegna prevista: 7 giorni dalla conferma d’ordine.",
+    "needByHint": "Spediamo per via aerea dal Nepal entro {days} giorni dalla conferma dell’ordine; l’offerta indica l’arrivo previsto.",
     "name": "Il tuo nome",
     "company": "Azienda",
     "email": "Email di lavoro",
@@ -586,7 +602,7 @@
       "steps": {
         "check": "Confrontiamo i lotti disponibili con qualità, quantità e mercato richiesti.",
         "quote": "Ricevi un preventivo scritto entro {days} giorni lavorativi: prezzo, imballaggio, spedizione e documenti.",
-        "ship": "Alla conferma: pagamento anticipato del {pct}%, consegna prevista entro {days} giorni."
+        "ship": "Alla conferma: pagamento anticipato del {pct}%, poi spedizione aerea dal Nepal entro {days} giorni."
       },
       "faster": "Preferisci la chat? Invia la stessa richiesta:",
       "again": "Nuova richiesta"
@@ -614,8 +630,8 @@
       "moqValue": "{g} g, campione a pagamento",
       "payment": "Pagamento",
       "paymentValue": "{pct}% anticipato",
-      "lead": "Consegna prevista",
-      "leadValue": "{days} giorni dalla conferma d’ordine",
+      "lead": "Spedizione",
+      "leadValue": "Per via aerea dal Nepal entro {days} giorni dalla conferma dell’ordine",
       "reply": "Risposta",
       "replyValue": "Preventivo scritto entro {days} giorni lavorativi"
     },
@@ -634,6 +650,120 @@
       "copyRequest": "Copia richiesta",
       "openWechat": "Apri WeChat",
       "scan": "Scansiona per chattare su WhatsApp"
+    },
+    "searchCountry": "Cerca per nome o codice",
+    "noMatch": "Nessun risultato. Prova il nome inglese o il codice di due lettere.",
+    "pickCountry": "Scegli la destinazione dell’ordine.",
+    "air": "Spedizione aerea.",
+    "airNote": "Ogni ordine parte dal Nepal per via aerea. Scegli le condizioni che preferisci o lasciati consigliare.",
+    "incoterms": {
+      "advise": "Ti suggeriamo la regola più adatta al tuo aeroporto e spedizioniere.",
+      "EXW": "Ritiri la merce da noi in Nepal.",
+      "FCA": "Sdoganiamo all’export e consegniamo al tuo spedizioniere in Nepal.",
+      "CPT": "Paghiamo il trasporto aereo fino al tuo aeroporto.",
+      "CIP": "Trasporto aereo e assicurazione merci fino al tuo aeroporto.",
+      "DAP": "Consegna al tuo indirizzo; dazi e tasse di importazione a tuo carico."
+    },
+    "privacyLink": "Informativa sulla privacy"
+  },
+  "faq": {
+    "cats": {
+      "all": "Tutte",
+      "order": "Ordine",
+      "product": "Prodotto",
+      "shipping": "Spedizione e documenti"
+    },
+    "filter": "Filtra le domande",
+    "search": "Cerca tra le domande",
+    "count": "{n} di {total}",
+    "noMatch": "Nessuna domanda corrisponde per ora. Scrivici direttamente: rispondiamo entro {days} giorni lavorativi.",
+    "clear": "Cancella ricerca",
+    "copyLink": "Copia il link a questa domanda",
+    "copied": "Link copiato",
+    "askTitle": "Hai ancora una domanda?",
+    "askBody": "Scrivici nel modo che preferisci. Rispondiamo entro {days} giorni lavorativi.",
+    "items": {
+      "sample": {
+        "q": "Posso ordinare un campione prima di un ordine più grande?",
+        "a": "Sì. L’ordine minimo è un campione a pagamento di {g} g del grado che stai valutando, così controlli di persona pezzi, misura e condizioni prima di ordinare in volume. Il campione segue le stesse condizioni di ogni ordine: pagamento anticipato del {pct}% e spedizione aerea dal Nepal.",
+        "action": "Ordina un campione"
+      },
+      "quote": {
+        "q": "Come funziona un’offerta?",
+        "a": "Invia il modulo di richiesta, oppure scrivici via e-mail, WhatsApp o WeChat. Confrontiamo i lotti disponibili con grado, quantità e destinazione e rispondiamo entro {days} giorni lavorativi con un’offerta scritta: prezzo, imballaggio, condizioni di trasporto e documenti. Nulla è vincolante finché non confermi l’offerta per iscritto.",
+        "action": "Richiedi un’offerta"
+      },
+      "payment": {
+        "q": "Come si paga?",
+        "a": "{pct}% in anticipo, alla conferma dell’offerta. L’offerta indica l’importo e le modalità di pagamento, e spediamo entro {lead} giorni dalla conferma dell’ordine."
+      },
+      "reply": {
+        "q": "Quanto tempo per una risposta?",
+        "a": "Entro {days} giorni lavorativi, con un’offerta scritta. Puoi anche contattarci direttamente via e-mail, o su WhatsApp e WeChat al {phone}."
+      },
+      "grades": {
+        "q": "Cosa significano i gradi A+ e A?",
+        "a": "I gradi suddividono i pezzi interi per misura, integrità e condizioni. A+ è il nostro grado principale: circa 1.800–2.200 pezzi per chilogrammo, lunghi circa 4–5 cm, con al massimo il 3% di pezzi rotti e al massimo il 10% di umidità. Il grado A è disponibile stagionalmente, su offerta. I valori esatti sono confermati per ogni lotto.",
+        "action": "Confronta i gradi"
+      },
+      "origin": {
+        "q": "Da dove proviene?",
+        "a": "Dai pascoli d’alta quota del Nepal occidentale, a 4.000–6.000 m, attraverso i nostri centri di raccolta di Dolpa, Jumla, Bajhang e Darchula. La stagione principale di raccolta va da maggio a giugno.",
+        "action": "Vedi i quattro centri"
+      },
+      "lot": {
+        "q": "Come posso essere sicuro che un lotto corrisponda all’offerta?",
+        "a": "Ogni offerta indica il grado e la sua specifica. Inizia con un campione a pagamento di {g} g per vedere il grado di persona, e chiedi foto del lotto prima di confermare."
+      },
+      "claims": {
+        "q": "Fate affermazioni sulla salute riguardo al prodotto?",
+        "a": "No. Descriviamo solo l’uso tradizionale e la specifica fisica, e nulla su questo sito è un consiglio medico. Le regole di vendita ed etichettatura di questi prodotti variano da paese a paese: verifica quelle valide nel tuo mercato."
+      },
+      "shipping": {
+        "q": "Come e quando spedite?",
+        "a": "Per via aerea dal Nepal. Spediamo entro {lead} giorni dalla conferma dell’ordine. Scegli le condizioni di consegna che preferisci (EXW, FCA, CPT, CIP o DAP) o lascia che te ne suggeriamo una; l’offerta conferma la regola, il percorso e l’arrivo previsto al tuo aeroporto."
+      },
+      "countries": {
+        "q": "Spedite nel mio paese?",
+        "a": "I nostri mercati principali sono Cina, Hong Kong e Vietnam, e il modulo accetta qualsiasi destinazione. Le regole di importazione di questo prodotto variano da paese a paese, quindi confermiamo con l’offerta se e come possiamo spedirti. In quanto importatore, sei responsabile dei permessi richiesti dal tuo paese."
+      },
+      "packing": {
+        "q": "Come viene imballato?",
+        "a": "L’imballaggio si concorda in offerta, in base alla quantità e al mercato. Indica le tue esigenze nel modulo, come formati o etichettatura, e l’offerta descriverà l’imballaggio per intero.",
+        "action": "Chiedi dell’imballaggio"
+      },
+      "documents": {
+        "q": "Quali documenti accompagnano una spedizione?",
+        "a": "Prepariamo i documenti di esportazione necessari alla spedizione e li elenchiamo nell’offerta. Se il tuo mercato richiede un certificato specifico, indicalo nella richiesta così possiamo confermarlo prima dell’ordine.",
+        "action": "Chiedi dei documenti"
+      }
+    }
+  },
+  "legal": {
+    "back": "Torna a BUTIII",
+    "updated": "Ultimo aggiornamento: {date}",
+    "summary": "In breve",
+    "english": "Il testo completo qui sotto è in inglese, e fa fede la versione inglese. Seguirà una traduzione.",
+    "contents": "Indice",
+    "questions": "Domande su questa pagina? Scrivi a {email}.",
+    "quote": "Richiedi un’offerta",
+    "privacy": {
+      "title": "Informativa sulla privacy",
+      "description": "Come BUTIII e Sharad Agro Industries Pvt. Ltd. raccolgono, usano e proteggono i dati che invii tramite questo sito.",
+      "p1": "Sharad Agro Industries Pvt. Ltd., Kathmandu, Nepal, è responsabile di questo sito e dei dati che ci invii.",
+      "p2": "Raccogliamo solo ciò che inserisci nei moduli di offerta e di lancio, e lo usiamo per risponderti e per preparare ed evadere il tuo ordine.",
+      "p3": "Non vendiamo i tuoi dati, e il sito non usa cookie pubblicitari o di tracciamento.",
+      "p4": "La tua richiesta raggiunge la nostra casella aziendale tramite fornitori di hosting ed e-mail, alcuni fuori dal tuo paese.",
+      "p5": "Puoi chiederci in qualsiasi momento di vedere, correggere o cancellare i tuoi dati: {email}."
+    },
+    "terms": {
+      "title": "Condizioni d’uso e di vendita",
+      "description": "Le condizioni per l’uso del sito BUTIII e per offerte e ordini con Sharad Agro Industries Pvt. Ltd.",
+      "p1": "Questo sito presenta i nostri prodotti ai buyer professionali e non costituisce un’offerta: prezzi, disponibilità e condizioni sono fissati solo in un’offerta scritta.",
+      "p2": "Un ordine diventa vincolante quando confermi un’offerta per iscritto e paghi il {pct}% in anticipo.",
+      "p3": "Spediamo per via aerea dal Nepal entro {lead} giorni dalla conferma dell’ordine, secondo l’Incoterms® indicato nell’offerta.",
+      "p4": "Le informazioni sul prodotto descrivono solo l’uso tradizionale e la specifica fisica. Non sono indicazioni sulla salute né consigli medici.",
+      "p5": "Sei responsabile di permessi di importazione, dazi e regole di vendita del prodotto nel tuo paese."
     }
   }
 }

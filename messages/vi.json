@@ -66,9 +66,19 @@
     "tagline": "Báu vật Himalaya",
     "language": "Ngôn ngữ",
     "rights": "© {year} BUTIII. Bảo lưu mọi quyền.",
-    "privacy": "Quyền riêng tư",
-    "terms": "Điều khoản",
-    "disclaimer": "BUTIII cung cấp nguyên liệu thực vật thô cho mục đích thương mại. Mô tả sản phẩm chỉ nói về cách dùng truyền thống và quy cách vật lý, không phải tuyên bố về sức khỏe. Nội dung trên trang này không phải lời khuyên y tế."
+    "privacy": "Thông báo quyền riêng tư",
+    "terms": "Điều khoản sử dụng và thương mại",
+    "disclaimer": "BUTIII cung cấp nguyên liệu thực vật thô cho thương mại. Thông tin sản phẩm chỉ mô tả công dụng truyền thống và quy cách vật lý; đây không phải tuyên bố về sức khỏe và không phải lời khuyên y tế. Người mua chịu trách nhiệm về việc nhập khẩu, ghi nhãn và bán sản phẩm tại nước mình.",
+    "about": "Đông trùng hạ thảo hoang dã từ vùng cao Himalaya của Nepal, được phân loại và cung cấp cho người mua thương mại.",
+    "explore": "Khám phá",
+    "contact": "Liên hệ",
+    "company": "Công ty",
+    "headOffice": "Trụ sở chính",
+    "address": "Ghattekulo, Kathmandu, Nepal",
+    "phone": "Điện thoại và WhatsApp",
+    "social": "Theo dõi BUTIII",
+    "soon": "{name}, sắp ra mắt",
+    "top": "Lên đầu trang"
   },
   "products": {
     "yarsa": {
@@ -421,6 +431,12 @@
             "packing": "Đóng gói và nhãn",
             "documents": "Chứng từ cho thị trường của bạn"
           }
+        },
+        "faq": {
+          "nav": "Hỏi đáp",
+          "label": "Câu hỏi của người mua",
+          "title": "Trước khi đặt hàng.",
+          "body": "Giải đáp ngắn gọn về hàng mẫu, phân loại, vận chuyển và thanh toán. Mọi câu hỏi khác, xin liên hệ trực tiếp với chúng tôi."
         }
       },
       "specs": {
@@ -548,11 +564,11 @@
     "mainMarkets": "Thị trường chính",
     "allRegions": "Tất cả quốc gia và vùng lãnh thổ",
     "city": "Thành phố hoặc sân bay",
-    "incoterm": "Điều kiện Incoterm",
+    "incoterm": "Điều kiện giao hàng",
     "advise": "Chưa rõ, xin tư vấn",
-    "incotermHint": "Incoterms® 2020. Nếu chưa rõ, chúng tôi sẽ đề xuất trong báo giá.",
+    "incotermHint": "Incoterms® 2020. Báo giá sẽ xác nhận điều kiện và sân bay.",
     "needBy": "Cần trước ngày",
-    "needByHint": "Mục tiêu giao hàng: 7 ngày kể từ khi xác nhận đơn.",
+    "needByHint": "Chúng tôi gửi hàng bằng đường hàng không từ Nepal trong vòng {days} ngày kể từ khi xác nhận đơn; báo giá sẽ nêu thời gian dự kiến đến nơi.",
     "name": "Họ tên",
     "company": "Công ty",
     "email": "Email công việc",
@@ -586,7 +602,7 @@
       "steps": {
         "check": "Chúng tôi đối chiếu các lô hiện có với hạng, số lượng và thị trường của bạn.",
         "quote": "Bạn nhận báo giá bằng văn bản trong vòng {days} ngày làm việc: giá, đóng gói, vận chuyển và giấy tờ.",
-        "ship": "Khi xác nhận: thanh toán trước {pct}%, mục tiêu giao hàng trong {days} ngày."
+        "ship": "Khi xác nhận: thanh toán trước {pct}%, sau đó gửi hàng bằng đường hàng không từ Nepal trong vòng {days} ngày."
       },
       "faster": "Thích nhắn tin hơn? Gửi cùng yêu cầu qua:",
       "again": "Yêu cầu mới"
@@ -614,8 +630,8 @@
       "moqValue": "{g} g, mẫu có tính phí",
       "payment": "Thanh toán",
       "paymentValue": "Trả trước {pct}%",
-      "lead": "Mục tiêu giao hàng",
-      "leadValue": "{days} ngày kể từ khi xác nhận đơn",
+      "lead": "Gửi hàng",
+      "leadValue": "Bằng đường hàng không từ Nepal trong vòng {days} ngày kể từ khi xác nhận đơn",
       "reply": "Phản hồi",
       "replyValue": "Báo giá bằng văn bản trong {days} ngày làm việc"
     },
@@ -634,6 +650,120 @@
       "copyRequest": "Sao chép yêu cầu",
       "openWechat": "Mở WeChat",
       "scan": "Quét để chat qua WhatsApp"
+    },
+    "searchCountry": "Tìm theo tên hoặc mã",
+    "noMatch": "Không có kết quả. Hãy thử tên tiếng Anh hoặc mã hai chữ cái.",
+    "pickCountry": "Vui lòng chọn nơi nhận đơn hàng.",
+    "air": "Vận chuyển hàng không.",
+    "airNote": "Mọi đơn hàng đều rời Nepal bằng đường hàng không. Hãy chọn điều kiện bạn muốn, hoặc để chúng tôi tư vấn.",
+    "incoterms": {
+      "advise": "Chúng tôi đề xuất điều kiện phù hợp nhất với sân bay và đơn vị giao nhận của bạn.",
+      "EXW": "Bạn nhận hàng tại chỗ chúng tôi ở Nepal.",
+      "FCA": "Chúng tôi làm thủ tục xuất khẩu và giao cho đơn vị giao nhận của bạn tại Nepal.",
+      "CPT": "Chúng tôi trả cước hàng không đến sân bay của bạn.",
+      "CIP": "Cước hàng không và bảo hiểm hàng hóa đến sân bay của bạn.",
+      "DAP": "Giao đến địa chỉ của bạn; thuế nhập khẩu và các loại thuế do bạn chịu."
+    },
+    "privacyLink": "Thông báo quyền riêng tư"
+  },
+  "faq": {
+    "cats": {
+      "all": "Tất cả",
+      "order": "Đặt hàng",
+      "product": "Sản phẩm",
+      "shipping": "Vận chuyển và chứng từ"
+    },
+    "filter": "Lọc câu hỏi",
+    "search": "Tìm câu hỏi",
+    "count": "{n} / {total}",
+    "noMatch": "Chưa có câu hỏi phù hợp. Hãy hỏi trực tiếp, chúng tôi sẽ trả lời trong {days} ngày làm việc.",
+    "clear": "Xóa tìm kiếm",
+    "copyLink": "Sao chép liên kết câu hỏi này",
+    "copied": "Đã sao chép liên kết",
+    "askTitle": "Vẫn còn thắc mắc?",
+    "askBody": "Liên hệ với chúng tôi theo cách bạn thích. Chúng tôi trả lời trong {days} ngày làm việc.",
+    "items": {
+      "sample": {
+        "q": "Tôi có thể đặt hàng mẫu trước khi đặt số lượng lớn không?",
+        "a": "Có. Đơn tối thiểu là {g} g hàng mẫu có trả phí của loại bạn đang cân nhắc, để bạn tự kiểm tra con, kích thước và tình trạng trước khi đặt số lượng lớn. Hàng mẫu theo cùng điều kiện như mọi đơn hàng: thanh toán trước {pct}% và gửi bằng đường hàng không từ Nepal.",
+        "action": "Đặt hàng mẫu"
+      },
+      "quote": {
+        "q": "Quy trình báo giá thế nào?",
+        "a": "Gửi phiếu yêu cầu, hoặc liên hệ qua email, WhatsApp hay WeChat. Chúng tôi đối chiếu các lô hiện có với loại, số lượng và nơi nhận của bạn, rồi trả lời trong {days} ngày làm việc bằng báo giá bằng văn bản: giá, đóng gói, điều kiện vận chuyển và chứng từ. Không có ràng buộc nào cho đến khi bạn xác nhận báo giá bằng văn bản.",
+        "action": "Yêu cầu báo giá"
+      },
+      "payment": {
+        "q": "Thanh toán thế nào?",
+        "a": "Trả trước {pct}% khi bạn xác nhận báo giá. Báo giá ghi rõ số tiền và cách thanh toán, và chúng tôi gửi hàng trong vòng {lead} ngày kể từ khi xác nhận đơn."
+      },
+      "reply": {
+        "q": "Bao lâu tôi nhận được phản hồi?",
+        "a": "Trong {days} ngày làm việc, kèm báo giá bằng văn bản. Bạn cũng có thể liên hệ trực tiếp qua email, hoặc WhatsApp và WeChat theo số {phone}."
+      },
+      "grades": {
+        "q": "Loại A+ và A nghĩa là gì?",
+        "a": "Phân loại sắp xếp các con nguyên vẹn theo kích thước, độ nguyên vẹn và tình trạng. A+ là loại chủ lực của chúng tôi: khoảng 1.800–2.200 con mỗi kilôgam, dài khoảng 4–5 cm, gãy tối đa 3% và độ ẩm tối đa 10%. Loại A có theo mùa, theo báo giá. Số liệu chính xác được xác nhận cho từng lô.",
+        "action": "So sánh các loại"
+      },
+      "origin": {
+        "q": "Sản phẩm đến từ đâu?",
+        "a": "Từ các đồng cỏ trên cao ở miền tây Nepal, độ cao 4.000–6.000 m, qua các điểm thu mua của chúng tôi tại Dolpa, Jumla, Bajhang và Darchula. Mùa thu hái chính là từ tháng 5 đến tháng 6.",
+        "action": "Xem bốn điểm thu mua"
+      },
+      "lot": {
+        "q": "Làm sao chắc chắn lô hàng đúng với báo giá?",
+        "a": "Mỗi báo giá đều ghi rõ loại và quy cách. Hãy bắt đầu với {g} g hàng mẫu có trả phí để tự xem loại hàng, và đề nghị ảnh chụp lô hàng trước khi xác nhận."
+      },
+      "claims": {
+        "q": "Các bạn có tuyên bố công dụng sức khỏe của sản phẩm không?",
+        "a": "Không. Chúng tôi chỉ mô tả công dụng truyền thống và quy cách vật lý, và không nội dung nào trên trang này là lời khuyên y tế. Quy định về bán và ghi nhãn những sản phẩm như vậy khác nhau giữa các nước, vì vậy vui lòng kiểm tra quy định áp dụng tại thị trường của bạn."
+      },
+      "shipping": {
+        "q": "Gửi hàng thế nào và khi nào?",
+        "a": "Bằng đường hàng không từ Nepal. Chúng tôi gửi hàng trong vòng {lead} ngày kể từ khi xác nhận đơn. Hãy chọn điều kiện giao hàng bạn muốn (EXW, FCA, CPT, CIP hoặc DAP) hoặc để chúng tôi đề xuất; báo giá sẽ xác nhận điều kiện, tuyến đường và thời gian dự kiến đến sân bay của bạn."
+      },
+      "countries": {
+        "q": "Các bạn có gửi hàng đến nước tôi không?",
+        "a": "Thị trường chính của chúng tôi là Trung Quốc, Hồng Kông và Việt Nam, và phiếu yêu cầu nhận mọi điểm đến. Quy định nhập khẩu sản phẩm này khác nhau giữa các nước, nên chúng tôi xác nhận trong báo giá việc có thể gửi đến bạn hay không và gửi như thế nào. Là bên nhập khẩu, bạn chịu trách nhiệm về mọi giấy phép mà nước bạn yêu cầu."
+      },
+      "packing": {
+        "q": "Hàng được đóng gói thế nào?",
+        "a": "Đóng gói được thỏa thuận khi báo giá, phù hợp với số lượng và thị trường của bạn. Hãy ghi nhu cầu trong phiếu yêu cầu, như quy cách gói hay nhãn, và báo giá sẽ mô tả đầy đủ cách đóng gói.",
+        "action": "Hỏi về đóng gói"
+      },
+      "documents": {
+        "q": "Lô hàng đi kèm những chứng từ nào?",
+        "a": "Chúng tôi chuẩn bị chứng từ xuất khẩu cần cho lô hàng và liệt kê trong báo giá. Nếu thị trường của bạn yêu cầu một chứng nhận cụ thể, hãy nêu trong yêu cầu để chúng tôi xác nhận trước khi bạn đặt hàng.",
+        "action": "Hỏi về chứng từ"
+      }
+    }
+  },
+  "legal": {
+    "back": "Quay lại BUTIII",
+    "updated": "Cập nhật lần cuối {date}",
+    "summary": "Tóm tắt",
+    "english": "Toàn văn bên dưới bằng tiếng Anh, và văn bản tiếng Anh là bản có hiệu lực. Bản dịch sẽ được bổ sung sau.",
+    "contents": "Mục lục",
+    "questions": "Có câu hỏi về trang này? Hãy viết cho chúng tôi tại {email}.",
+    "quote": "Yêu cầu báo giá",
+    "privacy": {
+      "title": "Thông báo quyền riêng tư",
+      "description": "Cách BUTIII và Sharad Agro Industries Pvt. Ltd. thu thập, sử dụng và bảo vệ thông tin bạn gửi qua trang web này.",
+      "p1": "Sharad Agro Industries Pvt. Ltd., Kathmandu, Nepal, chịu trách nhiệm về trang web này và thông tin bạn gửi cho chúng tôi.",
+      "p2": "Chúng tôi chỉ thu thập những gì bạn nhập vào phiếu báo giá và phiếu đăng ký nhận tin ra mắt, để trả lời bạn và chuẩn bị, thực hiện đơn hàng.",
+      "p3": "Chúng tôi không bán thông tin của bạn, và trang web không dùng cookie quảng cáo hay theo dõi.",
+      "p4": "Yêu cầu của bạn đến hộp thư doanh nghiệp của chúng tôi qua các nhà cung cấp dịch vụ lưu trữ và email, một số nằm ngoài nước bạn.",
+      "p5": "Bạn có thể yêu cầu xem, sửa hoặc xóa thông tin của mình bất cứ lúc nào: {email}."
+    },
+    "terms": {
+      "title": "Điều khoản sử dụng và thương mại",
+      "description": "Các điều khoản khi sử dụng trang web BUTIII và khi báo giá, đặt hàng với Sharad Agro Industries Pvt. Ltd.",
+      "p1": "Trang web này giới thiệu sản phẩm cho người mua thương mại và không phải là chào hàng: giá, khả năng cung cấp và điều kiện chỉ được xác lập trong báo giá bằng văn bản.",
+      "p2": "Đơn hàng có hiệu lực ràng buộc khi bạn xác nhận báo giá bằng văn bản và thanh toán trước {pct}%.",
+      "p3": "Chúng tôi gửi hàng bằng đường hàng không từ Nepal trong vòng {lead} ngày kể từ khi xác nhận đơn, theo Incoterms® ghi trong báo giá.",
+      "p4": "Thông tin sản phẩm chỉ mô tả công dụng truyền thống và quy cách vật lý, không phải tuyên bố về sức khỏe hay lời khuyên y tế.",
+      "p5": "Bạn chịu trách nhiệm về giấy phép nhập khẩu, thuế và các quy định về bán sản phẩm tại nước bạn."
     }
   }
 }

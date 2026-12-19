@@ -66,9 +66,19 @@
     "tagline": "Trésors de l’Himalaya",
     "language": "Langue",
     "rights": "© {year} BUTIII. Tous droits réservés.",
-    "privacy": "Confidentialité",
-    "terms": "Conditions",
-    "disclaimer": "BUTIII fournit des matières premières végétales destinées au négoce. Les descriptions de produits portent uniquement sur l’usage traditionnel et les caractéristiques physiques et ne constituent pas des allégations de santé. Rien sur ce site ne constitue un avis médical."
+    "privacy": "Avis de confidentialité",
+    "terms": "Conditions d’utilisation et de vente",
+    "disclaimer": "BUTIII fournit des matières premières botaniques destinées au commerce. Les informations produit décrivent uniquement l’usage traditionnel et la spécification physique ; elles ne constituent ni une allégation de santé ni un avis médical. L’acheteur est responsable de l’importation, de l’étiquetage et de la vente du produit dans son pays.",
+    "about": "Du Yarsagumba sauvage des hauts plateaux himalayens du Népal, trié par grade et fourni aux acheteurs professionnels.",
+    "explore": "Explorer",
+    "contact": "Contact",
+    "company": "Société",
+    "headOffice": "Siège",
+    "address": "Ghattekulo, Katmandou, Népal",
+    "phone": "Téléphone et WhatsApp",
+    "social": "Suivre BUTIII",
+    "soon": "{name}, bientôt",
+    "top": "Haut de page"
   },
   "products": {
     "yarsa": {
@@ -421,6 +431,12 @@
             "packing": "Emballage et étiquetage",
             "documents": "Documents pour votre marché"
           }
+        },
+        "faq": {
+          "nav": "FAQ",
+          "label": "Les questions des acheteurs",
+          "title": "Avant de commander.",
+          "body": "Des réponses courtes sur l’échantillon, les grades, l’expédition et le paiement. Pour le reste, écrivez-nous directement."
         }
       },
       "specs": {
@@ -548,11 +564,11 @@
     "mainMarkets": "Marchés principaux",
     "allRegions": "Tous les pays et régions",
     "city": "Ville ou aéroport",
-    "incoterm": "Incoterm",
+    "incoterm": "Conditions de livraison",
     "advise": "Je ne sais pas, conseillez-moi",
-    "incotermHint": "Incoterms® 2020. En cas de doute, nous en proposerons un avec le devis.",
+    "incotermHint": "Incoterms® 2020. Le devis confirme la règle et l’aéroport.",
     "needBy": "Souhaité pour le",
-    "needByHint": "Livraison visée : 7 jours après confirmation de commande.",
+    "needByHint": "Nous expédions par avion depuis le Népal sous {days} jours après confirmation de la commande ; le devis indique l’arrivée prévue.",
     "name": "Votre nom",
     "company": "Société",
     "email": "E-mail professionnel",
@@ -586,7 +602,7 @@
       "steps": {
         "check": "Nous comparons les lots disponibles à votre qualité, votre quantité et votre marché.",
         "quote": "Vous recevez un devis écrit sous {days} jours ouvrés : prix, emballage, transport et documents.",
-        "ship": "À la confirmation : paiement de {pct} % d’avance, livraison visée sous {days} jours."
+        "ship": "À la confirmation : paiement anticipé de {pct} %, puis expédition par avion depuis le Népal sous {days} jours."
       },
       "faster": "Vous préférez la messagerie ? Envoyez la même demande :",
       "again": "Nouvelle demande"
@@ -614,8 +630,8 @@
       "moqValue": "{g} g, échantillon payant",
       "payment": "Paiement",
       "paymentValue": "{pct} % d’avance",
-      "lead": "Livraison visée",
-      "leadValue": "{days} jours après confirmation de commande",
+      "lead": "Expédition",
+      "leadValue": "Par avion depuis le Népal sous {days} jours après confirmation de la commande",
       "reply": "Réponse",
       "replyValue": "Devis écrit sous {days} jours ouvrés"
     },
@@ -634,6 +650,120 @@
       "copyRequest": "Copier la demande",
       "openWechat": "Ouvrir WeChat",
       "scan": "Scannez pour discuter sur WhatsApp"
+    },
+    "searchCountry": "Rechercher par nom ou code",
+    "noMatch": "Aucun résultat. Essayez le nom anglais ou le code à deux lettres.",
+    "pickCountry": "Choisissez la destination de la commande.",
+    "air": "Fret aérien.",
+    "airNote": "Chaque commande quitte le Népal par avion. Choisissez vos conditions ou laissez-nous vous conseiller.",
+    "incoterms": {
+      "advise": "Nous proposons la règle la mieux adaptée à votre aéroport et à votre transitaire.",
+      "EXW": "Vous enlevez la marchandise chez nous au Népal.",
+      "FCA": "Nous dédouanons à l’export et remettons à votre transitaire au Népal.",
+      "CPT": "Nous payons le fret aérien jusqu’à votre aéroport.",
+      "CIP": "Fret aérien et assurance marchandise jusqu’à votre aéroport.",
+      "DAP": "Livré à votre adresse ; droits et taxes d’importation à votre charge."
+    },
+    "privacyLink": "Avis de confidentialité"
+  },
+  "faq": {
+    "cats": {
+      "all": "Toutes",
+      "order": "Commande",
+      "product": "Produit",
+      "shipping": "Expédition et documents"
+    },
+    "filter": "Filtrer les questions",
+    "search": "Rechercher une question",
+    "count": "{n} sur {total}",
+    "noMatch": "Aucune question ne correspond pour l’instant. Écrivez-nous directement : nous répondons sous {days} jours ouvrés.",
+    "clear": "Effacer la recherche",
+    "copyLink": "Copier le lien vers cette question",
+    "copied": "Lien copié",
+    "askTitle": "Une autre question ?",
+    "askBody": "Écrivez-nous par le canal de votre choix. Nous répondons sous {days} jours ouvrés.",
+    "items": {
+      "sample": {
+        "q": "Puis-je commander un échantillon avant une commande plus importante ?",
+        "a": "Oui. La commande minimale est un échantillon payant de {g} g du grade envisagé : vous vérifiez vous-même les pièces, la taille et l’état avant de commander en volume. L’échantillon suit les mêmes conditions que toute commande : paiement anticipé de {pct} % et expédition par avion depuis le Népal.",
+        "action": "Commander un échantillon"
+      },
+      "quote": {
+        "q": "Comment fonctionne un devis ?",
+        "a": "Envoyez le formulaire de demande, ou écrivez-nous par e-mail, WhatsApp ou WeChat. Nous comparons les lots disponibles à votre grade, votre quantité et votre destination, puis répondons sous {days} jours ouvrés par un devis écrit : prix, emballage, conditions de transport et documents. Rien n’engage avant votre confirmation écrite du devis.",
+        "action": "Demander un devis"
+      },
+      "payment": {
+        "q": "Comment payer ?",
+        "a": "{pct} % d’avance, à la confirmation du devis. Le devis indique le montant et le mode de paiement, et nous expédions sous {lead} jours après confirmation de la commande."
+      },
+      "reply": {
+        "q": "Sous quel délai répondez-vous ?",
+        "a": "Sous {days} jours ouvrés, avec un devis écrit. Vous pouvez aussi nous joindre directement par e-mail, ou sur WhatsApp et WeChat au {phone}."
+      },
+      "grades": {
+        "q": "Que signifient les grades A+ et A ?",
+        "a": "Les grades classent les pièces entières selon la taille, l’intégrité et l’état. A+ est notre grade principal : environ 1 800–2 200 pièces par kilogramme, 4–5 cm de long environ, au plus 3 % de pièces cassées et au plus 10 % d’humidité. Le grade A est proposé selon la saison, sur devis. Les valeurs exactes sont confirmées pour chaque lot.",
+        "action": "Comparer les grades"
+      },
+      "origin": {
+        "q": "D’où vient-il ?",
+        "a": "Des hauts pâturages de l’ouest du Népal, entre 4 000 et 6 000 m, par nos centres de collecte de Dolpa, Jumla, Bajhang et Darchula. La principale saison de collecte va de mai à juin.",
+        "action": "Voir les quatre centres"
+      },
+      "lot": {
+        "q": "Comment m’assurer qu’un lot correspond au devis ?",
+        "a": "Chaque devis précise le grade et sa spécification. Commencez par un échantillon payant de {g} g pour juger du grade par vous-même, et demandez des photos du lot avant de confirmer."
+      },
+      "claims": {
+        "q": "Faites-vous des allégations de santé sur le produit ?",
+        "a": "Non. Nous décrivons uniquement l’usage traditionnel et la spécification physique, et rien sur ce site ne constitue un avis médical. Les règles de vente et d’étiquetage de ces produits varient selon les pays : vérifiez celles qui s’appliquent sur votre marché."
+      },
+      "shipping": {
+        "q": "Comment et quand expédiez-vous ?",
+        "a": "Par avion depuis le Népal. Nous expédions sous {lead} jours après confirmation de la commande. Choisissez vos conditions de livraison (EXW, FCA, CPT, CIP ou DAP) ou laissez-nous en proposer une ; le devis confirme la règle, l’itinéraire et l’arrivée prévue à votre aéroport."
+      },
+      "countries": {
+        "q": "Livrez-vous dans mon pays ?",
+        "a": "Nos principaux marchés sont la Chine, Hong Kong et le Vietnam, et le formulaire accepte toute destination. Les règles d’importation de ce produit varient selon les pays : nous confirmons avec le devis si et comment nous pouvons vous livrer. En tant qu’importateur, vous êtes responsable des autorisations exigées par votre pays."
+      },
+      "packing": {
+        "q": "Comment est-il emballé ?",
+        "a": "L’emballage est convenu sur devis, selon votre quantité et votre marché. Indiquez vos besoins dans le formulaire, comme le conditionnement ou l’étiquetage, et le devis décrira l’emballage en détail.",
+        "action": "Se renseigner sur l’emballage"
+      },
+      "documents": {
+        "q": "Quels documents accompagnent une expédition ?",
+        "a": "Nous préparons les documents d’exportation nécessaires à l’expédition et les listons dans le devis. Si votre marché exige un certificat précis, indiquez-le dans votre demande pour que nous le confirmions avant votre commande.",
+        "action": "Se renseigner sur les documents"
+      }
+    }
+  },
+  "legal": {
+    "back": "Retour à BUTIII",
+    "updated": "Dernière mise à jour : {date}",
+    "summary": "En bref",
+    "english": "Le texte complet ci-dessous est en anglais, et c’est la version anglaise qui s’applique. Une traduction suivra.",
+    "contents": "Sommaire",
+    "questions": "Une question sur cette page ? Écrivez à {email}.",
+    "quote": "Demander un devis",
+    "privacy": {
+      "title": "Avis de confidentialité",
+      "description": "Comment BUTIII et Sharad Agro Industries Pvt. Ltd. collectent, utilisent et protègent les informations que vous envoyez via ce site.",
+      "p1": "Sharad Agro Industries Pvt. Ltd., Katmandou, Népal, est responsable de ce site et des informations que vous nous envoyez.",
+      "p2": "Nous collectons uniquement ce que vous saisissez dans les formulaires de devis et de lancement, pour vous répondre et préparer puis exécuter votre commande.",
+      "p3": "Nous ne vendons pas vos données, et le site n’utilise aucun cookie publicitaire ou de suivi.",
+      "p4": "Votre demande parvient à notre boîte professionnelle par des prestataires d’hébergement et d’e-mail, dont certains hors de votre pays.",
+      "p5": "Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos données : {email}."
+    },
+    "terms": {
+      "title": "Conditions d’utilisation et de vente",
+      "description": "Les conditions d’utilisation du site BUTIII et des devis et commandes auprès de Sharad Agro Industries Pvt. Ltd.",
+      "p1": "Ce site présente nos produits aux acheteurs professionnels. Il ne constitue pas une offre : prix, disponibilité et conditions sont fixés uniquement dans un devis écrit.",
+      "p2": "Une commande devient ferme lorsque vous confirmez un devis par écrit et payez {pct} % d’avance.",
+      "p3": "Nous expédions par avion depuis le Népal sous {lead} jours après confirmation de la commande, selon l’Incoterms® indiqué dans le devis.",
+      "p4": "Les informations produit décrivent uniquement l’usage traditionnel et la spécification physique. Elles ne constituent ni une allégation de santé ni un avis médical.",
+      "p5": "Vous êtes responsable des autorisations d’importation, des droits et des règles de vente du produit dans votre pays."
     }
   }
 }

@@ -66,9 +66,19 @@
     "tagline": "Himalayan Treasures",
     "language": "Language",
     "rights": "© {year} BUTIII. All rights reserved.",
-    "privacy": "Privacy",
-    "terms": "Terms",
-    "disclaimer": "BUTIII supplies raw botanical material for trade. Product descriptions reflect traditional use and physical specification only, and are not health claims. Nothing on this site is medical advice."
+    "privacy": "Privacy notice",
+    "terms": "Terms of use and trade",
+    "disclaimer": "BUTIII supplies raw botanical material for trade. Product information describes traditional use and physical specification only; it is not a health claim and not medical advice. Buyers are responsible for the import, labelling and sale of the product in their own country.",
+    "about": "Wild Yarsa Ghumba from the high Himalaya of Nepal, graded and supplied for trade buyers.",
+    "explore": "Explore",
+    "contact": "Contact",
+    "company": "Company",
+    "headOffice": "Head office",
+    "address": "Ghattekulo, Kathmandu, Nepal",
+    "phone": "Phone and WhatsApp",
+    "social": "Follow BUTIII",
+    "soon": "{name}, coming soon",
+    "top": "Back to top"
   },
   "products": {
     "yarsa": {
@@ -421,6 +431,12 @@
             "packing": "Packing and labelling",
             "documents": "Documents for your market"
           }
+        },
+        "faq": {
+          "nav": "FAQ",
+          "label": "Questions buyers ask",
+          "title": "Before you order.",
+          "body": "Short answers on samples, grades, shipping and payment. For anything else, ask us directly."
         }
       },
       "specs": {
@@ -548,11 +564,11 @@
     "mainMarkets": "Main markets",
     "allRegions": "All countries and regions",
     "city": "City or airport",
-    "incoterm": "Incoterm",
+    "incoterm": "Delivery terms",
     "advise": "Not sure, please advise",
-    "incotermHint": "Incoterms® 2020. If unsure, we will suggest one with the quotation.",
+    "incotermHint": "Incoterms® 2020. The quotation confirms the terms and the airport.",
     "needBy": "Needed by",
-    "needByHint": "Target delivery: 7 days from order confirmation.",
+    "needByHint": "We dispatch by air from Nepal within {days} days of order confirmation; the quotation gives the arrival estimate.",
     "name": "Your name",
     "company": "Company",
     "email": "Work email",
@@ -586,7 +602,7 @@
       "steps": {
         "check": "We check current lots against your grade, quantity and market.",
         "quote": "You receive a written quotation within {days} business days: price, packing, shipping and documents.",
-        "ship": "On confirmation: {pct}% advance payment, target delivery within {days} days."
+        "ship": "On confirmation: {pct}% advance payment, then dispatch by air from Nepal within {days} days."
       },
       "faster": "Prefer chat? Send the same request:",
       "again": "New request"
@@ -614,8 +630,8 @@
       "moqValue": "{g} g, paid sample",
       "payment": "Payment",
       "paymentValue": "{pct}% in advance",
-      "lead": "Target delivery",
-      "leadValue": "{days} days from order confirmation",
+      "lead": "Dispatch",
+      "leadValue": "By air from Nepal within {days} days of order confirmation",
       "reply": "Reply",
       "replyValue": "Written quotation within {days} business days"
     },
@@ -634,6 +650,120 @@
       "copyRequest": "Copy request",
       "openWechat": "Open WeChat",
       "scan": "Scan to chat on WhatsApp"
+    },
+    "searchCountry": "Search by name or code",
+    "noMatch": "No match. Try the English name or the two-letter code.",
+    "pickCountry": "Choose where the order is going.",
+    "air": "Air freight.",
+    "airNote": "Every order leaves Nepal by air. Pick the terms you prefer, or let us advise.",
+    "incoterms": {
+      "advise": "We suggest the best fit for your airport and forwarder.",
+      "EXW": "You collect the goods from us in Nepal.",
+      "FCA": "We clear export and hand over to your forwarder in Nepal.",
+      "CPT": "We pay the air freight to your airport.",
+      "CIP": "Air freight and cargo insurance to your airport.",
+      "DAP": "Delivered to your address; import duties and taxes are yours."
+    },
+    "privacyLink": "Privacy notice"
+  },
+  "faq": {
+    "cats": {
+      "all": "All",
+      "order": "Ordering",
+      "product": "Product",
+      "shipping": "Shipping & documents"
+    },
+    "filter": "Filter questions",
+    "search": "Search the questions",
+    "count": "{n} of {total}",
+    "noMatch": "No question matches that yet. Ask us directly and we will answer within {days} business days.",
+    "clear": "Clear search",
+    "copyLink": "Copy link to this question",
+    "copied": "Link copied",
+    "askTitle": "Still have a question?",
+    "askBody": "Write to us the way you prefer. We reply within {days} business days.",
+    "items": {
+      "sample": {
+        "q": "Can I order a sample before a larger order?",
+        "a": "Yes. The minimum order is a paid {g} g sample of the grade you are considering, so you can check the pieces, size and condition yourself before you order in volume. A sample follows the same terms as any order: {pct}% advance payment and dispatch by air from Nepal.",
+        "action": "Order a sample"
+      },
+      "quote": {
+        "q": "How does a quotation work?",
+        "a": "Send the request form, or write to us by email, WhatsApp or WeChat. We check current lots against your grade, quantity and destination, and reply within {days} business days with a written quotation: price, packing, shipping terms and documents. Nothing is binding until you confirm the quotation in writing.",
+        "action": "Request a quote"
+      },
+      "payment": {
+        "q": "How do I pay?",
+        "a": "{pct}% in advance, when you confirm the quotation. The quotation states the amount and how to pay, and we dispatch within {lead} days of order confirmation."
+      },
+      "reply": {
+        "q": "How soon will you reply?",
+        "a": "Within {days} business days, with a written quotation. You can also reach us directly by email, or on WhatsApp and WeChat at {phone}."
+      },
+      "grades": {
+        "q": "What do grades A+ and A mean?",
+        "a": "Grades sort whole pieces by size, completeness and condition. A+ is our core grade: approximately 1,800–2,200 pieces per kilogram, about 4–5 cm long, with at most 3% broken pieces and at most 10% moisture. A is offered seasonally, on quotation. The exact figures are confirmed for each lot.",
+        "action": "Compare the grades"
+      },
+      "origin": {
+        "q": "Where does it come from?",
+        "a": "From the high pastures of western Nepal, at 4,000–6,000 m, through our collection hubs in Dolpa, Jumla, Bajhang and Darchula. The main collection season is May to June.",
+        "action": "See the four hubs"
+      },
+      "lot": {
+        "q": "How can I be sure a lot matches the quotation?",
+        "a": "Each quotation names the grade and its specification. Start with a {g} g paid sample to see the grade for yourself, and ask for photographs of the lot before you confirm."
+      },
+      "claims": {
+        "q": "Do you make health claims about the product?",
+        "a": "No. We describe traditional use and physical specification only, and nothing on this site is medical advice. Rules on how such products may be sold and labelled differ by country, so please check what applies in your market."
+      },
+      "shipping": {
+        "q": "How and when do you ship?",
+        "a": "By air from Nepal. We dispatch within {lead} days of order confirmation. Choose the delivery terms you prefer (EXW, FCA, CPT, CIP or DAP) or let us suggest one; the quotation confirms the terms, the route and the arrival estimate for your airport."
+      },
+      "countries": {
+        "q": "Do you ship to my country?",
+        "a": "Our main markets are China, Hong Kong and Vietnam, and the request form accepts any destination. Import rules for this product differ by country, so we confirm with the quotation whether and how we can ship to you. As the importer, you are responsible for any permits your country requires."
+      },
+      "packing": {
+        "q": "How is it packed?",
+        "a": "Packing is agreed on quotation, to suit your quantity and your market. Note any needs in the request form, such as unit sizes or labelling, and the quotation will describe the packing in full.",
+        "action": "Ask about packing"
+      },
+      "documents": {
+        "q": "Which documents come with a shipment?",
+        "a": "We prepare the export documents a shipment needs and list them in the quotation. If your market requires a specific certificate, name it in your request so we can confirm it before you order.",
+        "action": "Ask about documents"
+      }
+    }
+  },
+  "legal": {
+    "back": "Back to BUTIII",
+    "updated": "Last updated {date}",
+    "summary": "In short",
+    "english": "The full text below is in English, and the English text is the version that applies. A translation will follow.",
+    "contents": "Contents",
+    "questions": "Questions about this page? Write to {email}.",
+    "quote": "Request a quote",
+    "privacy": {
+      "title": "Privacy notice",
+      "description": "How BUTIII and Sharad Agro Industries Pvt. Ltd. collect, use and protect the details you send through this website.",
+      "p1": "Sharad Agro Industries Pvt. Ltd., Kathmandu, Nepal, is responsible for this website and for the details you send us.",
+      "p2": "We collect only what you type into the quote and launch forms, and use it to answer you and to prepare and fulfil your order.",
+      "p3": "We do not sell your details, and the site uses no advertising or tracking cookies.",
+      "p4": "Your request reaches our business inbox through service providers for hosting and email, some of them outside your country.",
+      "p5": "You can ask us at any time to see, correct or delete your details: {email}."
+    },
+    "terms": {
+      "title": "Terms of use and trade",
+      "description": "The terms for using the BUTIII website and for quotations and orders with Sharad Agro Industries Pvt. Ltd.",
+      "p1": "This site describes our products for trade buyers. It is not an offer: prices, availability and terms are set only in a written quotation.",
+      "p2": "An order is binding once you confirm a quotation in writing and pay {pct}% in advance.",
+      "p3": "We dispatch by air from Nepal within {lead} days of order confirmation, on the Incoterms® stated in the quotation.",
+      "p4": "Product information describes traditional use and physical specification only. It is not a health claim or medical advice.",
+      "p5": "You are responsible for import permits, duties and the rules on selling the product in your country."
     }
   }
 }

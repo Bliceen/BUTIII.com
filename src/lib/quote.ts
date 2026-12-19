@@ -10,7 +10,7 @@ export const GRADES = ["aPlus", "a", "sample"] as const;
 export const UNITS = ["g", "kg"] as const;
 export const EXTRAS = ["packing", "documents"] as const;
 /** Incoterms 2020 rules for any mode of transport (Nepal is landlocked; FOB/CIF are sea-only). */
-export const INCOTERMS = ["advise", "EXW", "FCA", "CPT", "CIP", "DAP", "DDP"] as const;
+export const INCOTERMS = ["advise", "EXW", "FCA", "CPT", "CIP", "DAP"] as const;
 export const CHANNELS = ["email", "whatsapp", "wechat"] as const;
 
 export type Grade = (typeof GRADES)[number];

@@ -13,7 +13,7 @@ import { Atmosphere } from "@/motion/Atmosphere";
 import { Headlines } from "@/motion/Headlines";
 import { PhotoWarmup } from "@/motion/PhotoWarmup";
 import { Preloader } from "@/components/loader/Preloader";
-import { COMPANY } from "@/content/company";
+import { COMPANY, SOCIAL } from "@/content/company";
 import { SITE } from "@/lib/site";
 
 export default async function Home() {
@@ -34,7 +34,14 @@ export default async function Home() {
     url: SITE,
     logo: `${SITE}/brand/lockup-gold.webp`,
     email: COMPANY.email,
-    address: { "@type": "PostalAddress", addressCountry: COMPANY.country },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: COMPANY.office.locality,
+      addressLocality: COMPANY.office.city,
+      addressCountry: COMPANY.country,
+    },
+    ...(COMPANY.registrationNo ? { identifier: COMPANY.registrationNo } : {}),
+    ...(SOCIAL.some((s) => s.href) ? { sameAs: SOCIAL.flatMap((s) => (s.href ? [s.href] : [])) } : {}),
     contactPoint: [
       {
         "@type": "ContactPoint",

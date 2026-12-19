@@ -16,19 +16,43 @@ export const COMPANY = {
   /** The owner uses the same number on WeChat. [CONFIRM WITH OWNER] that it is findable by phone. */
   wechat: "+977 9860463662",
   website: "butiii.com",
+  /** Head office (owner, Phase 10). Shown localised via footer.address. */
+  office: { locality: "Ghattekulo", city: "Kathmandu" },
+  /**
+   * Company registration number. [OWNER UPDATE] Not given yet: the footer and structured data
+   * show it automatically once filled in here.
+   */
+  registrationNo: null as string | null,
 } as const;
+
+/**
+ * Social accounts. [OWNER UPDATE] The links are not given yet: each icon shows as "coming soon"
+ * until its href is filled in, then becomes a real link (footer, structured data sameAs).
+ */
+export const SOCIAL: readonly { id: "facebook" | "instagram" | "linkedin" | "youtube" | "tiktok"; name: string; href: string | null }[] = [
+  { id: "facebook", name: "Facebook", href: null },
+  { id: "instagram", name: "Instagram", href: null },
+  { id: "linkedin", name: "LinkedIn", href: null },
+  { id: "youtube", name: "YouTube", href: null },
+  { id: "tiktok", name: "TikTok", href: null },
+];
 
 /** Trade terms stated on the site. Each is an owner-given fact, not a default. */
 export const TERMS = {
   /** Minimum order: a paid sample. */
   moqGrams: 5,
-  /** Lead time from order confirmation. */
+  /** Dispatch from Nepal, by air, within this many days of order confirmation (owner, Phase 10). */
   leadDays: 7,
   /** Payment in advance, percent. */
   advancePct: 100,
   /** Written quotation within this many business days (owner agreed in Phase 9). */
   replyDays: 2,
+  /** Shipping mode for now (owner, Phase 10): air freight only. */
+  mode: "air",
 } as const;
+
+/** The date the privacy notice and terms were last changed (shown on both pages). */
+export const LEGAL_UPDATED = "2026-12-19";
 
 export const telHref = `tel:+${COMPANY.phoneDigits}`;
 

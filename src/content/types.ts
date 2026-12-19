@@ -127,7 +127,8 @@ export type ChapterKind =
   | "timeline" // a scroll-drawn line through process steps (not pinned; as tall as its steps)
   | "trust" // years trading, the document set as a fan of papers, working principles
   | "registry" // Next from BUTIII
-  | "quote"; // RFQ + return of the object
+  | "quote" // RFQ + return of the object
+  | "faq"; // questions buyers ask (in flow, after the quote)
 
 /** Hand-off at a chapter's top edge: none, or a faint gold hairline. */
 export type Wipe = "none" | "gold-bar";

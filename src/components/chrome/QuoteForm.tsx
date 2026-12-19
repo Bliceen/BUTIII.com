@@ -6,6 +6,7 @@ import { TERMS } from "@/content/company";
 import type { Region } from "@/content/regions";
 import { DepotButton, type DepotPhase } from "@/components/ui/DepotButton";
 import { ContactRoutes, CopyButton, type ContactText } from "./ContactRoutes";
+import { CountryPicker } from "./CountryPicker";
 
 export type RfqText = {
   sheet: string;
@@ -24,10 +25,16 @@ export type RfqText = {
   choose: string;
   mainMarkets: string;
   allRegions: string;
+  searchCountry: string;
+  noMatch: string;
+  pickCountry: string;
   city: string;
+  air: string;
+  airNote: string;
   incoterm: string;
   advise: string;
   incotermHint: string;
+  incoterms: Record<(typeof INCOTERM_CHOICES)[number], string>;
   needBy: string;
   needByHint: string;
   name: string;
@@ -49,6 +56,7 @@ export type RfqText = {
   reviewTitle: string;
   edit: string;
   privacy: string;
+  privacyLink: string;
   invalid: string;
   ok: {
     title: string;
@@ -72,6 +80,8 @@ export type GradeOption = { id: "aPlus" | "a" | "sample"; name: string; note: st
 type Outcome = { kind: "ok" | "direct" | "failed"; ref: string; email: string; channel: string; rows: [string, string][] };
 
 const STEPS = ["product", "delivery", "contact", "review"] as const;
+/** Air-freight terms (Incoterms® 2020 rules for any mode); "advise" lets BUTIII suggest one. */
+const INCOTERM_CHOICES = ["advise", "EXW", "FCA", "CPT", "CIP", "DAP"] as const;
 const DRAFT = "butiii.rfq.draft";
 /** Which step holds each field, to send the buyer back to the one the server questioned. */
 const FIELD_STEP: Record<string, number> = { quantity: 0, country: 1, needBy: 1, name: 2, company: 2, email: 2, phone: 2 };
@@ -139,7 +149,7 @@ export function QuoteForm({
       [text.quantity, v("quantity") ? `${v("quantity")} ${v("unit")}` : ""],
       [text.extras, extras.join(", ")],
       [text.country, [countryName, v("city")].filter(Boolean).join(", ")],
-      [text.incoterm, v("incoterm") === "advise" ? text.advise : v("incoterm")],
+      [text.incoterm, v("incoterm") === "advise" ? text.advise : v("incoterm") ? `${v("incoterm")} · ${text.incoterms[v("incoterm") as "EXW"] ?? ""}` : ""],
       [text.needBy, v("needBy")],
       [text.company, v("company")],
       [text.name, v("name")],
@@ -196,6 +206,8 @@ export function QuoteForm({
           } else el.value = v;
         }
       }
+      // Let enhanced controls (the destination picker) show what the draft restored.
+      for (const el of f.querySelectorAll("select")) el.dispatchEvent(new Event("change"));
     } else applyIntent(readIntent());
     const pickedUnit = f.querySelector<HTMLInputElement>('input[name="unit"]:checked')?.value;
     const pickedChannel = f.querySelector<HTMLInputElement>('input[name="channel"]:checked')?.value;
@@ -203,7 +215,8 @@ export function QuoteForm({
     // Synchronising with the browser after hydration: draft, local date, then the stepped mode.
     if (pickedUnit === "kg") setUnit("kg");
     if (pickedChannel === "whatsapp" || pickedChannel === "wechat") setChannel(pickedChannel);
-    setToday(new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 10));
+    // Earliest sensible "needed by": dispatch is within the lead time of confirmation.
+    setToday(new Date(d.getTime() - d.getTimezoneOffset() * 60_000 + TERMS.leadDays * 86_400_000).toISOString().slice(0, 10));
     setReady(true);
 
     const onIntent = (e: Event) => {
@@ -247,8 +260,13 @@ export function QuoteForm({
     if (!set) return true;
     for (const el of set.querySelectorAll<HTMLInputElement>("input, select, textarea")) {
       if (!el.checkValidity()) {
-        el.reportValidity();
-        el.focus();
+        // A select dressed as the paper picker: the picker shows the message and takes focus.
+        const proxy = el.dataset.proxy ? document.getElementById(el.dataset.proxy) : null;
+        if (proxy) proxy.focus();
+        else {
+          el.reportValidity();
+          el.focus();
+        }
         return false;
       }
     }
@@ -488,47 +506,25 @@ export function QuoteForm({
               <label className="qf-label" htmlFor="qf-country">
                 {text.country}
               </label>
-              <select id="qf-country" name="country" required defaultValue="" autoComplete="country">
-                <option value="" disabled>
-                  {text.choose}
-                </option>
-                <optgroup label={text.mainMarkets}>
-                  {regions.top.map((r) => (
-                    <option key={r.code} value={r.code}>
-                      {r.name}
-                    </option>
-                  ))}
-                </optgroup>
-                <optgroup label={text.allRegions}>
-                  {regions.rest.map((r) => (
-                    <option key={r.code} value={r.code}>
-                      {r.name}
-                    </option>
-                  ))}
-                </optgroup>
-              </select>
+              <CountryPicker
+                id="qf-country"
+                name="country"
+                regions={regions}
+                text={{
+                  choose: text.choose,
+                  mainMarkets: text.mainMarkets,
+                  allRegions: text.allRegions,
+                  search: text.searchCountry,
+                  noMatch: text.noMatch,
+                  pick: text.pickCountry,
+                }}
+              />
             </div>
             <div className="qf-field">
               <label className="qf-label" htmlFor="qf-city">
                 {text.city} <em>{text.optional}</em>
               </label>
-              <input id="qf-city" name="city" type="text" maxLength={120} autoComplete="address-level2" />
-            </div>
-            <div className="qf-field">
-              <label className="qf-label" htmlFor="qf-inco">
-                {text.incoterm} <em>{text.optional}</em>
-              </label>
-              <select id="qf-inco" name="incoterm" defaultValue="advise" aria-describedby="qf-inco-hint">
-                <option value="advise">{text.advise}</option>
-                {["EXW", "FCA", "CPT", "CIP", "DAP", "DDP"].map((x) => (
-                  <option key={x} value={x}>
-                    {x}
-                  </option>
-                ))}
-              </select>
-              <p id="qf-inco-hint" className="qf-hint">
-                {text.incotermHint}
-              </p>
+              <input id="qf-city" name="city" type="text" placeholder=" " maxLength={120} autoComplete="address-level2" />
             </div>
             <div className="qf-field">
               <label className="qf-label" htmlFor="qf-date">
@@ -536,10 +532,35 @@ export function QuoteForm({
               </label>
               <input id="qf-date" name="needBy" type="date" min={today} aria-describedby="qf-date-hint" />
               <p id="qf-date-hint" className="qf-hint">
-                {text.needByHint}
+                {fill(text.needByHint, { days: TERMS.leadDays })}
               </p>
             </div>
           </div>
+          <fieldset className="qf-field qf-inco" aria-describedby="qf-inco-hint">
+            <legend className="qf-label">
+              {text.incoterm} <em>{text.optional}</em>
+            </legend>
+            <p className="qf-air">
+              <svg viewBox="0 0 24 24" aria-hidden>
+                <path d="M21 15.5v-1.6l-8-5V3.6a1.6 1.6 0 0 0-3.2 0v5.3l-8 5v1.6l8-2.4v4.6l-2.2 1.6v1.3L11.4 20l3.8 1.1v-1.3L13 18.2v-4.6z" />
+              </svg>
+              <span>
+                <strong>{text.air}</strong> {text.airNote}
+              </span>
+            </p>
+            <div className="qf-incos">
+              {INCOTERM_CHOICES.map((x) => (
+                <label key={x} className="qf-inco-opt" data-wide={x === "advise" || undefined}>
+                  <input type="radio" name="incoterm" value={x} defaultChecked={x === "advise"} />
+                  <span className="qf-inco-code">{x === "advise" ? text.advise : x}</span>
+                  <span className="qf-inco-desc">{text.incoterms[x]}</span>
+                </label>
+              ))}
+            </div>
+            <p id="qf-inco-hint" className="qf-hint">
+              {text.incotermHint}
+            </p>
+          </fieldset>
           <div className="qf-nav">
             <button type="button" className="qf-back" onClick={() => go(0)}>
               {text.back}
@@ -560,13 +581,13 @@ export function QuoteForm({
               <label className="qf-label" htmlFor="qf-name">
                 {text.name}
               </label>
-              <input id="qf-name" name="name" type="text" required maxLength={120} autoComplete="name" />
+              <input id="qf-name" name="name" type="text" placeholder=" " required maxLength={120} autoComplete="name" />
             </div>
             <div className="qf-field">
               <label className="qf-label" htmlFor="qf-company">
                 {text.company}
               </label>
-              <input id="qf-company" name="company" type="text" required maxLength={160} autoComplete="organization" />
+              <input id="qf-company" name="company" type="text" placeholder=" " required maxLength={160} autoComplete="organization" />
             </div>
             <div className="qf-field">
               <label className="qf-label" htmlFor="qf-email">
@@ -587,7 +608,7 @@ export function QuoteForm({
               <label className="qf-label" htmlFor="qf-web">
                 {text.web} <em>{text.optional}</em>
               </label>
-              <input id="qf-web" name="web" type="text" maxLength={200} autoComplete="url" inputMode="url" />
+              <input id="qf-web" name="web" type="text" placeholder=" " maxLength={200} autoComplete="url" inputMode="url" />
             </div>
           </div>
           <fieldset className="qf-field qf-channel">
@@ -608,6 +629,7 @@ export function QuoteForm({
             <input
               id="qf-phone"
               name="phone"
+              placeholder=" "
               type="text"
               maxLength={60}
               autoComplete="tel"
@@ -656,7 +678,12 @@ export function QuoteForm({
         </section>
 
         <div className="qf-send">
-          <p className="qf-privacy">{text.privacy}</p>
+          <p className="qf-privacy">
+            {text.privacy}{" "}
+            <a href={`/${locale}/privacy`} target="_blank" rel="noopener">
+              {text.privacyLink}
+            </a>
+          </p>
           <DepotButton phase={phase} label={text.submit} busyLabel={text.sending} doneLabel={text.sent} onDriven={() => driven.current()} />
           <p className="sr-only" role="status" aria-live="polite">
             {phase === "running" ? text.sending : phase === "done" ? text.sent : ""}

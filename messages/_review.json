@@ -18,7 +18,12 @@
       "products.yarsa.chapters.trust.body",
       "rfq.terms",
       "rfq.contact",
-      "rfq.ok"
+      "rfq.ok",
+      "faq.items",
+      "legal",
+      "footer.address",
+      "rfq.incoterms",
+      "rfq.airNote"
     ],
     "legal": [
       "products.yarsa.chapters.tradition.body",
@@ -28,7 +33,11 @@
       "products.yarsa.chapters.trust.docs",
       "registry.notifyNote",
       "rfq.privacy",
-      "rfq.terms"
+      "rfq.terms",
+      "faq.items.claims",
+      "faq.items.countries",
+      "faq.items.documents",
+      "legal"
     ],
     "normal": [
       "header",
@@ -36,7 +45,10 @@
       "locale",
       "loader",
       "registry",
-      "products.yarsa.chapters"
+      "products.yarsa.chapters",
+      "faq.cats",
+      "faq.search",
+      "legal.summary"
     ]
   },
   "locales": {
@@ -104,9 +116,14 @@
     "products.yarsa.chapters.grades.cards.ruler": "The ruler on the A+ card is drawn along the host body in the photo and labelled with the indicative length (≈ 4–5 cm). It is not a calibrated life-size scale.",
     "products.next02": "No. 02 is shown only by its code name 'Buzz Button' (owner). The species (Acmella oleracea / Spilanthes acmella) is deliberately kept out of messages and markup until reveal. 'Buzz Button' stays in English in every locale as a code name; translate it at reveal if wanted.",
     "registry.notify": "Notify-me form: emails go wherever LEADS_WEBHOOK_URL (or RESEND_API_KEY + LEADS_EMAIL_TO) points. Until one is set in Vercel, production politely says sign-ups open shortly. A privacy notice for collected emails is due with the footer pages (Phase 10); legal review per market (PIPL in China, PDPO in Hong Kong, Decree 13 in Vietnam, GDPR in DE/FR/IT).",
-    "rfq.terms": "Phase 9 terms as given by the owner: minimum order 5 g paid sample; payment 100% in advance; 'target delivery: 7 days from order confirmation'; written quotation within 2 business days. Confirm whether the 7 days means dispatch from Nepal or arrival at the buyer for every destination (shown as 'target delivery'). Values live in src/content/company.ts (TERMS).",
+    "rfq.terms": "Resolved (Phase 10): the 7 days mean dispatch from Nepal by air within 7 days of order confirmation.",
     "rfq.contact": "Contact routes (owner): email butiii.sharadagro@gmail.com, WhatsApp and WeChat +977 9860463662, company Sharad Agro Industries Pvt. Ltd., Nepal. [CONFIRM WITH OWNER] that the WeChat account can be found by this phone number (WeChat search by number can be switched off in its privacy settings); a WeChat QR image from the owner's app would be a better route for China buyers.",
     "rfq.regions": "Destination list is every inhabited ISO country/region, names from CLDR in the visitor's language (e.g. 'Hong Kong SAR China'). Remove any destination BUTIII cannot ship to in src/content/regions.ts.",
-    "rfq.incoterms": "Incoterms offered: not sure / EXW, FCA, CPT, CIP, DAP, DDP (rules for any transport mode; FOB and CIF are sea-only and left out because Nepal is landlocked). Confirm which terms the owner actually quotes."
+    "rfq.incoterms": "Owner (Phase 10): air shipments for now. Offered: advise, EXW, FCA, CPT, CIP, DAP (Incoterms 2020 any-mode rules); DDP removed. [CONFIRM WITH OWNER] each one is actually quoted, and the Nepal handover place for EXW/FCA.",
+    "faq.items.lot": "[CONFIRM WITH OWNER] that photographs of a lot can be sent on request before confirmation.",
+    "faq.items.countries": "[CONFIRM WITH OWNER] any destination BUTIII cannot ship to (then remove it from src/content/regions.ts).",
+    "faq.items.documents": "Kept generic (export documents listed in the quotation). Matches the trust chapter: owner 'equipped with most'.",
+    "legal": "DRAFT privacy notice and terms (src/content/legal.ts). Lawyer review before launch: Nepal Privacy Act 2075, China PIPL, Vietnam Decree 13/2023, EU/UK GDPR; liability cap, governing law (Nepal, Kathmandu courts) and claims period ('promptly') are proposals. Full text is English; translate after review (Phase 11).",
+    "footer": "Head office Ghattekulo, Kathmandu (owner). Registration number and social links pending: fill COMPANY.registrationNo and SOCIAL hrefs in src/content/company.ts."
   }
 }

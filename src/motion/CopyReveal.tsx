@@ -45,7 +45,23 @@ export function CopyReveal() {
       });
       ScrollTrigger.refresh();
     });
-    return () => mm.revert();
+    // The page changes height after hydration (the quote sheet folds into steps, the FAQ gains its
+    // tools, a receipt replaces the sheet): re-measure so the copy below still reveals on arrival.
+    let last = document.body.scrollHeight;
+    let timer = 0;
+    const ro = new ResizeObserver(() => {
+      const h = document.body.scrollHeight;
+      if (Math.abs(h - last) < 2) return;
+      last = h;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(document.body);
+    return () => {
+      ro.disconnect();
+      clearTimeout(timer);
+      mm.revert();
+    };
   }, []);
   return null;
 }

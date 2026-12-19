@@ -66,9 +66,19 @@
     "tagline": "Schätze des Himalaya",
     "language": "Sprache",
     "rights": "© {year} BUTIII. Alle Rechte vorbehalten.",
-    "privacy": "Datenschutz",
-    "terms": "AGB",
-    "disclaimer": "BUTIII liefert pflanzliche Rohware für den Handel. Produktbeschreibungen betreffen ausschließlich die traditionelle Verwendung und physische Spezifikation und sind keine gesundheitsbezogenen Angaben. Nichts auf dieser Website ist eine medizinische Beratung."
+    "privacy": "Datenschutzhinweis",
+    "terms": "Nutzungs- und Handelsbedingungen",
+    "disclaimer": "BUTIII liefert pflanzliche Rohware für den Handel. Produktangaben beschreiben nur die traditionelle Verwendung und die physische Spezifikation; sie sind keine gesundheitsbezogenen Angaben und kein medizinischer Rat. Käufer sind für Einfuhr, Kennzeichnung und Verkauf des Produkts in ihrem Land verantwortlich.",
+    "about": "Wilder Yarsagumba aus dem Hochhimalaya Nepals, sortiert und geliefert für gewerbliche Einkäufer.",
+    "explore": "Entdecken",
+    "contact": "Kontakt",
+    "company": "Unternehmen",
+    "headOffice": "Hauptsitz",
+    "address": "Ghattekulo, Kathmandu, Nepal",
+    "phone": "Telefon und WhatsApp",
+    "social": "BUTIII folgen",
+    "soon": "{name}, demnächst",
+    "top": "Nach oben"
   },
   "products": {
     "yarsa": {
@@ -421,6 +431,12 @@
             "packing": "Verpackung und Etikettierung",
             "documents": "Dokumente für Ihren Markt"
           }
+        },
+        "faq": {
+          "nav": "FAQ",
+          "label": "Häufige Fragen von Einkäufern",
+          "title": "Bevor Sie bestellen.",
+          "body": "Kurze Antworten zu Muster, Qualitäten, Versand und Zahlung. Für alles Weitere fragen Sie uns direkt."
         }
       },
       "specs": {
@@ -548,11 +564,11 @@
     "mainMarkets": "Hauptmärkte",
     "allRegions": "Alle Länder und Regionen",
     "city": "Stadt oder Flughafen",
-    "incoterm": "Incoterm",
+    "incoterm": "Lieferbedingungen",
     "advise": "Unsicher, bitte beraten",
-    "incotermHint": "Incoterms® 2020. Im Zweifel schlagen wir mit dem Angebot einen vor.",
+    "incotermHint": "Incoterms® 2020. Das Angebot bestätigt Klausel und Flughafen.",
     "needBy": "Benötigt bis",
-    "needByHint": "Ziel-Lieferzeit: 7 Tage ab Auftragsbestätigung.",
+    "needByHint": "Wir versenden per Luftfracht aus Nepal innerhalb von {days} Tagen nach Auftragsbestätigung; das Angebot nennt die voraussichtliche Ankunft.",
     "name": "Ihr Name",
     "company": "Firma",
     "email": "Geschäftliche E-Mail",
@@ -586,7 +602,7 @@
       "steps": {
         "check": "Wir prüfen die aktuellen Partien gegen Qualität, Menge und Markt.",
         "quote": "Sie erhalten innerhalb von {days} Werktagen ein schriftliches Angebot: Preis, Verpackung, Versand und Dokumente.",
-        "ship": "Nach Bestätigung: {pct} % Vorauszahlung, Ziel-Lieferung innerhalb von {days} Tagen."
+        "ship": "Nach Bestätigung: {pct}% Vorauszahlung, dann Versand per Luftfracht aus Nepal innerhalb von {days} Tagen."
       },
       "faster": "Lieber per Chat? Dieselbe Anfrage senden:",
       "again": "Neue Anfrage"
@@ -614,8 +630,8 @@
       "moqValue": "{g} g, kostenpflichtige Probe",
       "payment": "Zahlung",
       "paymentValue": "{pct} % Vorauszahlung",
-      "lead": "Ziel-Lieferzeit",
-      "leadValue": "{days} Tage ab Auftragsbestätigung",
+      "lead": "Versand",
+      "leadValue": "Per Luftfracht aus Nepal innerhalb von {days} Tagen nach Auftragsbestätigung",
       "reply": "Antwort",
       "replyValue": "Schriftliches Angebot innerhalb von {days} Werktagen"
     },
@@ -634,6 +650,120 @@
       "copyRequest": "Anfrage kopieren",
       "openWechat": "WeChat öffnen",
       "scan": "Scannen, um per WhatsApp zu chatten"
+    },
+    "searchCountry": "Nach Name oder Code suchen",
+    "noMatch": "Kein Treffer. Versuchen Sie den englischen Namen oder den Ländercode.",
+    "pickCountry": "Bitte wählen Sie das Bestimmungsland.",
+    "air": "Luftfracht.",
+    "airNote": "Jede Bestellung verlässt Nepal per Luftfracht. Wählen Sie Ihre bevorzugten Bedingungen oder lassen Sie sich beraten.",
+    "incoterms": {
+      "advise": "Wir schlagen die passende Klausel für Ihren Flughafen und Spediteur vor.",
+      "EXW": "Sie holen die Ware bei uns in Nepal ab.",
+      "FCA": "Wir übernehmen die Ausfuhrabfertigung und übergeben an Ihren Spediteur in Nepal.",
+      "CPT": "Wir zahlen die Luftfracht bis zu Ihrem Flughafen.",
+      "CIP": "Luftfracht und Transportversicherung bis zu Ihrem Flughafen.",
+      "DAP": "Lieferung an Ihre Adresse; Einfuhrzölle und Steuern tragen Sie."
+    },
+    "privacyLink": "Datenschutzhinweis"
+  },
+  "faq": {
+    "cats": {
+      "all": "Alle",
+      "order": "Bestellung",
+      "product": "Produkt",
+      "shipping": "Versand & Dokumente"
+    },
+    "filter": "Fragen filtern",
+    "search": "Fragen durchsuchen",
+    "count": "{n} von {total}",
+    "noMatch": "Dazu gibt es noch keine Frage. Fragen Sie uns direkt; wir antworten innerhalb von {days} Werktagen.",
+    "clear": "Suche löschen",
+    "copyLink": "Link zu dieser Frage kopieren",
+    "copied": "Link kopiert",
+    "askTitle": "Noch eine Frage?",
+    "askBody": "Schreiben Sie uns auf dem Weg, der Ihnen liegt. Wir antworten innerhalb von {days} Werktagen.",
+    "items": {
+      "sample": {
+        "q": "Kann ich vor einer größeren Bestellung ein Muster bestellen?",
+        "a": "Ja. Die Mindestbestellung ist ein bezahltes Muster von {g} g der Qualität, die Sie in Betracht ziehen. So prüfen Sie Stücke, Größe und Zustand selbst, bevor Sie in Menge bestellen. Für Muster gelten dieselben Bedingungen wie für jede Bestellung: {pct}% Vorauszahlung und Versand per Luftfracht aus Nepal.",
+        "action": "Muster bestellen"
+      },
+      "quote": {
+        "q": "Wie läuft ein Angebot ab?",
+        "a": "Senden Sie das Anfrageformular oder schreiben Sie uns per E-Mail, WhatsApp oder WeChat. Wir gleichen aktuelle Partien mit Qualität, Menge und Bestimmungsort ab und antworten innerhalb von {days} Werktagen mit einem schriftlichen Angebot: Preis, Verpackung, Lieferbedingungen und Dokumente. Verbindlich wird erst Ihre schriftliche Bestätigung des Angebots.",
+        "action": "Angebot anfragen"
+      },
+      "payment": {
+        "q": "Wie bezahle ich?",
+        "a": "{pct}% im Voraus, sobald Sie das Angebot bestätigen. Das Angebot nennt Betrag und Zahlungsweg; wir versenden innerhalb von {lead} Tagen nach Auftragsbestätigung."
+      },
+      "reply": {
+        "q": "Wie schnell antworten Sie?",
+        "a": "Innerhalb von {days} Werktagen, mit einem schriftlichen Angebot. Sie erreichen uns auch direkt per E-Mail oder über WhatsApp und WeChat unter {phone}."
+      },
+      "grades": {
+        "q": "Was bedeuten die Qualitäten A+ und A?",
+        "a": "Qualitäten sortieren ganze Stücke nach Größe, Vollständigkeit und Zustand. A+ ist unsere Kernqualität: ca. 1.800–2.200 Stück pro Kilogramm, etwa 4–5 cm lang, höchstens 3 % Bruch und höchstens 10 % Feuchte. A gibt es saisonal, auf Anfrage. Die genauen Werte werden für jede Partie bestätigt.",
+        "action": "Qualitäten vergleichen"
+      },
+      "origin": {
+        "q": "Woher stammt die Ware?",
+        "a": "Von den Hochweiden im Westen Nepals auf 4.000–6.000 m, über unsere Sammelstellen in Dolpa, Jumla, Bajhang und Darchula. Die Hauptsammelzeit ist Mai bis Juni.",
+        "action": "Die vier Sammelstellen ansehen"
+      },
+      "lot": {
+        "q": "Wie kann ich sicher sein, dass eine Partie dem Angebot entspricht?",
+        "a": "Jedes Angebot nennt die Qualität und ihre Spezifikation. Beginnen Sie mit einem bezahlten Muster von {g} g, um die Qualität selbst zu sehen, und fordern Sie vor der Bestätigung Fotos der Partie an."
+      },
+      "claims": {
+        "q": "Machen Sie gesundheitsbezogene Aussagen zum Produkt?",
+        "a": "Nein. Wir beschreiben nur die traditionelle Verwendung und die physische Spezifikation; nichts auf dieser Website ist ein medizinischer Rat. Die Regeln für Verkauf und Kennzeichnung solcher Produkte unterscheiden sich von Land zu Land; bitte prüfen Sie, was in Ihrem Markt gilt."
+      },
+      "shipping": {
+        "q": "Wie und wann versenden Sie?",
+        "a": "Per Luftfracht aus Nepal. Wir versenden innerhalb von {lead} Tagen nach Auftragsbestätigung. Wählen Sie Ihre bevorzugten Lieferbedingungen (EXW, FCA, CPT, CIP oder DAP) oder lassen Sie sich eine vorschlagen; das Angebot bestätigt Klausel, Route und voraussichtliche Ankunft an Ihrem Flughafen."
+      },
+      "countries": {
+        "q": "Liefern Sie in mein Land?",
+        "a": "Unsere Hauptmärkte sind China, Hongkong und Vietnam; das Anfrageformular nimmt jedes Ziel an. Die Einfuhrregeln für dieses Produkt unterscheiden sich von Land zu Land, daher bestätigen wir mit dem Angebot, ob und wie wir zu Ihnen liefern können. Als Importeur sind Sie für die Genehmigungen verantwortlich, die Ihr Land verlangt."
+      },
+      "packing": {
+        "q": "Wie wird verpackt?",
+        "a": "Die Verpackung wird im Angebot vereinbart, passend zu Menge und Markt. Nennen Sie Ihre Wünsche im Anfrageformular, etwa Gebindegrößen oder Kennzeichnung, und das Angebot beschreibt die Verpackung vollständig.",
+        "action": "Zur Verpackung anfragen"
+      },
+      "documents": {
+        "q": "Welche Dokumente liegen einer Sendung bei?",
+        "a": "Wir erstellen die Ausfuhrdokumente, die eine Sendung braucht, und führen sie im Angebot auf. Verlangt Ihr Markt ein bestimmtes Zertifikat, nennen Sie es in Ihrer Anfrage, damit wir es vor Ihrer Bestellung bestätigen können.",
+        "action": "Zu Dokumenten anfragen"
+      }
+    }
+  },
+  "legal": {
+    "back": "Zurück zu BUTIII",
+    "updated": "Zuletzt aktualisiert am {date}",
+    "summary": "Kurz gesagt",
+    "english": "Der vollständige Text unten ist auf Englisch; maßgeblich ist die englische Fassung. Eine Übersetzung folgt.",
+    "contents": "Inhalt",
+    "questions": "Fragen zu dieser Seite? Schreiben Sie an {email}.",
+    "quote": "Angebot anfragen",
+    "privacy": {
+      "title": "Datenschutzhinweis",
+      "description": "Wie BUTIII und Sharad Agro Industries Pvt. Ltd. die Angaben erheben, nutzen und schützen, die Sie über diese Website senden.",
+      "p1": "Verantwortlich für diese Website und die Angaben, die Sie uns senden, ist Sharad Agro Industries Pvt. Ltd., Kathmandu, Nepal.",
+      "p2": "Wir erheben nur, was Sie in die Anfrage- und Launch-Formulare eingeben, und nutzen es, um Ihnen zu antworten und Ihre Bestellung vorzubereiten und abzuwickeln.",
+      "p3": "Wir verkaufen Ihre Daten nicht, und die Website verwendet keine Werbe- oder Tracking-Cookies.",
+      "p4": "Ihre Anfrage erreicht unser Geschäftspostfach über Dienstleister für Hosting und E-Mail, teils außerhalb Ihres Landes.",
+      "p5": "Sie können jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen: {email}."
+    },
+    "terms": {
+      "title": "Nutzungs- und Handelsbedingungen",
+      "description": "Die Bedingungen für die Nutzung der BUTIII-Website sowie für Angebote und Bestellungen bei Sharad Agro Industries Pvt. Ltd.",
+      "p1": "Diese Website stellt gewerblichen Einkäufern unsere Produkte vor. Sie ist kein Angebot: Preise, Verfügbarkeit und Bedingungen gelten nur laut schriftlichem Angebot.",
+      "p2": "Eine Bestellung ist verbindlich, sobald Sie ein Angebot schriftlich bestätigen und {pct}% im Voraus zahlen.",
+      "p3": "Wir versenden per Luftfracht aus Nepal innerhalb von {lead} Tagen nach Auftragsbestätigung, zu den im Angebot genannten Incoterms®.",
+      "p4": "Produktangaben beschreiben nur die traditionelle Verwendung und die physische Spezifikation. Sie sind keine gesundheitsbezogenen Angaben und kein medizinischer Rat.",
+      "p5": "Sie sind für Einfuhrgenehmigungen, Zölle und die Regeln für den Verkauf des Produkts in Ihrem Land verantwortlich."
     }
   }
 }
