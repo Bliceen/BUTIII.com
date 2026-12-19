@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { viewport } from "@/motion/viewport";
 import { ease, ramp, reducedMotion } from "@/motion/sectionProgress";
 import { scrollToY } from "@/motion/store";
 import { IntentLink } from "@/components/chrome/IntentLink";
@@ -73,10 +74,16 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
     let fine = false;
     let mobile = false;
     const measure = () => {
-      W = window.innerWidth;
+      W = viewport().w;
       mobile = W < 768;
-      fine = matchMedia("(pointer: fine)").matches;
-      cardW = mobile ? Math.min(W * 0.84, 380) : Math.min(Math.max(W * 0.31, 340), 540);
+      fine = viewport().fine;
+      if (mobile) {
+        // Phones: the lit card must fit the band above the copy (BandMeter); the perspective
+        // draws it ~1.25x, and the header takes the top 7rem.
+        // Read from the section's inline style: no style recalculation, unlike getComputedStyle.
+        const band = parseFloat(track.closest<HTMLElement>("section")?.style.getPropertyValue("--band") ?? "") || viewport().h * 0.45;
+        cardW = Math.max(200, Math.min(W * 0.74, 290, (band - 112) * 1.2));
+      } else cardW = Math.min(Math.max(W * 0.31, 340), 540);
       cardH = cardW / 1.586;
       R = cardH * 1.75;
       el.style.setProperty("--gc-w", `${cardW.toFixed(1)}px`);
@@ -186,6 +193,7 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
       draw();
     };
     window.addEventListener("resize", onResize);
+    window.addEventListener("bandchange", onResize);
 
     // The index: scroll to where card i holds.
     const go = (e: Event) => {
@@ -198,14 +206,15 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
     };
     index.forEach((b) => b.addEventListener("click", go));
 
-    readGoal();
-    draw();
+    // No draw at mount: the observer wakes the loop as the track nears the screen (reading the
+    // track's box here would force a layout in the middle of every other effect).
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("bandchange", onResize);
       index.forEach((b) => b.removeEventListener("click", go));
       delete el.dataset.live;
       delete track.dataset.live;

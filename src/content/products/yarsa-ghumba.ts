@@ -100,9 +100,10 @@ export const yarsaGhumba = {
           { at: 1, x: 0.2, y: 0, scale: 0.92, feather: 0.6 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.27, scale: 1.5, feather: 0.5, opacity: 0 },
-          { at: 0.15, x: 0, y: -0.29, scale: 1.18, feather: 0.5, opacity: 1 },
-          { at: 1, x: 0, y: -0.24, scale: 1.25, feather: 0.5 },
+          // Phones: the piece rides above the copy (the hero copy is the longest on the page).
+          { at: 0, x: 0, y: -0.31, scale: 1.4, feather: 0.5, opacity: 0 },
+          { at: 0.15, x: 0, y: -0.33, scale: 1.1, feather: 0.5, opacity: 1 },
+          { at: 1, x: 0, y: -0.32, scale: 1.12, feather: 0.5 },
         ],
       },
     },
@@ -133,8 +134,8 @@ export const yarsaGhumba = {
           { at: 1, x: 0.27, y: 0.02, scale: 0.74, feather: 0.6 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.24, scale: 1.25, feather: 0.5 },
-          { at: 1, x: 0, y: -0.3, scale: 1, feather: 0.5 },
+          { at: 0, x: 0, y: -0.32, scale: 1.12, feather: 0.5 },
+          { at: 1, x: 0, y: -0.34, scale: 0.95, feather: 0.5 },
         ],
       },
     },
@@ -178,7 +179,7 @@ export const yarsaGhumba = {
           { at: 1, x: 0.08, y: -0.06, scale: 0.05, feather: 0.8, opacity: 0 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.3, scale: 1, feather: 0.5 },
+          { at: 0, x: 0, y: -0.34, scale: 0.95, feather: 0.5 },
           { at: 0.17, x: -0.16, y: -0.3, scale: 0.2, feather: 0.7, opacity: 0.95 },
           { at: 0.23, x: -0.16, y: -0.3, scale: 0.08, feather: 0.8, opacity: 0 },
           { at: 1, x: -0.16, y: -0.3, scale: 0.08, feather: 0.8, opacity: 0 },
@@ -203,9 +204,9 @@ export const yarsaGhumba = {
         // arc follow these. Keep each photo on one hub everywhere.
         plates: [
           { photo: "prayer-flags-pass", caption: "flags", desktop: [0.16, -0.02], mobile: [0, -0.21], hub: "darchula" },
-          { photo: "chorten-valley", caption: "chorten", desktop: [0.24, 0.04], mobile: [0.04, -0.21], hub: "dolpa" },
+          { photo: "chorten-valley", caption: "chorten", desktop: [0.2, 0.04], mobile: [0.04, -0.21], hub: "dolpa" },
           { photo: "high-camp", caption: "camp", desktop: [0.12, -0.05], mobile: [-0.03, -0.21], hub: "jumla" },
-          { photo: "harvesters-mist", caption: "mist", desktop: [0.25, 0.02], mobile: [0.03, -0.21], hub: "jumla" },
+          { photo: "harvesters-mist", caption: "mist", desktop: [0.2, 0.02], mobile: [0.03, -0.21], hub: "jumla" },
           { photo: "harvest-camp", caption: "tents", desktop: [0.15, -0.01], mobile: [0, -0.21], hub: "bajhang" },
         ],
       },
@@ -236,12 +237,14 @@ export const yarsaGhumba = {
         desktop: [
           { at: 0, x: 0.24, y: 0.07, scale: 0.44, feather: 0.7, opacity: 0 },
           { at: 0.3, x: 0.24, y: 0.04, scale: 0.58, feather: 0.65, opacity: 1 },
-          { at: 1, x: 0.24, y: 0.04, scale: 0.62, feather: 0.65 },
+          { at: 0.8, x: 0.24, y: 0.04, scale: 0.62, feather: 0.65 },
+          // Bows out on the right before the next copy (also on the right) rises into view.
+          { at: 1, x: 0.28, y: 0.04, scale: 0.58, feather: 0.7, opacity: 0 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.28, scale: 0.7, feather: 0.6, opacity: 0 },
-          { at: 0.3, x: 0, y: -0.32, scale: 0.85, feather: 0.55, opacity: 1 },
-          { at: 1, x: 0, y: -0.32, scale: 0.88, feather: 0.55 },
+          { at: 0, x: 0, y: -0.3, scale: 0.7, feather: 0.6, opacity: 0 },
+          { at: 0.3, x: 0, y: -0.34, scale: 0.85, feather: 0.55, opacity: 1 },
+          { at: 1, x: 0, y: -0.34, scale: 0.88, feather: 0.55 },
         ],
       },
     },
@@ -261,14 +264,17 @@ export const yarsaGhumba = {
           [0, 64],
           [1, 72],
         ],
+        // The copy is on the right, where the piece rested: it left there at the end of the season
+        // and comes back on the left, instead of sliding across behind the words.
         desktop: [
-          { at: 0, x: 0.24, y: 0.04, scale: 0.62, feather: 0.65 },
-          { at: 0.45, x: -0.25, y: 0, scale: 0.74, feather: 0.6 },
-          { at: 1, x: -0.25, y: 0, scale: 0.78, feather: 0.6, opacity: 0 },
+          { at: 0, x: 0.28, y: 0.04, scale: 0.58, feather: 0.7, opacity: 0 },
+          { at: 0.02, x: -0.31, y: 0.01, scale: 0.5, feather: 0.7, opacity: 0 },
+          { at: 0.3, x: -0.26, y: 0, scale: 0.56, feather: 0.62, opacity: 1 },
+          { at: 1, x: -0.26, y: 0, scale: 0.6, feather: 0.62, opacity: 0 },
         ],
         mobile: [
-          { at: 0, x: 0, y: -0.32, scale: 0.88, feather: 0.55 },
-          { at: 1, x: 0, y: -0.26, scale: 1.1, feather: 0.55, opacity: 0 },
+          { at: 0, x: 0, y: -0.34, scale: 0.88, feather: 0.55 },
+          { at: 1, x: 0, y: -0.3, scale: 1, feather: 0.55, opacity: 0 },
         ],
       },
     },

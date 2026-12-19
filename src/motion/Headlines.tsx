@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { journey } from "./store";
+import { idleQueue } from "./idle";
 
 /**
  * Word-by-word rise for display headlines ([data-split]).
@@ -69,14 +70,21 @@ export function Headlines() {
     const play = (words: HTMLElement[], delay = 0) =>
       gsap.fromTo(
         words,
-        { yPercent: 115, rotate: 4, opacity: 0 },
-        { yPercent: 0, rotate: 0, opacity: 1, duration: 1.15, ease: "expo.out", stagger: { each: 0.055 }, delay },
+        // y: 0 both ways: the hidden state was written as a plain translate, which GSAP would
+        // otherwise read back as a pixel offset on top of the percentage.
+        { yPercent: 115, y: 0, rotate: 4, opacity: 0 },
+        { yPercent: 0, y: 0, rotate: 0, opacity: 1, duration: 1.15, ease: "expo.out", stagger: { each: 0.055 }, delay },
       );
 
-    heads.forEach((el, n) => {
+    const prepare = (el: HTMLElement, n: number) => {
       const words = split(el, lang);
       if (!words.length) return;
-      gsap.set(words, { yPercent: 115, opacity: 0 });
+      // Hidden by plain style writes (no gsap.set: it reads each word's computed transform,
+      // and hundreds of reads interleaved with writes stall a phone right after load).
+      for (const w of words) {
+        w.style.transform = "translateY(115%)";
+        w.style.opacity = "0";
+      }
       if (n === 0) {
         // Opening headline: wait for the preloader hand-over.
         const go = () => play(words, 0.25);
@@ -93,8 +101,14 @@ export function Headlines() {
       }
       const section = el.closest<HTMLElement>("[data-chapter]") ?? el;
       triggers.push(ScrollTrigger.create({ trigger: section, start: section.dataset.reveal === "late" ? "top 0%" : "top 35%", end: "+=100000", once: true, onEnter: () => play(words) }));
-    });
-    return () => triggers.forEach((t) => t.kill());
+    };
+    // The opening headline now; the others split in idle slices (they are far below the fold).
+    if (heads[0]) prepare(heads[0], 0);
+    const cancel = idleQueue(heads.slice(1).map((el, i) => () => prepare(el, i + 1)));
+    return () => {
+      cancel();
+      triggers.forEach((t) => t.kill());
+    };
   }, []);
   return null;
 }

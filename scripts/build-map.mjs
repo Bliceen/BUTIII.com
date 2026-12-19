@@ -130,8 +130,31 @@ const hubPts = Object.values(hubs).map((h) => h.c);
 const cluster = [r1(hubPts.reduce((s, p) => s + p[0], 0) / 4), r1(hubPts.reduce((s, p) => s + p[1], 0) / 4)];
 const ktm = hqs.features.find((f) => f.properties.HQ_NAME === "Kathmandu").geometry.coordinates;
 
+// Small insets (fly-through, sourcing) draw the far west at ~0.5 px per unit: a coarser
+// outline, so the page does not carry the full-detail paths three times.
+const ri = (n) => Math.round(n);
+function toPathCoarse(geom, tol) {
+  return rings(geom)
+    .map((ring) => simplifyRing(ring.map(proj), tol))
+    .filter((r) => r.length > 3)
+    .map((r) => "M" + r.map(([x, y]) => `${ri(x)} ${ri(y)}`).join("L") + "Z")
+    .join("");
+}
+const inset = { provinces: {}, westDistricts: "", hubs: {} };
+for (const f of states.features) {
+  const id = Object.entries(PROVINCES).find(([, v]) => v === f.properties.ADM1_EN)?.[0];
+  if (id) inset.provinces[id] = toPathCoarse(f.geometry, 1.6);
+}
+for (const f of districts.features) {
+  const name = f.properties.DISTRICT;
+  const hub = Object.entries(HUBS).find(([, v]) => v === name)?.[0];
+  if (hub) inset.hubs[hub] = toPathCoarse(f.geometry, 1.2);
+  else if (westGeoms.some((g) => inside(centroid(f.geometry), g))) inset.westDistricts += toPathCoarse(f.geometry, 1.6);
+}
+
 const out = {
   viewBox: [W, H],
+  inset,
   provinces,
   otherProvinces,
   westDistricts,

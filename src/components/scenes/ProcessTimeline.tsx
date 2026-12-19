@@ -28,25 +28,27 @@ export function ProcessTimeline({ steps, label }: { steps: ProcessStep[]; label:
     const items = [...el.querySelectorAll<HTMLElement>(".tl-step")];
     let marks: number[] = [];
     let height = 1;
+    let lastP = Number.NaN;
+    const update = (p: number) => {
+      lastP = p;
+      if (!marks.length) return;
+      // Progress of the screen's middle through the list (the reference's trigger point).
+      const prog = Math.min(1, Math.max(0, p + window.innerHeight / 2 / height));
+      if (fill) fill.style.transform = `scaleY(${prog.toFixed(4)})`;
+      items.forEach((li, i) => li.style.setProperty("--k", ramp(prog, marks[i] - 0.05, marks[i] + 0.015).toFixed(3)));
+    };
+    // Measured by the observer (it runs right after layout, so the reads are free), never at
+    // mount, where they would force a layout in the middle of hydration.
     const measure = () => {
       height = Math.max(1, el.offsetHeight);
       // Each step lights when the line reaches its dot (the top of its text).
       marks = items.map((li) => (li.offsetTop + (li.querySelector<HTMLElement>(".tl-dot")?.offsetTop ?? 0)) / height);
+      if (!Number.isNaN(lastP)) update(lastP);
     };
-    measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
 
-    const off = onSectionProgress(
-      el,
-      (p) => {
-        // Progress of the screen's middle through the list (the reference's trigger point).
-        const prog = Math.min(1, Math.max(0, p + window.innerHeight / 2 / height));
-        if (fill) fill.style.transform = `scaleY(${prog.toFixed(4)})`;
-        items.forEach((li, i) => li.style.setProperty("--k", ramp(prog, marks[i] - 0.05, marks[i] + 0.015).toFixed(3)));
-      },
-      0.5,
-    );
+    const off = onSectionProgress(el, update, 0.5);
     return () => {
       off();
       ro.disconnect();

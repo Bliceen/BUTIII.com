@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { viewport } from "@/motion/viewport";
 import { ease, onSectionProgress, ramp, reducedMotion } from "@/motion/sectionProgress";
 import { scrollToY } from "@/motion/store";
 
@@ -43,14 +44,15 @@ export function DocFan({ docs, listId, label }: { docs: Doc[]; listId: string; l
     let mobile = false;
     let spread = 7;
     const measure = () => {
-      mobile = window.innerWidth < 768;
+      mobile = viewport().mobile;
       spread = mobile ? 6 : 6.5;
     };
     measure();
 
     let current = -2;
-    const apply = () => {
-      const r = track.getBoundingClientRect();
+    // The ticker hands over the track's box it already read; resize falls back to a fresh read.
+    const apply = (_p?: number, _hold?: number, rect?: DOMRect) => {
+      const r = rect ?? track.getBoundingClientRect();
       const p = -r.top / Math.max(1, r.height - window.innerHeight);
       const deal = ease(p, DEAL[0], DEAL[1]);
       const reading = p >= READ[0] - 0.02 && p <= READ[1] + 0.06;

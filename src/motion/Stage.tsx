@@ -171,6 +171,8 @@ export function Stage({ chapters }: { chapters: readonly Chapter[] }) {
         ensureLoaded(active);
         const theme = tracks[active].chapter.theme;
         document.documentElement.dataset.theme = theme;
+        // CSS keys a few chrome details off the chapter (e.g. a lighter header veil on the film).
+        document.documentElement.dataset.chapter = tracks[active].chapter.id;
         journey.set({ active, theme });
       }
 

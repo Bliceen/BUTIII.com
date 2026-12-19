@@ -85,6 +85,8 @@ export function Pinwheel({ cards, live, unveiled }: { cards: WheelCard[]; live: 
     };
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
+      // The faces' shimmer is a CSS loop: pause it off screen so it costs nothing there.
+      el.toggleAttribute("data-awake", visible);
       if (visible && !st.arrived) {
         st.arrived = true;
         if (!still) st.vel = ARRIVE;

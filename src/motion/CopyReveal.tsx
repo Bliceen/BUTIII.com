@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { idleQueue, nearViewport } from "./idle";
 
 /**
  * Scrubbed in/out for every chapter's copy block ([data-copy]).
@@ -12,9 +13,10 @@ export function CopyReveal() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    let cancelIdle = () => {};
+    mm.add("(prefers-reduced-motion: no-preference)", (context) => {
       const sections = gsap.utils.toArray<HTMLElement>("[data-chapter]");
-      sections.forEach((section, idx) => {
+      const setup = (section: HTMLElement, idx: number) => {
         const items = section.querySelectorAll<HTMLElement>("[data-copy] > *");
         if (!items.length) return;
         // Tall chapters in flow (next, quote): the copy rises in on arrival and then stays put;
@@ -42,8 +44,16 @@ export function CopyReveal() {
         else tl.set(items, { autoAlpha: 1 });
         tl.to(items, { autoAlpha: 1, duration: 0.64 });
         tl.to(items, { autoAlpha: 0, y: -28, stagger: 0.03, duration: 0.18, ease: "power2.in" });
+      };
+      // The chapter on screen is set up now; the rest in idle slices (they are off screen, and
+      // their copy is plain visible HTML until then). One refresh once all are in place.
+      const later: (() => void)[] = [];
+      sections.forEach((section, idx) => {
+        if (nearViewport(section)) setup(section, idx);
+        else later.push(() => context.add(() => setup(section, idx)));
       });
-      ScrollTrigger.refresh();
+      cancelIdle = idleQueue(later, () => ScrollTrigger.refresh());
+      return () => cancelIdle();
     });
     // The page changes height after hydration (the quote sheet folds into steps, the FAQ gains its
     // tools, a receipt replaces the sheet): re-measure so the copy below still reveals on arrival.

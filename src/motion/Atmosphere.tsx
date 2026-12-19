@@ -12,7 +12,7 @@ type Mote = { x: number; y: number; z: number; r: number; phase: number; drift: 
  * cheap). Intensity comes from each chapter's `atmosphere` and is blended into
  * the next chapter over the last 25% of scroll, so nothing pops. Dust is a touch
  * brighter near the piece; it never streaks or twinkles. Sleeps when nothing is
- * visible or the tab is hidden. Not rendered at all for reduced motion.
+ * visible or the tab is hidden, and runs at a lower frame rate while the page is at rest. Not rendered at all for reduced motion.
  */
 export function Atmosphere({ chapters }: { chapters: readonly Chapter[] }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -67,8 +67,12 @@ export function Atmosphere({ chapters }: { chapters: readonly Chapter[] }) {
     let raf = 0;
     let last = performance.now();
     let idle = false;
+    // At rest the dust drifts a few pixels a second: 24-30 fps looks the same as 60 and halves
+    // the compositing work. While the page moves it follows every frame.
+    const restMs = 1000 / (small ? 24 : 30);
     const tick = (now: number) => {
       raf = requestAnimationFrame(tick);
+      if (Math.abs(frame.velocity) < 0.5 && now - last < restMs - 2) return;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       const dust = level("dust");

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { viewport } from "@/motion/viewport";
 import type { Scene } from "@/content/types";
 import { Photo } from "./Photo";
 import { ease, onSectionProgress, reducedMotion } from "@/motion/sectionProgress";
@@ -101,11 +102,11 @@ export function FlyScene({
     const measure = () => {
       W = el.clientWidth;
       H = el.clientHeight;
-      mobile = matchMedia("(max-width: 767px)").matches;
+      mobile = viewport().mobile;
       render(lastP);
     };
 
-    measure();
+    // The observer measures once on its own right after observe(): no forced layout at mount.
     const off = onSectionProgress(section, render);
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -139,11 +140,11 @@ export function FlyScene({
       {insetHubs.length > 0 && (
         <div className="fly-inset" aria-hidden>
           <svg viewBox={INSET_VIEW} preserveAspectRatio="xMidYMid meet">
-            <path className="fly-inset-land" d={NEPAL_MAP.provinces.karnali.d} />
-            <path className="fly-inset-land" d={NEPAL_MAP.provinces.sudurpashchim.d} />
-            <path className="fly-inset-lines" d={NEPAL_MAP.westDistricts} />
+            <path className="fly-inset-land" d={NEPAL_MAP.inset.provinces.karnali} />
+            <path className="fly-inset-land" d={NEPAL_MAP.inset.provinces.sudurpashchim} />
+            <path className="fly-inset-lines" d={NEPAL_MAP.inset.westDistricts} />
             {(Object.keys(NEPAL_MAP.hubs) as HubId[]).map((h) => (
-              <path key={h} data-hub={h} d={NEPAL_MAP.hubs[h].d} />
+              <path key={h} data-hub={h} d={NEPAL_MAP.inset.hubs[h]} />
             ))}
           </svg>
           <span className="fly-inset-name" />

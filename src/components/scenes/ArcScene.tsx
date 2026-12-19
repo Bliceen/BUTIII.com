@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { viewport } from "@/motion/viewport";
 import type { Scene } from "@/content/types";
 import { Photo } from "./Photo";
 import { ease, onSectionProgress, ramp, reducedMotion } from "@/motion/sectionProgress";
@@ -88,15 +89,18 @@ export function ArcScene({
     let cy = 0;
     let step = 0;
     const measure = () => {
-      W = window.innerWidth;
-      H = window.innerHeight;
+      ({ w: W, h: H } = viewport());
       mobile = W < 768;
-      cardW = mobile ? Math.min(W * 0.38, 190) : Math.min(Math.max(W * 0.17, 200), 300);
+      // Phones: the active card must end above the copy (BandMeter measures where it starts).
+      // Inline style read (BandMeter writes it there): no style recalculation.
+      const band = parseFloat(el.closest<HTMLElement>("section")?.style.getPropertyValue("--band") ?? "") || H * 0.45;
+      const top = Math.max(76, H * 0.09);
+      cardW = mobile ? Math.max(96, Math.min(W * 0.38, 190, (band - top - 10) / 1.25)) : Math.min(Math.max(W * 0.17, 200), 300);
       cardH = cardW * 1.25;
       R = mobile ? W * 1.05 : Math.max(H * 1.15, W * 0.55);
       // The top of the wheel: where the active card stands.
       const topX = mobile ? W * 0.5 : W * 0.27;
-      const topY = mobile ? Math.max(76, H * 0.09) + cardH / 2 : H * 0.42;
+      const topY = mobile ? top + cardH / 2 : H * 0.42;
       cx = topX;
       cy = topY + R;
       // Angle between neighbouring cards, so they sit a little apart along the rim.
@@ -110,6 +114,7 @@ export function ArcScene({
       apply(last);
     };
     window.addEventListener("resize", onResize);
+    window.addEventListener("bandchange", onResize);
 
     const apply = (p: number) => {
       last = p;
@@ -184,6 +189,7 @@ export function ArcScene({
     return () => {
       off();
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("bandchange", onResize);
       delete el.dataset.live;
       el.removeAttribute("style");
       for (const c of cards) c.removeAttribute("style");
@@ -213,11 +219,11 @@ export function ArcScene({
       </ul>
       <div className="arc-map" role="img" aria-label={label}>
         <svg viewBox={VIEW.join(" ")} preserveAspectRatio="xMidYMid meet" aria-hidden>
-          <path className="arc-land" d={NEPAL_MAP.provinces.karnali.d} />
-          <path className="arc-land" d={NEPAL_MAP.provinces.sudurpashchim.d} />
-          <path className="arc-lines" d={NEPAL_MAP.westDistricts} />
+          <path className="arc-land" d={NEPAL_MAP.inset.provinces.karnali} />
+          <path className="arc-land" d={NEPAL_MAP.inset.provinces.sudurpashchim} />
+          <path className="arc-lines" d={NEPAL_MAP.inset.westDistricts} />
           {scene.hubs.map(({ hub }) => (
-            <path key={hub} data-hub={hub} d={NEPAL_MAP.hubs[hub].d} style={{ "--on": 1 } as CSSProperties} />
+            <path key={hub} data-hub={hub} d={NEPAL_MAP.inset.hubs[hub]} style={{ "--on": 1 } as CSSProperties} />
           ))}
         </svg>
       </div>

@@ -280,17 +280,37 @@ html:not([data-theme]) {
   color: var(--chrome-fg);
   transition: color 0.6s var(--ease-soft);
 }
-.chrome::before {
+/* The veil behind the header: copy, photos and cards that scroll under it fade out before they
+   reach the buttons. A gradient in the stage colour, no blur (a blur over the moving canvas
+   costs a repaint every frame on phones). Lighter over the opening film, which should breathe.
+   Unlayered: this is the one definition. */
+header.chrome::before {
   content: "";
   position: absolute;
-  inset: 0 0 -2rem;
+  inset: 0 0 auto;
   z-index: -1;
+  height: calc(100% + 3.25rem);
   pointer-events: none;
-  background: linear-gradient(to bottom, rgb(18 20 21 / 0.55), transparent);
+  background: linear-gradient(
+    to bottom,
+    var(--color-stage),
+    color-mix(in oklab, var(--color-stage) 96%, transparent) 50%,
+    color-mix(in oklab, var(--color-stage) 45%, transparent) 76%,
+    transparent
+  );
   transition: opacity 0.6s var(--ease-soft);
 }
-html[data-theme="light"] .chrome::before {
-  opacity: 0;
+html[data-theme="light"] header.chrome::before {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-lightbox) 92%, transparent),
+    color-mix(in oklab, var(--color-lightbox) 70%, transparent) 55%,
+    transparent
+  );
+}
+html:not([data-chapter]) header.chrome::before,
+html[data-chapter="find"] header.chrome::before {
+  opacity: 0.55;
 }
 
 .chrome-btn {
@@ -700,13 +720,17 @@ html[data-theme="light"] .chrome .chrome-btn {
     gap: 2px;
     height: 14px;
   }
+  /* Bars are full height and scaled from the bottom: a transform runs on the compositor,
+     where animating height would re-lay out the header every frame. */
   .eq i {
     width: 2px;
-    height: 3px;
+    height: 14px;
     border-radius: 1px;
     background: currentColor;
     opacity: 0.7;
-    transition: height 0.4s var(--ease-soft);
+    transform-origin: bottom;
+    transform: scaleY(0.215);
+    transition: transform 0.4s var(--ease-soft);
   }
   .sound-btn[data-on="true"] .eq i {
     background: var(--color-gold-soft);
@@ -723,10 +747,10 @@ html[data-theme="light"] .chrome .chrome-btn {
   }
   @keyframes eq {
     from {
-      height: 3px;
+      transform: scaleY(0.215);
     }
     to {
-      height: 14px;
+      transform: scaleY(1);
     }
   }
 
@@ -2259,32 +2283,6 @@ html[data-script="kr"] {
    Phase 6 polish: header fade, process photos on phones, altitude readout.
    ========================================================================== */
 @layer components {
-  /* A soft fade behind the header, so photos and copy that scroll under it never fight its
-     buttons. A gradient, not a bar: no edge, no blur, the stage colour of the current theme. */
-  header.chrome::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: -1;
-    height: calc(100% + 2.75rem);
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--color-stage) 82%, transparent),
-      color-mix(in oklab, var(--color-stage) 52%, transparent) 55%,
-      transparent
-    );
-    transition: background 0.6s ease;
-  }
-  html[data-theme="light"] header.chrome::before {
-    background: linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--color-lightbox) 80%, transparent),
-      color-mix(in oklab, var(--color-lightbox) 45%, transparent) 55%,
-      transparent
-    );
-  }
-
   /* Phones: the process photos get the room (the copy below them is short). */
   @media (max-width: 767px) {
     .tl-photo {
@@ -2708,9 +2706,15 @@ html[data-script="kr"] {
     .gr-table {
       font-size: 0.8rem;
     }
+    /* Fixed columns and breakable words: on a 320px phone the table fits the screen. */
+    .gr-table {
+      table-layout: fixed;
+    }
     .gr-table th,
     .gr-table td {
       padding: 0.6rem 0.4rem;
+      overflow-wrap: anywhere;
+      hyphens: auto;
     }
     .gr-table thead th {
       font-size: 1.25rem;
@@ -3416,6 +3420,10 @@ html[data-script="kr"] {
     background: linear-gradient(115deg, transparent 42%, rgb(237 228 211 / 0.07) 50%, transparent 58%);
     animation: pw-veil 9s ease-in-out infinite;
     pointer-events: none;
+  }
+  /* Off screen the shimmer pauses (Pinwheel sets data-awake while the wheel is visible). */
+  .pw[data-live]:not([data-awake]) .pw-face::after {
+    animation-play-state: paused;
   }
   .pw-face[data-kind="mystery"]::after {
     animation-delay: calc(var(--a) / 360deg * -9s);
@@ -6437,5 +6445,180 @@ html[data-script="kr"] {
   .fq-ask {
     position: relative;
     z-index: 1;
+  }
+}
+
+/* ==========================================================================
+   Phase 11: quality pass. Unlayered on purpose: these settle earlier component rules.
+   ========================================================================== */
+
+/* ---- Side rail: the chapter name shows as you arrive, then steps back ----------------------
+   A label that stays lit runs into wide copy and photos near the right edge. It now flashes
+   on arrival (and on hover or focus); the gold mark keeps the place. Gone over the footer. */
+.dot[aria-current="step"] .dot-label {
+  animation: dot-flash 2.8s var(--ease-soft) both;
+}
+.dot[aria-current="step"]:hover .dot-label,
+.dot[aria-current="step"]:focus-visible .dot-label {
+  animation: none;
+  opacity: 0.85;
+  translate: 0 0;
+}
+@keyframes dot-flash {
+  0% {
+    opacity: 0;
+    translate: 6px 0;
+  }
+  12%,
+  68% {
+    opacity: 0.85;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+.dots {
+  transition: opacity 0.5s var(--ease-soft);
+}
+html[data-footer] .dots {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- Desktop: the grade drum never slides under the header ----------------------------- */
+.gc[data-live] {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 7.5rem, #000 calc(100% - 3rem), transparent);
+}
+
+@media (max-width: 767px) {
+  /* Body copy a step smaller on phones: still 16.6 px, and long chapters keep their visual. */
+  :root {
+    --text-lead: 1.04rem;
+  }
+
+  /* The scrim starts above the eyebrow and is already deep by the first line, so anything
+     that sits behind the words (the object, a card, the map) sinks away instead of fighting. */
+  .chapter-copy > .scrim {
+    inset: -7rem -50vw -10rem;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in oklab, var(--color-stage) 76%, transparent) 6.25rem,
+      color-mix(in oklab, var(--color-stage) 90%, transparent)
+    );
+  }
+  .chapter[data-theme="light"] .chapter-copy > .scrim {
+    background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-lightbox) 92%, transparent) 6.25rem);
+  }
+
+  /* Visuals fit the band above the copy (BandMeter sets --band on the chapter). */
+  .gc[data-live] {
+    height: var(--band, 56lvh);
+    /* Card size comes from GradeCarousel (same band rule), so script and style agree. */
+    mask-image: linear-gradient(to bottom, transparent 4.25rem, #000 5.75rem, #000 calc(100% - 0.75rem), transparent);
+  }
+  .gc[data-live] .gc-drum {
+    top: calc(50% + 2.9rem);
+  }
+  .df {
+    --sw: clamp(5.25rem, calc((var(--band, 50lvh) - 4.75rem) / 1.62), min(27vw, 7.6rem));
+  }
+  .df[data-live] {
+    height: var(--band, 50lvh);
+  }
+  .df[data-live] .df-hand {
+    top: calc(50% + 2.2rem);
+  }
+
+  /* Trust figures on one row: three short columns instead of a wrapped pair and an orphan. */
+  .tr-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .tr-stats dd {
+    font-size: 1.7rem;
+  }
+  .tr-stats dt {
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    line-height: 1.35;
+  }
+
+  /* Sourcing: the province is on each card already; the chips keep to the district names. */
+  html.js #sourcing .places-sub {
+    display: none;
+  }
+  html.js #sourcing .places {
+    flex-wrap: wrap;
+  }
+
+  /* Origin map: the province names and the country label collide with the copy on a phone;
+     the districts and hub lights tell the story on their own. */
+  .scene-map .map-province-label,
+  .scene-map .map-country {
+    display: none;
+  }
+}
+
+/* Map labels sit over district lines and a photo: a soft halo in the stage colour keeps them
+   legible without boxes. */
+.map-country,
+.map-province-label,
+.map-city,
+.map-pin b,
+.arc-alt,
+.fly-inset-name {
+  text-shadow:
+    0 0 0.5rem var(--color-stage),
+    0 0 0.15rem var(--color-stage);
+}
+
+/* Phones: the inset map crowded the photo it describes; the caption carries the place. */
+@media (max-width: 767px) {
+  .scene-fly[data-live] .fly-inset {
+    display: none;
+  }
+}
+
+/* ---- Smoothness: fewer layers, no live blurs over the moving stage ------------------------
+   Every headline word held its own compositor layer for good (hundreds of them); GSAP promotes
+   a word while it moves and lets it go after. Blurs behind fixed or sticky glass re-blur the
+   moving canvas every frame on a phone; over the header veil and the dark stage a tint reads
+   the same. */
+.sw-i {
+  will-change: auto;
+}
+.chrome-btn {
+  backdrop-filter: none;
+  background: color-mix(in oklab, var(--color-ink-950) 52%, transparent);
+}
+html[data-theme="light"] .chrome .chrome-btn {
+  background: rgb(255 255 255 / 0.62);
+}
+.gc-cta,
+.mq-wa,
+.qt-direct,
+.fq-ask {
+  backdrop-filter: none;
+}
+.gc-cta {
+  background: rgb(27 29 31 / 0.9);
+}
+.mq-wa {
+  background: rgb(18 20 21 / 0.94);
+}
+.qt-direct,
+.fq-ask {
+  background-color: rgb(24 26 28 / 0.92);
+}
+
+/* Phase 11: on a 1280px laptop the fly-through headline fits on one line and ran into the
+   photo plate; capping the copy at 40vw keeps it wrapping clear of the plate (36rem from 1440). */
+@media (min-width: 768px) {
+  .chapter:has(.scene-fly) .chapter-copy {
+    max-width: min(36rem, 40vw);
   }
 }

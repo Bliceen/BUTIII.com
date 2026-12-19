@@ -9,6 +9,7 @@ import { Stage } from "@/motion/Stage";
 import { sequenceVersion } from "@/motion/FrameSequence";
 import { SmoothScroll } from "@/motion/SmoothScroll";
 import { CopyReveal } from "@/motion/CopyReveal";
+import { BandMeter } from "@/motion/BandMeter";
 import { Atmosphere } from "@/motion/Atmosphere";
 import { Headlines } from "@/motion/Headlines";
 import { PhotoWarmup } from "@/motion/PhotoWarmup";
@@ -76,6 +77,7 @@ export default async function Home() {
       <Footer />
       <MobileQuoteBar />
       <CopyReveal />
+      <BandMeter />
       <Headlines />
       <PhotoWarmup />
       <Preloader label={root("loader.label")} skip={root("loader.skip")} tagline={root("footer.tagline")} />

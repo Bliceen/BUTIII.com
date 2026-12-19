@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, type CSSProperties } from "react";
+import { viewport } from "@/motion/viewport";
 import type { Scene } from "@/content/types";
 import { PHOTOS } from "@/content/photos.generated";
 import { Photo } from "./Photo";
@@ -122,7 +123,7 @@ export function AnatomyScene({
       h.addEventListener("pointerleave", hot);
     }
     const [w0, w1] = scene.window;
-    let mobile = matchMedia("(max-width: 767px)").matches;
+    let mobile = viewport().mobile;
     let last = Number.NaN;
     let raf = 0;
     let tries = 0;
@@ -187,7 +188,7 @@ export function AnatomyScene({
       if (still) settle();
     });
     const onResize = () => {
-      mobile = matchMedia("(max-width: 767px)").matches;
+      mobile = viewport().mobile;
       settle();
     };
     window.addEventListener("resize", onResize);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { viewport } from "@/motion/viewport";
 import type { Scene } from "@/content/types";
 import { NEPAL_MAP, type HubId } from "@/content/map.generated";
 import { Photo } from "./Photo";
@@ -48,7 +49,7 @@ export function MapScene({ scene, labels }: { scene: MapSpec; labels: MapLabels 
     const measure = () => {
       W = el.clientWidth;
       H = el.clientHeight;
-      mobile = matchMedia("(max-width: 767px)").matches;
+      mobile = viewport().mobile;
       render(lastP);
     };
 
@@ -90,7 +91,7 @@ export function MapScene({ scene, labels }: { scene: MapSpec; labels: MapLabels 
       if (backdrop) backdrop.style.transform = `translate3d(0,${((0.5 - p) * 7).toFixed(2)}vh,0) scale(${(1.16 - p * 0.08).toFixed(4)})`;
     };
 
-    measure();
+    // The observer measures once on its own right after observe(): no forced layout at mount.
     const off = onSectionProgress(section, render);
     const ro = new ResizeObserver(measure);
     ro.observe(el);
