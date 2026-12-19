@@ -22,7 +22,8 @@
       "info.disclaimer",
       "footer.disclaimer",
       "products.yarsa.chapters.hero.trust.wild",
-      "products.yarsa.chapters.trust.docs"
+      "products.yarsa.chapters.trust.docs",
+      "registry.notifyNote"
     ],
     "normal": [
       "header",
@@ -95,6 +96,8 @@
     "products.yarsa.chapters.trust.docs": "[CONFIRM WITH OWNER] Owner: 'equipped with most'. Confirm each named document and issuer before launch; remove any you cannot provide for every lot: company registration (OCR Nepal), PAN/VAT (IRD), EXIM code (Department of Customs), DFO collection & transport permits, certificate of origin (chamber of commerce), phytosanitary certificate (plant quarantine), invoice & packing list, grade declaration, lab analysis (on request; never state results we do not hold). Note: no CITES document is listed: Ophiocordyceps sinensis is not CITES-listed (verify before launch).",
     "products.yarsa.chapters.trust.stats": "6+ years trading (owner). 4 districts and 5 g sample are established facts.",
     "products.yarsa.chapters.trust.principles": "[CONFIRM WITH OWNER] Working principles: grade stated on every quotation and lot packed to it; grades not mixed inside a lot; 5 g paid sample first. Confirm these are kept for every order.",
-    "products.yarsa.chapters.grades.cards.ruler": "The ruler on the A+ card is drawn along the host body in the photo and labelled with the indicative length (≈ 4–5 cm). It is not a calibrated life-size scale."
+    "products.yarsa.chapters.grades.cards.ruler": "The ruler on the A+ card is drawn along the host body in the photo and labelled with the indicative length (≈ 4–5 cm). It is not a calibrated life-size scale.",
+    "products.next02": "No. 02 is shown only by its code name 'Buzz Button' (owner). The species (Acmella oleracea / Spilanthes acmella) is deliberately kept out of messages and markup until reveal. 'Buzz Button' stays in English in every locale as a code name; translate it at reveal if wanted.",
+    "registry.notify": "Notify-me form: emails go wherever LEADS_WEBHOOK_URL (or RESEND_API_KEY + LEADS_EMAIL_TO) points. Until one is set in Vercel, production politely says sign-ups open shortly. A privacy notice for collected emails is due with the footer pages (Phase 10); legal review per market (PIPL in China, PDPO in Hong Kong, Decree 13 in Vietnam, GDPR in DE/FR/IT)."
   }
 }

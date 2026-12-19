@@ -485,19 +485,32 @@
       }
     },
     "next02": {
-      "name": "Product No. 02",
-      "teaser": "高い尾根から。まもなく公開。"
+      "name": "Buzz Button",
+      "teaser": "詳細は非公開。近日公開。"
     },
-    "next03": {
-      "name": "Product No. 03",
-      "teaser": "極西部の希少な植物。まもなく公開。"
+    "upcoming": {
+      "name": "近日公開",
+      "teaser": "準備中。"
     }
   },
   "registry": {
     "live": "供給中",
-    "locked": "準備中",
+    "locked": "ロック中",
     "notify": "発売を通知",
     "email": "業務用メールアドレス",
-    "notifyNote": "発売時に一度だけメールをお送りします。"
+    "notifyNote": "発売時に一度だけメールをお送りします。",
+    "upcoming": "近日公開",
+    "codeName": "コードネーム",
+    "number": "No. {n}",
+    "notifyTitle": "いち早くお知らせ",
+    "placeholder": "name@company.com",
+    "interest": "どのお知らせをご希望ですか？",
+    "all": "すべての新製品",
+    "sending": "送信中…",
+    "ok": "ありがとうございます。発売時に一度だけご連絡します。",
+    "invalid": "メールアドレスをご確認ください。",
+    "failed": "送信できませんでした。少し時間をおいて再度お試しください。",
+    "unavailable": "登録は近日開始します。後ほどお試しいただくか、下の見積もり依頼をご利用ください。",
+    "drag": "ドラッグで回転"
   }
 }

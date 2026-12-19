@@ -15,6 +15,8 @@ import { GradeCarousel, type GradeCard } from "@/components/scenes/GradeCarousel
 import { Photo } from "@/components/scenes/Photo";
 import { DocFan, type Doc } from "@/components/scenes/DocFan";
 import { CountUp } from "@/components/scenes/CountUp";
+import { Pinwheel, type WheelCard } from "@/components/scenes/Pinwheel";
+import { NotifyForm } from "@/components/chrome/NotifyForm";
 import type { HubId } from "@/content/map.generated";
 import { NameRoll, type RollName } from "@/components/scenes/NameRoll";
 import { SeasonCalendar } from "@/components/scenes/SeasonCalendar";
@@ -47,6 +49,8 @@ export async function Journey({ product }: { product: LiveProduct }) {
       <GradesChapter key={c.id} chapter={c} ctx={ctx} />
     ) : c.kind === "trust" ? (
       <TrustChapter key={c.id} chapter={c} ctx={ctx} />
+    ) : c.kind === "registry" ? (
+      <NextChapter key={c.id} chapter={c} ctx={ctx} />
     ) : (
     <section
       key={c.id}
@@ -380,6 +384,99 @@ function TrustChapter({ chapter: c, ctx: { t, locale } }: { chapter: Chapter; ct
   );
 }
 
+/**
+ * Next from BUTIII: the products to come as vanes on a slow pinwheel, beside the list (the
+ * crawlable content) and an optional "notify me" form. Yarsa Ghumba is the one live vane; No. 02
+ * shows only its code name; the rest are numbered mysteries.
+ */
+function NextChapter({ chapter: c, ctx: { t, root, product, locale } }: { chapter: Chapter; ctx: Ctx }) {
+  const k = (key: string) => `chapters.${c.id}.${key}`;
+  const r = (key: string) => root(`registry.${key}`);
+  const no = (n: number) => String(n).padStart(2, "0");
+  const cards: WheelCard[] = [
+    {
+      id: product.id,
+      no: no(product.order),
+      // The vane is narrow: the name without its parenthetical ("冬虫夏草（ヤルサグンバ）" → "冬虫夏草").
+      name: t("name").replace(/\s*[（(][^）)]*[）)]\s*$/, ""),
+      tag: r("live"),
+      kind: "live",
+      art: <Photo id="macro-whole" alt="" sizes="(max-width: 767px) 40vw, 16vw" />,
+    },
+    ...LOCKED_PRODUCTS.map(
+      (p): WheelCard => ({
+        id: p.id,
+        no: no(p.order),
+        name: p.reveal === "hint" ? root(`${p.messages}.name`) : r("upcoming"),
+        tag: r("locked"),
+        kind: p.reveal,
+      }),
+    ),
+  ];
+  const story = product.chapters.find((x) => x.kind === "hero")?.id ?? "hero";
+  return (
+    <section
+      id={c.id}
+      data-chapter={c.id}
+      data-kind={c.kind}
+      data-theme={c.theme}
+      data-wipe={c.wipeIn}
+      data-side={c.side}
+      aria-labelledby={`${c.id}-title`}
+      className="chapter chapter-flow nx relative"
+    >
+      <Pinwheel cards={cards} live={story} />
+      <div className="nx-inner px-[max(1.25rem,4vw)]">
+        <div data-copy className="chapter-copy nx-copy">
+          <div className="scrim" aria-hidden />
+          <Head c={c} t={t} />
+          <Body>{t(k("body"))}</Body>
+          <ol className="nx-list">
+            {cards.map((card) => (
+              <li key={card.id} data-kind={card.kind}>
+                <span className="nx-no" aria-hidden>
+                  {card.no}
+                </span>
+                {card.kind === "live" ? (
+                  <ScrollLink to={story} className="nx-name">
+                    {t("name")}
+                  </ScrollLink>
+                ) : (
+                  <span className="nx-name">{card.kind === "hint" ? card.name : `${r("number").replace("{n}", card.no)}`}</span>
+                )}
+                <span className="nx-tag">{card.kind === "hint" ? r("codeName") : card.kind === "mystery" ? r("upcoming") : card.tag}</span>
+              </li>
+            ))}
+          </ol>
+          <div id="notify" className="nx-notify">
+            <NotifyForm
+              locale={locale}
+              text={{
+                title: r("notifyTitle"),
+                email: r("email"),
+                placeholder: r("placeholder"),
+                interest: r("interest"),
+                buzz: root("products.next02.name"),
+                all: r("all"),
+                submit: r("notify"),
+                sending: r("sending"),
+                note: r("notifyNote"),
+                ok: r("ok"),
+                invalid: r("invalid"),
+                failed: r("failed"),
+                unavailable: r("unavailable"),
+              }}
+            />
+          </div>
+          <p className="nx-drag" aria-hidden>
+            {r("drag")}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Province of each collection hub (fact: Nepal's administrative map). */
 const PROVINCE: Record<HubId, "karnali" | "sudurpashchim"> = {
   dolpa: "karnali",
@@ -698,28 +795,6 @@ function Copy({ chapter: c, index, ctx }: { chapter: Chapter; index: number; ctx
           <ul className="points mt-4">
             {["sample", "lots", "terms"].map((p) => (
               <li key={p}>{t(k(`points.${p}`))}</li>
-            ))}
-          </ul>
-        </>
-      );
-
-    case "registry":
-      return (
-        <>
-          <Head c={c} t={t} />
-          <Body>{t(k("body"))}</Body>
-          <ul className="registry mt-6">
-            <li className="is-live">
-              <span className="eyebrow text-gold-soft">{root("registry.live")}</span>
-              <span className="display text-3xl">{t("name")}</span>
-              <span className="text-xs opacity-60">{t("number")}</span>
-            </li>
-            {LOCKED_PRODUCTS.map((p) => (
-              <li key={p.id} className="is-locked" style={{ "--accent": p.accent.primary } as CSSProperties}>
-                <span className="eyebrow">{root("registry.locked")}</span>
-                <span className="display text-3xl">{root(`${p.messages}.name`)}</span>
-                <span className="text-xs opacity-60">{root(`${p.messages}.teaser`)}</span>
-              </li>
             ))}
           </ul>
         </>

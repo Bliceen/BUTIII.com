@@ -70,6 +70,8 @@ export function DocFan({ docs, listId, label }: { docs: Doc[]; listId: string; l
           `rotate(${angle.toFixed(3)}deg) scale(${(1 + 0.07 * L).toFixed(4)})`;
         s.style.zIndex = String(L > 0.02 ? 50 + Math.round(L * 10) : i);
         s.style.setProperty("--lift", L.toFixed(3));
+        // Stamped once it comes fully forward; the seal stays on the paper after that.
+        if (L > 0.85 && !s.hasAttribute("data-stamped")) s.setAttribute("data-stamped", "");
       });
       const now = reading ? Math.round(q) : -1;
       if (now !== current) {
@@ -105,7 +107,10 @@ export function DocFan({ docs, listId, label }: { docs: Doc[]; listId: string; l
       links.forEach((a) => a.removeEventListener("click", go));
       delete el.dataset.live;
       delete track.dataset.live;
-      for (const s of sheets) s.removeAttribute("style");
+      for (const s of sheets) {
+        s.removeAttribute("style");
+        s.removeAttribute("data-stamped");
+      }
       list.forEach((li) => li.removeAttribute("aria-current"));
     };
   }, [listId]);
@@ -126,7 +131,9 @@ export function DocFan({ docs, listId, label }: { docs: Doc[]; listId: string; l
               <p className="df-issuer">{d.issuer}</p>
               <p className="df-name">{d.name}</p>
               <span className="df-lines" />
-              <span className="df-stamp" />
+              <span className="df-stamp">
+                <img src="/brand/seal-gold.webp" alt="" width={56} height={56} className="df-seal" />
+              </span>
             </div>
           </div>
         ))}

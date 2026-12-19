@@ -485,19 +485,32 @@
       }
     },
     "next02": {
-      "name": "Produkt Nr. 02",
-      "teaser": "Von den hohen Graten. Bald enthüllt."
+      "name": "Buzz Button",
+      "teaser": "Noch unter Verschluss. Bald enthüllt."
     },
-    "next03": {
-      "name": "Produkt Nr. 03",
-      "teaser": "Eine seltene Pflanze des fernen Westens. Bald enthüllt."
+    "upcoming": {
+      "name": "Demnächst",
+      "teaser": "In Vorbereitung."
     }
   },
   "registry": {
     "live": "Jetzt verfügbar",
-    "locked": "In Vorbereitung",
+    "locked": "Gesperrt",
     "notify": "Benachrichtigen",
     "email": "Geschäftliche E-Mail",
-    "notifyNote": "Eine E-Mail zum Start. Sonst nichts."
+    "notifyNote": "Eine E-Mail zum Start. Sonst nichts.",
+    "upcoming": "Demnächst",
+    "codeName": "Codename",
+    "number": "Nr. {n}",
+    "notifyTitle": "Als Erste erfahren",
+    "placeholder": "name@firma.com",
+    "interest": "Worüber sollen wir schreiben?",
+    "all": "Alle Neuheiten",
+    "sending": "Wird gesendet…",
+    "ok": "Danke. Wir schreiben einmal, zum Start.",
+    "invalid": "Bitte prüfen Sie die E-Mail-Adresse.",
+    "failed": "Das hat nicht geklappt. Bitte versuchen Sie es gleich noch einmal.",
+    "unavailable": "Die Anmeldung öffnet in Kürze. Bitte später erneut versuchen oder unten ein Angebot anfragen.",
+    "drag": "Zum Drehen ziehen"
   }
 }

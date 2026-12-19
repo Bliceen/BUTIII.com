@@ -485,19 +485,32 @@
       }
     },
     "next02": {
-      "name": "產品 No. 02",
-      "teaser": "來自高山山脊。即將揭曉。"
+      "name": "Buzz Button",
+      "teaser": "暫且保密，即將揭曉。"
     },
-    "next03": {
-      "name": "產品 No. 03",
-      "teaser": "遠西部的珍稀植物。即將揭曉。"
+    "upcoming": {
+      "name": "即將推出",
+      "teaser": "籌備中。"
     }
   },
   "registry": {
     "live": "現已供應",
-    "locked": "籌備中",
+    "locked": "未解鎖",
     "notify": "上市時通知我",
     "email": "工作電郵",
-    "notifyNote": "只會在上市時發送一封電郵。"
+    "notifyNote": "只會在上市時發送一封電郵。",
+    "upcoming": "即將推出",
+    "codeName": "代號",
+    "number": "第 {n} 號",
+    "notifyTitle": "搶先知道",
+    "placeholder": "name@company.com",
+    "interest": "希望收到哪類消息？",
+    "all": "所有新品",
+    "sending": "正在提交…",
+    "ok": "謝謝。推出時我們只會發一封電郵通知您。",
+    "invalid": "請檢查電郵地址。",
+    "failed": "提交未成功，請稍後再試。",
+    "unavailable": "登記即將開放。請稍後再試，或於下方索取報價。",
+    "drag": "拖動旋轉"
   }
 }

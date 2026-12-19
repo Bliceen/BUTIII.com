@@ -485,19 +485,32 @@
       }
     },
     "next02": {
-      "name": "Sản phẩm số 02",
-      "teaser": "Từ những sống núi cao. Sắp ra mắt."
+      "name": "Buzz Button",
+      "teaser": "Vẫn đang giữ bí mật. Sắp công bố."
     },
-    "next03": {
-      "name": "Sản phẩm số 03",
-      "teaser": "Một loài thực vật quý của miền viễn tây. Sắp ra mắt."
+    "upcoming": {
+      "name": "Sắp ra mắt",
+      "teaser": "Đang chuẩn bị."
     }
   },
   "registry": {
     "live": "Đang cung cấp",
-    "locked": "Đang chuẩn bị",
+    "locked": "Đang khóa",
     "notify": "Báo cho tôi",
     "email": "Email công việc",
-    "notifyNote": "Chỉ một email khi ra mắt."
+    "notifyNote": "Chỉ một email khi ra mắt.",
+    "upcoming": "Sắp ra mắt",
+    "codeName": "Mật danh",
+    "number": "Số {n}",
+    "notifyTitle": "Biết sớm nhất",
+    "placeholder": "name@company.com",
+    "interest": "Bạn muốn nhận tin về điều gì?",
+    "all": "Mọi sản phẩm mới",
+    "sending": "Đang gửi…",
+    "ok": "Cảm ơn bạn. Chúng tôi sẽ chỉ gửi một email khi ra mắt.",
+    "invalid": "Vui lòng kiểm tra địa chỉ email.",
+    "failed": "Chưa gửi được. Vui lòng thử lại sau giây lát.",
+    "unavailable": "Đăng ký sắp mở. Vui lòng thử lại sau, hoặc yêu cầu báo giá bên dưới.",
+    "drag": "Kéo để xoay"
   }
 }

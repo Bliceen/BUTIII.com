@@ -485,19 +485,32 @@
       }
     },
     "next02": {
-      "name": "Produit n° 02",
-      "teaser": "Des hautes crêtes. Bientôt dévoilé."
+      "name": "Buzz Button",
+      "teaser": "Encore secret. Bientôt dévoilé."
     },
-    "next03": {
-      "name": "Produit n° 03",
-      "teaser": "Une plante rare de l’extrême ouest. Bientôt dévoilée."
+    "upcoming": {
+      "name": "Bientôt",
+      "teaser": "En préparation."
     }
   },
   "registry": {
     "live": "Disponible",
-    "locked": "En préparation",
+    "locked": "Verrouillé",
     "notify": "Me prévenir",
     "email": "E-mail professionnel",
-    "notifyNote": "Un seul e-mail au lancement. Rien d’autre."
+    "notifyNote": "Un seul e-mail au lancement. Rien d’autre.",
+    "upcoming": "Bientôt",
+    "codeName": "Nom de code",
+    "number": "N° {n}",
+    "notifyTitle": "Être informé en premier",
+    "placeholder": "nom@societe.com",
+    "interest": "Sur quoi souhaitez-vous être informé ?",
+    "all": "Toutes les nouveautés",
+    "sending": "Envoi…",
+    "ok": "Merci. Nous vous écrirons une seule fois, au lancement.",
+    "invalid": "Veuillez vérifier l’adresse e-mail.",
+    "failed": "L’envoi a échoué. Veuillez réessayer dans un instant.",
+    "unavailable": "Les inscriptions ouvrent bientôt. Réessayez plus tard, ou demandez un devis ci-dessous.",
+    "drag": "Faites glisser pour tourner"
   }
 }

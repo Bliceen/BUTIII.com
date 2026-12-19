@@ -485,19 +485,32 @@
       }
     },
     "next02": {
-      "name": "Product No. 02",
-      "teaser": "From the high ridges. Revealed soon."
+      "name": "Buzz Button",
+      "teaser": "Kept under wraps. Revealed soon."
     },
-    "next03": {
-      "name": "Product No. 03",
-      "teaser": "A rare botanical of the far west. Revealed soon."
+    "upcoming": {
+      "name": "Upcoming",
+      "teaser": "In preparation."
     }
   },
   "registry": {
     "live": "Available now",
-    "locked": "In preparation",
+    "locked": "Locked",
     "notify": "Notify me",
     "email": "Work email",
-    "notifyNote": "One email when it launches. Nothing else."
+    "notifyNote": "One email when it launches. Nothing else.",
+    "upcoming": "Upcoming",
+    "codeName": "Code name",
+    "number": "No. {n}",
+    "notifyTitle": "Be the first to know",
+    "placeholder": "name@company.com",
+    "interest": "What should we write about?",
+    "all": "Everything new",
+    "sending": "Sending…",
+    "ok": "Thank you. We will write once, when it launches.",
+    "invalid": "Please check the email address.",
+    "failed": "That did not go through. Please try again in a moment.",
+    "unavailable": "Sign-ups open shortly. Please try again later, or request a quote below.",
+    "drag": "Drag to turn"
   }
 }

@@ -214,8 +214,14 @@ export type LiveProduct = ProductBase & {
 
 export type LockedProduct = ProductBase & {
   status: "locked";
-  /** Which "i" of the BUTiii wordmark hints at it: 2 = mountain, 3 = botanical. */
-  glyph: 2 | 3;
+  /**
+   * How much the teaser gives away:
+   *  - "hint": a code name and a veiled outline (the species stays off the page);
+   *  - "mystery": only its number and "upcoming".
+   */
+  reveal: "hint" | "mystery";
+  /** Outline drawn on a hint card, until real teaser art exists. */
+  outline?: "bud";
   /** Optional silhouette image (public path) once the owner supplies one. */
   silhouette?: string;
 };

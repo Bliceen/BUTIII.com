@@ -403,7 +403,17 @@ export const yarsaGhumba = {
       ],
     },
     { id: "supply", kind: "panel", length: 1.4, side: "center", theme: "dark", wipeIn: "none", atmosphere: { dust: 0.3, sound: 0.6 } },
-    { id: "next", kind: "registry", length: 1.6, side: "center", theme: "dark", wipeIn: "none", atmosphere: { dust: 0.4 } },
+    {
+      // 14. Next from BUTIII: the products to come on a slow pinwheel (owner's v2 reference), the
+      // list beside it, and an optional "notify me" form. Not pinned: as tall as its content.
+      id: "next",
+      kind: "registry",
+      length: 1,
+      side: "left",
+      theme: "dark",
+      wipeIn: "gold-bar",
+      atmosphere: { dust: 0.4 },
+    },
     {
       // 13. The object returns for the quote; a slow full orbit while the form is filled.
       id: "quote",

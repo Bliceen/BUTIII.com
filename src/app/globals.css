@@ -239,8 +239,7 @@ html:not([data-theme]) {
   gap: 1rem;
   max-width: min(36rem, 100%);
 }
-.chapter[data-kind="specs"] .chapter-copy,
-.chapter[data-kind="registry"] .chapter-copy {
+.chapter[data-kind="specs"] .chapter-copy {
   max-width: min(44rem, 100%);
 }
 .chapter[data-theme="light"] {
@@ -506,32 +505,6 @@ html[data-theme="light"] .chrome .chrome-btn {
   color: var(--color-gold-soft);
   white-space: nowrap;
 }
-.registry {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.75rem;
-  text-align: start;
-}
-.registry li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  min-height: 11rem;
-  padding: 1.1rem;
-  border-radius: 1rem;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  background: color-mix(in oklab, var(--color-ink-950) 55%, transparent);
-}
-.registry li.is-live {
-  border-color: color-mix(in oklab, var(--color-gold) 60%, transparent);
-}
-.registry li.is-locked {
-  color: color-mix(in oklab, var(--color-parchment) 60%, transparent);
-  background: linear-gradient(160deg, color-mix(in oklab, var(--accent) 16%, transparent), transparent 60%),
-    color-mix(in oklab, var(--color-ink-950) 55%, transparent);
-  backdrop-filter: blur(14px);
-}
-
 /* ---- Reduced motion: shorter chapters, no pinning theatrics --------------- */
 @media (prefers-reduced-motion: reduce) {
   .chapter {
@@ -3300,4 +3273,456 @@ html[data-script="kr"] {
 /* CJK headings arrive as words joined by <wbr>: lines break only between them. */
 .phrased {
   word-break: keep-all;
+}
+
+/* ==========================================================================
+   Phase 8: Next from BUTIII. A pinwheel of products to come, the list, notify me.
+   ========================================================================== */
+@layer components {
+  .nx {
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    padding: 8rem 0 6rem;
+    overflow: clip;
+  }
+  .nx-inner {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .nx-copy {
+    max-width: min(32rem, 100%);
+    pointer-events: auto;
+  }
+
+  /* ---- The wheel ------------------------------------------------------------- */
+  .pw {
+    --h: min(46svh, 30vw, 430px);
+    --w: calc(var(--h) * 0.72);
+    position: absolute;
+    inset: 0 0 0 40%;
+    z-index: 1;
+  }
+  .pw-stage {
+    position: absolute;
+    inset: 0;
+    perspective: 1600px;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .pw-stage:active {
+    cursor: grabbing;
+  }
+  .pw-cam {
+    position: absolute;
+    left: 46%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    /* Without JS: the camera at rest. */
+    transform: scale(1) rotateX(-32deg) rotateZ(-14deg);
+  }
+  .pw-wheel {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateY(-30deg);
+  }
+  .pw-vane {
+    position: absolute;
+    left: 0;
+    top: calc(var(--h) / -2);
+    width: var(--w);
+    height: var(--h);
+    transform-origin: 0 50%;
+    transform: rotateY(var(--a));
+    transform-style: preserve-3d;
+  }
+  .pw-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: #0b0c0d;
+    box-shadow:
+      inset 0 0 0 1px rgb(237 228 211 / 0.26),
+      0 24px 50px -24px rgb(0 0 0 / 0.9);
+    color: rgb(237 228 211 / 0.8);
+  }
+  .pw-back {
+    transform: rotateY(180deg);
+    display: grid;
+    place-items: center;
+    background: radial-gradient(70% 50% at 50% 50%, #15171a, #0b0c0d);
+  }
+  .pw-seal {
+    width: 30%;
+    height: auto;
+    opacity: 0.22;
+    filter: grayscale(1) brightness(1.4);
+  }
+
+  /* Live: the product, gold-edged, lit from within. */
+  .pw-face[data-kind="live"] {
+    background:
+      radial-gradient(90% 60% at 50% 45%, rgb(184 132 70 / 0.22), transparent 70%),
+      linear-gradient(170deg, #22252a, #111315);
+    box-shadow:
+      inset 0 0 0 1px rgb(228 189 132 / 0.7),
+      0 24px 50px -24px rgb(0 0 0 / 0.9);
+  }
+  .pw-art {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+  .pw-face[data-kind="live"] .pw-art picture {
+    width: 150%;
+    rotate: -58deg;
+  }
+  .pw-face[data-kind="live"] .pw-art img {
+    width: 100%;
+    height: auto;
+    mix-blend-mode: lighten;
+    filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.5));
+  }
+  /* Locked: black, hairline outlines, a slow veil of light that never shows the whole. */
+  .pw-bud {
+    width: 62%;
+    color: rgb(237 228 211 / 0.6);
+  }
+  .pw-unknown {
+    font-family: var(--font-display);
+    font-style: var(--display-style);
+    font-size: calc(var(--h) * 0.42);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgb(237 228 211 / 0.22);
+    mask-image: radial-gradient(60% 55% at 50% 50%, #000 30%, transparent 85%);
+  }
+  .pw-face[data-kind="hint"]::after,
+  .pw-face[data-kind="mystery"]::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(115deg, transparent 42%, rgb(237 228 211 / 0.07) 50%, transparent 58%);
+    animation: pw-veil 9s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .pw-face[data-kind="mystery"]::after {
+    animation-delay: calc(var(--a) / 360deg * -9s);
+  }
+  @keyframes pw-veil {
+    0%,
+    20% {
+      translate: -35% 0;
+    }
+    60%,
+    100% {
+      translate: 35% 0;
+    }
+  }
+  .pw-top {
+    position: absolute;
+    inset: 7% 8% auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: calc(var(--h) * 0.03);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .pw-no {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.7;
+  }
+  .pw-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.35em 0.7em;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    opacity: 0.75;
+    white-space: nowrap;
+  }
+  .pw-face[data-kind="live"] .pw-tag {
+    color: var(--color-gold-soft);
+    opacity: 1;
+  }
+  .pw-lock {
+    width: 0.85em;
+    height: auto;
+  }
+  .pw-name {
+    position: absolute;
+    inset: auto 8% 7%;
+    font-size: calc(var(--h) * 0.075);
+    line-height: 1.05;
+    color: var(--color-parchment);
+  }
+  .pw-face[data-kind="mystery"] .pw-name {
+    color: rgb(237 228 211 / 0.45);
+  }
+
+  /* ---- The list --------------------------------------------------------------- */
+  .nx-list {
+    display: grid;
+    margin-top: 0.25rem;
+    border-top: 1px solid rgb(237 228 211 / 0.1);
+  }
+  .nx-list li {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr auto;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgb(237 228 211 / 0.08);
+    font-size: 0.9rem;
+  }
+  .nx-no {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.5;
+  }
+  .nx-name {
+    font-family: var(--font-display);
+    font-style: var(--display-style);
+    font-size: 1.2rem;
+  }
+  a.nx-name {
+    color: var(--color-gold-soft);
+    text-decoration: underline;
+    text-decoration-color: rgb(228 189 132 / 0.35);
+    text-underline-offset: 4px;
+  }
+  .nx-list li[data-kind="mystery"] .nx-name {
+    opacity: 0.5;
+  }
+  .nx-tag {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+  .nx-list li[data-kind="live"] .nx-tag {
+    color: var(--color-gold-soft);
+    opacity: 1;
+  }
+  .nx-drag {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.45;
+  }
+
+  /* ---- Notify me ---------------------------------------------------------------- */
+  .nx-notify {
+    margin-top: 0.5rem;
+    scroll-margin: 7rem;
+  }
+  .nf {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .nf-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .nf-interest {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .nf-interest label {
+    position: relative;
+    cursor: pointer;
+  }
+  .nf-interest input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .nf-interest span {
+    display: inline-flex;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgb(237 228 211 / 0.2);
+    font-size: 0.82rem;
+    transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+  }
+  .nf-interest input:checked + span {
+    border-color: rgb(228 189 132 / 0.8);
+    background: rgb(184 132 70 / 0.14);
+    color: var(--color-gold-soft);
+  }
+  .nf-interest input:focus-visible + span {
+    outline: 2px solid var(--color-gold-soft);
+    outline-offset: 2px;
+  }
+  .nf-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .nf-email {
+    flex: 1;
+    min-width: 0;
+    height: 2.9rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgb(237 228 211 / 0.22);
+    background: rgb(255 255 255 / 0.04);
+    color: var(--color-parchment);
+    font-size: 16px; /* no zoom on iOS focus */
+  }
+  .nf-email::placeholder {
+    color: rgb(237 228 211 / 0.4);
+  }
+  .nf-email:focus-visible {
+    outline: none;
+    border-color: var(--color-gold-soft);
+    box-shadow: 0 0 0 3px rgb(184 132 70 / 0.25);
+  }
+  .nf-submit {
+    flex: none;
+    height: 2.9rem;
+  }
+  .nf-submit:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .nf-note {
+    font-size: 0.74rem;
+    opacity: 0.55;
+  }
+  .nf-status:empty {
+    display: none;
+  }
+  .nf-status {
+    scroll-margin-bottom: 7rem;
+  }
+  .nf-status,
+  .nf-target {
+    font-size: 0.86rem;
+    color: var(--color-gold-soft);
+  }
+  .nf-status[data-tone="warn"],
+  .nf-target[data-tone="warn"] {
+    color: #e8b4a0;
+  }
+  .nf-target {
+    display: none;
+    /* No JS: the server sends the browser to this line; keep it clear of the header. */
+    scroll-margin-block: 40vh;
+  }
+  .nf-target:target {
+    display: block;
+  }
+  .nf[data-state="ok"] .nf-row,
+  .nf[data-state="ok"] .nf-interest {
+    opacity: 0.45;
+  }
+
+  @media (max-width: 767px) {
+    .nx {
+      align-items: start;
+      padding-top: calc(50svh + 2rem);
+    }
+    .pw {
+      --h: min(30svh, 50vw, 300px);
+      inset: 0 0 auto;
+      height: 52svh;
+    }
+    .pw-cam {
+      left: 44%;
+      top: 54%;
+    }
+    .nf-row {
+      flex-direction: column;
+    }
+    .nf-email {
+      flex: none;
+      width: 100%;
+    }
+    .nf-submit {
+      justify-content: center;
+    }
+    .nx-drag {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pw-face::after {
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Trust: the BUTIII seal, pressed into each paper as it comes forward (bronze ink). */
+  .df-stamp {
+    display: grid;
+    place-items: center;
+  }
+  .df-seal {
+    width: 78%;
+    height: auto;
+    opacity: 0;
+    filter: sepia(1) saturate(2.2) hue-rotate(-18deg) brightness(0.55) contrast(1.3);
+    mix-blend-mode: multiply;
+  }
+  .df-sheet[data-stamped] .df-seal {
+    animation: df-stamp 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  }
+  .df-sheet[data-stamped] .df-stamp {
+    animation: df-ring 0.55s ease-out forwards;
+  }
+  .df:not([data-live]) .df-seal {
+    opacity: 0.85;
+  }
+  @keyframes df-stamp {
+    0% {
+      opacity: 0;
+      scale: 1.7;
+    }
+    55% {
+      opacity: 0.95;
+      scale: 0.96;
+    }
+    100% {
+      opacity: 0.85;
+      scale: 1;
+    }
+  }
+  @keyframes df-ring {
+    0% {
+      border-color: rgb(140 70 40 / 0.2);
+    }
+    100% {
+      border-color: rgb(140 70 40 / 0.65);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .df-sheet[data-stamped] .df-seal,
+    .df-sheet[data-stamped] .df-stamp {
+      animation-duration: 1ms;
+    }
+  }
 }
