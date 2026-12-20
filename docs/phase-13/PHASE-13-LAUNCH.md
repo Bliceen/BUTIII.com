@@ -29,3 +29,23 @@ gives the owner the exact steps to do so.
 
 Domain connection, `NEXT_PUBLIC_SITE_URL`, Resend account/DNS/key, Search Console verification:
 all are account actions, written step by step in `docs/setup/LAUNCH-CHECKLIST.md`.
+
+## Final smoothness pass
+
+Measured with a per-section trace profiler (main-thread script/style/layout/paint and raster time
+while scrolling the whole page; headless Chromium, software rendering, so relative numbers matter).
+
+| Section (desktop) | Raster before | Raster after | Change |
+|---|---|---|---|
+| Highlands fly-through | 501 ms | ~125 ms | The far-plate "haze" was a dark overlay driven by a CSS variable, repainting every photo each frame. Now the picture's own opacity on its own layer: composited, no repaint. Captions keep full strength. |
+| Grades carousel | 957 ms | ~70 ms | Card shade and sheen get their own layers (opacity only); the front-card gold rim rides on the sheen instead of a per-frame box-shadow; the card buttons drop a backdrop blur (re-sampled each frame inside a turning 3D card); the drum stops redrawing once it has settled. |
+
+Phone fixes:
+- **Grade cards on short phone screens** (390×664, the iPhone 13 with Safari's bars showing):
+  the card shrank to ~200 px and its text overlapped. Cards under 280 px now show tag, grade and
+  its link only (the grade table just below has the specs). Under 220 px of space (360×640,
+  320×568) the drum is hidden rather than shown half behind the copy.
+
+Verified after: tests 50/50, tsc, lint, i18n; axe clean on /en desktop and phone; no console errors;
+desktop LCP 0.22 s, phone LCP 0.96 s, CLS 0; full phone tour and grade cards at 360×640, 375×667,
+390×664, 390×844, 414×736 checked by screenshot.

@@ -86,9 +86,13 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
         // the facts and the flag stack under the header without riding up into it.
         cardW = Math.max(200, Math.min(W * 0.78, 310, band - 112));
         cardH = cardW / 1.25;
+        // Very short screens (360×640, 320×568): even the smallest card would sit half behind
+        // the copy. Show none; the grade table just below carries the same facts.
+        el.toggleAttribute("data-tight", band < 220);
       } else {
         cardW = Math.min(Math.max(W * 0.31, 340), 540);
         cardH = cardW / 1.586;
+        el.removeAttribute("data-tight");
       }
       R = cardH * 1.75;
       el.style.setProperty("--gc-w", `${cardW.toFixed(1)}px`);
@@ -151,6 +155,7 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
     };
 
     let raf = 0;
+    let drawn = false;
     let then = performance.now();
     let visible = false;
     const frame = (now: number) => {
@@ -167,7 +172,11 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
       }
       mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 5);
       mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 5);
-      draw();
+      // Settled (no scroll, no pointer drift): the cards already sit where draw() would put them.
+      const still =
+        Math.abs(goal - pos.x) < 1e-4 && Math.abs(pos.v) < 1e-4 && Math.abs(mouse.tx - mouse.x) < 1e-3 && Math.abs(mouse.ty - mouse.y) < 1e-3;
+      if (!still || !drawn) draw();
+      drawn = still;
       raf = visible ? requestAnimationFrame(frame) : 0;
     };
     const wake = () => {
@@ -196,6 +205,7 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
     const onResize = () => {
       measure();
       draw();
+      drawn = false;
     };
     window.addEventListener("resize", onResize);
     window.addEventListener("bandchange", onResize);
@@ -223,6 +233,7 @@ export function GradeCarousel({ cards, label, turn, indexId }: { cards: GradeCar
       index.forEach((b) => b.removeEventListener("click", go));
       delete el.dataset.live;
       delete track.dataset.live;
+      el.removeAttribute("data-tight");
       el.removeAttribute("style");
       for (const c of items) {
         c.removeAttribute("style");

@@ -1186,12 +1186,8 @@ html[data-theme="light"] .chrome .chrome-btn {
     visibility: hidden;
     will-change: transform, opacity;
   }
-  .scene-fly[data-live] .plate picture::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--color-stage);
-    opacity: calc(0.6 - var(--near, 0) * 0.6);
+  .scene-fly[data-live] .plate picture {
+    will-change: opacity;
   }
   .scene-fly[data-live] .fly-mist {
     display: block;
@@ -2490,7 +2486,7 @@ html[data-script="kr"] {
       linear-gradient(155deg, #2a2d30, #1b1d1f 70%);
     box-shadow:
       inset 0 1px 1px rgb(255 255 255 / 0.12),
-      inset 0 0 0 1px rgb(228 189 132 / calc(0.18 + 0.4 * var(--front, 1))),
+      inset 0 0 0 1px rgb(228 189 132 / 0.18),
       0 30px 60px -28px rgb(0 0 0 / 0.8);
     container-type: inline-size;
   }
@@ -2499,9 +2495,13 @@ html[data-script="kr"] {
     content: "";
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     background: #121415;
     opacity: var(--shade, 0);
     pointer-events: none;
+    /* Shade and sheen change every frame of a turn: own layers, so only opacity is composited
+       and the face itself is painted once. */
+    will-change: opacity;
   }
   .gc-top {
     position: absolute;
@@ -2572,9 +2572,13 @@ html[data-script="kr"] {
   .gc-sheen {
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     background: linear-gradient(115deg, transparent 35%, rgb(255 236 200 / 0.07) 48%, transparent 60%);
+    /* The front card's brighter gold rim rides on the sheen's opacity. */
+    box-shadow: inset 0 0 0 1px rgb(228 189 132 / 0.45);
     opacity: var(--front, 0);
     pointer-events: none;
+    will-change: opacity;
   }
 
   /* Art: a matted piece floats on the card; a photo fills the right side and fades left; a
@@ -2750,8 +2754,8 @@ html[data-script="kr"] {
     padding: 0.45em 0.95em;
     border-radius: 999px;
     border: 1px solid rgb(228 189 132 / 0.6);
-    background: rgb(27 29 31 / 0.72);
-    backdrop-filter: blur(6px);
+    /* Solid, not a backdrop blur: a blur inside a turning 3D card is re-sampled every frame. */
+    background: rgb(27 29 31 / 0.88);
     color: var(--color-gold-soft);
     font-size: clamp(0.6rem, 2.4cqi, 0.78rem);
     letter-spacing: 0.04em;
@@ -6681,4 +6685,20 @@ html[data-theme="light"] .chrome .chrome-btn {
   .gc-card[data-art="piece"] .gc-art {
     inset: 4% -2% 61% 50%;
   }
+}
+
+/* Small cards (phones with the browser bars showing, e.g. 390×664): the band above the copy only
+   fits a ~200px card. Keep tag, grade and its link; the table just below carries the specs. */
+@container (max-width: 17.5rem) {
+  .gc-face .gc-text,
+  .gc-face .gc-facts,
+  .gc-face .gc-flag {
+    display: none;
+  }
+  .gc-face .gc-body {
+    bottom: 9%;
+  }
+}
+.gc[data-tight] .gc-drum {
+  visibility: hidden;
 }

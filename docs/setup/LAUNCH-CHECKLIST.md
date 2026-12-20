@@ -14,44 +14,45 @@ Nothing here needs code changes; secrets go only into Vercel, never into chat or
 
 ## B. Connect butiii.com in Vercel
 
-1. Vercel → BUTIII project → **Settings → Domains → Add** → `butiii.com`.
-   Vercel offers to add `www.butiii.com` too, redirecting to `butiii.com`. Accept (308 redirect).
-2. Vercel shows the DNS records to create. Either:
-   - **Use Vercel's nameservers** (simplest: Vercel then manages all DNS, including the Resend
-     records), or
-   - keep your registrar and add the **A record for `@`** and the **CNAME for `www`** exactly as
-     Vercel shows them (Vercel may give a project-specific value; use that one).
-   Do not delete existing **MX** records: they carry any email at the domain.
-3. Wait until both domains show **Valid Configuration**. Vercel issues the HTTPS certificate itself.
-4. **Settings → Environment Variables → Add** (Production only):
-   `NEXT_PUBLIC_SITE_URL` = `https://butiii.com`. Then **Redeploy** the latest production deployment.
-   This makes every canonical link, hreflang, sitemap entry and share image point at butiii.com.
+Done already: `butiii.com` added in Vercel → **Domains** with "Redirect apex domains to www" ticked,
+so the site lives at **www.butiii.com** and butiii.com forwards to it.
+
+1. **Registrar** (once their support has fixed the Nameservers page) → **Nameservers** →
+   "Use custom nameservers" → Nameserver 1 `ns1.vercel-dns.com`, Nameserver 2 `ns2.vercel-dns.com`
+   (use the exact values Vercel's Domains page shows), clear the others → **Save**.
+2. Vercel → **Domains**: wait until both rows show **Valid Configuration** (minutes to a few hours,
+   rarely 48). Vercel issues HTTPS itself. From now on every DNS record (including Resend's) is
+   added in Vercel: team **Domains → butiii.com → DNS Records**.
+3. Vercel → **Environment Variables → Add** (Production only):
+   `NEXT_PUBLIC_SITE_URL` = `https://www.butiii.com`.
+4. **Deployments** → top one → **⋯ → Redeploy**. Every canonical link, hreflang, sitemap entry and
+   share image now points at www.butiii.com.
 
 ## C. Check the live site (10 minutes)
 
 | Check | How | Expected |
 |---|---|---|
-| Redirects | open `http://butiii.com`, `https://www.butiii.com` | both end at `https://butiii.com/<language>` |
-| Indexable | browser DevTools → Network → the page → Response headers | **no** `X-Robots-Tag` on butiii.com |
+| Redirects | open `http://butiii.com`, `https://butiii.com` | both end at `https://www.butiii.com/<language>` |
+| Indexable | browser DevTools → Network → the page → Response headers | **no** `X-Robots-Tag` on www.butiii.com |
 | Previews hidden | the same on `butiiicom.vercel.app` | `X-Robots-Tag: noindex, nofollow` |
-| Security headers | securityheaders.com → butiii.com | HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy present |
-| Sitemap | `https://butiii.com/sitemap.xml` | 36 URLs, all starting `https://butiii.com/` |
-| robots | `https://butiii.com/robots.txt` | `Sitemap: https://butiii.com/sitemap.xml` |
-| Share card | paste `https://butiii.com/en` into WhatsApp (to yourself) | the BUTIII image and title appear |
+| Security headers | securityheaders.com → www.butiii.com | HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy present |
+| Sitemap | `https://www.butiii.com/sitemap.xml` | 36 URLs, all starting `https://www.butiii.com/` |
+| robots | `https://www.butiii.com/robots.txt` | `Sitemap: https://www.butiii.com/sitemap.xml` |
+| Share card | paste `https://www.butiii.com/en` into WhatsApp (to yourself) | the BUTIII image and title appear |
 | Quote form | send one with company "TEST" | reference shown; email/sheet row arrives |
 | Quote form, no JavaScript | see RESEND-SETUP step 5 | still arrives |
 | Notify form | your own email | row/email arrives |
 | Languages | footer language menu: open 3–4, including 中文 and 日本語 | page is in that language, nothing in English that should not be |
 | Phone | open on an iPhone and an Android phone | sticky "Request a quote" bar; grades cards clean |
-| Speed | pagespeed.web.dev → butiii.com/en | LCP under 2.5 s on mobile, CLS ~0 |
-| Structured data | search.google.com/test/rich-results → butiii.com/en | Organization, WebSite and FAQPage found, no errors |
+| Speed | pagespeed.web.dev → www.butiii.com/en | LCP under 2.5 s on mobile, CLS ~0 |
+| Structured data | search.google.com/test/rich-results → www.butiii.com/en | Organization, WebSite and FAQPage found, no errors |
 
 ## D. Tell search engines
 
 1. **Google Search Console** (search.google.com/search-console) → **Add property → Domain** → `butiii.com`.
    It gives a TXT record; add it at the DNS host (Vercel Domains or your registrar) → **Verify**.
-   Then **Sitemaps** → submit `https://butiii.com/sitemap.xml`. Use **URL inspection** on
-   `https://butiii.com/en` → **Request indexing**.
+   Then **Sitemaps** → submit `https://www.butiii.com/sitemap.xml`. Use **URL inspection** on
+   `https://www.butiii.com/en` → **Request indexing**.
 2. **Bing Webmaster Tools** (bing.com/webmasters) → **Import from Google Search Console**. One click; it
    also feeds DuckDuckGo and Yahoo.
 3. Optional, for the markets in the language list:

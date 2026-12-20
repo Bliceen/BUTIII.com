@@ -42,7 +42,8 @@ Until the domain is verified, Resend only delivers to the account owner's own ad
    **Copy the exact values from your Resend screen**, not from this table: the DKIM key is unique to you
    and the MX host depends on the region.
 3. Add each record where butiii.com's DNS lives:
-   - **Vercel DNS:** Vercel → your team → **Domains → butiii.com → DNS Records → Add**.
+   - **Vercel DNS (your setup, once the nameservers point to Vercel):** Vercel → your team →
+     **Domains → butiii.com → DNS Records → Add**.
      For "Name" enter only the part before butiii.com (`resend._domainkey`, `send`).
    - **Other registrars** (Namecheap, GoDaddy, Cloudflare, a Nepali .com reseller): the same, under
      "DNS", "Advanced DNS" or "Zone editor". Some want `send.butiii.com`, most only `send`.
@@ -81,7 +82,7 @@ variables only reach new deployments.
 
 ## 5. Test
 
-1. Open https://butiii.com/en#quote, fill the form with your own details (company "TEST"), send.
+1. Open https://www.butiii.com/en#quote, fill the form with your own details (company "TEST"), send.
 2. The page shows a reference like `BQ-261219-K7QD`. Within a minute the email arrives.
 3. Press **Reply** in Gmail: the "To" must be the address you typed in the form.
 4. Check it is not in Spam. If it is: mark "Not spam" once, and confirm the domain shows

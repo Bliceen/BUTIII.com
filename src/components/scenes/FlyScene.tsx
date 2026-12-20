@@ -44,6 +44,8 @@ export function FlyScene({
     const section = el?.closest<HTMLElement>("[data-chapter]");
     if (!el || !section || reducedMotion()) return;
     const plates = [...el.querySelectorAll<HTMLElement>(".plate")];
+    // (The picture carries its own inline colour variables: only opacity is ours to write.)
+    const pics = plates.map((pl) => pl.querySelector<HTMLElement>("picture")!);
     const mists = [...el.querySelectorAll<HTMLElement>(".fly-mist")];
     const inset = el.querySelector<HTMLElement>(".fly-inset");
     const insetHubs = new Map([...el.querySelectorAll<SVGPathElement>("[data-hub]")].map((h) => [h.dataset.hub, h]));
@@ -76,10 +78,12 @@ export function FlyScene({
         const [dx, dy] = scene.plates[i][side];
         pl.style.visibility = "visible";
         pl.style.opacity = o.toFixed(3);
+        // Far photos sit darker in the haze: the picture's own opacity over the dark stage reads as
+        // a veil, and stays composited (no repaint); the caption keeps full strength.
+        pics[i].style.opacity = (0.4 + 0.6 * clamp((z + 1400) / 1100)).toFixed(3);
         // Plates drift outwards a little as they approach: the parallax that sells the depth.
         const drift = 1 + clamp((z + 1800) / 1800) * 0.35;
         pl.style.transform = `translate3d(${(dx * W * drift).toFixed(1)}px,${(dy * H).toFixed(1)}px,${z.toFixed(1)}px)`;
-        pl.style.setProperty("--near", clamp((z + 1400) / 1100).toFixed(3));
       });
       // The plate in view lights its hub on the inset map; it hands over once a plate is
       // half-way through fading past the camera (z = -190).
@@ -116,6 +120,7 @@ export function FlyScene({
       delete el.dataset.live;
       el.removeAttribute("style");
       for (const pl of plates) pl.removeAttribute("style");
+      for (const pic of pics) if (pic) pic.style.opacity = "";
     };
   }, [scene, hubNames]);
 
